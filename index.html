@@ -3,105 +3,280 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>НеНервы — Mini App</title>
+  <title>НеНервы — IT Волонтеры ДВФУ</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-color: var(--tg-theme-bg-color, #0f172a);
-      --secondary-bg: var(--tg-theme-secondary-bg-color, #1e293b);
-      --text-color: var(--tg-theme-text-color, #f8fafc);
-      --hint-color: var(--tg-theme-hint-color, #94a3b8);
-      --accent: #06b6d4;
-      --accent-hover: #0891b2;
-      --success: #10b981;
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --card-border: rgba(148, 163, 184, 0.16);
+      --bg-main: #0c1219;
+      --bg-sidebar: #101721;
+      --bg-card: #151e2b;
+      --bg-card-hover: #1b2636;
+      --bg-input: #0e151f;
+      --border: #223044;
+      --text-main: #eef3f9;
+      --text-muted: #8496ad;
+      --accent: #38bdf8;
+      --accent-teal: #2dd4bf;
+      --accent-pink: #f43f5e;
+      --accent-amber: #f59e0b;
+      --accent-purple: #a855f7;
+      --radius: 16px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      padding-bottom: 84px;
+      background-color: var(--bg-main);
+      color: var(--text-main);
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    header {
-      padding: 16px;
-      background: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(14, 165, 233, 0.05));
-      border-bottom: 1px solid var(--card-border);
+    /* Layout Desktop + Mobile */
+    .app-shell {
       display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar (Desktop) */
+    .sidebar {
+      width: 240px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
       justify-content: space-between;
-      align-items: center;
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
+      bottom: 0;
+      left: 0;
+      z-index: 50;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #2dd4bf, #38bdf8);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #081018;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .brand-info h1 {
+      font-size: 16px;
       font-weight: 700;
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+      line-height: 1.2;
     }
 
-    .brand-title h1 {
-      font-size: 17px;
-      font-weight: 700;
+    .brand-info span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 2px;
     }
 
-    .brand-title p {
-      font-size: 12px;
-      color: var(--hint-color);
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
 
-    .user-pill {
-      background: var(--secondary-bg);
-      border: 1px solid var(--card-border);
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
+    .nav-btn {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .container {
-      padding: 16px;
-      max-width: 600px;
-      margin: 0 auto;
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
     }
 
-    .tab-content {
+    .nav-btn.active {
+      background: rgba(45, 212, 191, 0.12);
+      border-color: rgba(45, 212, 191, 0.35);
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-badge {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .nav-btn.active .nav-badge {
+      background: rgba(45, 212, 191, 0.2);
+      color: var(--accent-teal);
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .channel-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+
+    .channel-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .channel-box a {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      background: rgba(45, 212, 191, 0.15);
+      color: var(--accent-teal);
+      text-decoration: none;
+      padding: 7px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .user-mini-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #2dd4bf);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: #061018;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      margin-left: 240px;
+      padding: 20px 24px 90px;
+      max-width: 1200px;
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .greeting-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .greeting-text h2 {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .greeting-text p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .role-pill {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* Tabs */
+    .tab-pane {
       display: none;
-      animation: fadeIn 0.2s ease;
+      animation: fadeIn 0.18s ease;
     }
 
-    .tab-content.active {
+    .tab-pane.active {
       display: block;
     }
 
@@ -110,96 +285,180 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .card {
-      background: var(--secondary-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 14px;
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 6px;
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-    }
-
-    .card-subtitle {
-      font-size: 13px;
-      color: var(--hint-color);
-      line-height: 1.4;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 12px;
+    .card-title {
       font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s ease, opacity 0.2s ease;
-      display: inline-flex;
+      font-weight: 700;
+      display: flex;
       align-items: center;
-      justify-content: center;
       gap: 8px;
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .card-sub {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+    }
+
+    /* Advice Box */
+    .advice-quote {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 10px 0 14px;
+      color: #f8fafc;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: #1e293b;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .btn:hover {
+      background: #273549;
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, #06b6d4, #0284c7);
-      color: #ffffff;
+      background: linear-gradient(135deg, #2dd4bf, #38bdf8);
+      border: none;
+      color: #06121c;
     }
 
-    .btn-hug {
-      background: linear-gradient(135deg, #ec4899, #f43f5e);
-      color: #ffffff;
+    .btn-pink {
+      background: linear-gradient(135deg, #f43f5e, #fb7185);
+      border: none;
+      color: #fff;
+      width: 100%;
+      justify-content: center;
+      padding: 11px;
+      font-size: 14px;
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--card-border);
-      color: var(--text-color);
-    }
-
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 10px;
-      width: auto;
-      white-space: nowrap;
-    }
-
-    /* Timer */
-    .timer-display {
-      font-size: 40px;
-      font-weight: 800;
-      text-align: center;
-      letter-spacing: 2px;
-      margin: 12px 0;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-    }
-
-    .timer-controls {
+    /* Quick Actions */
+    .quick-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .quick-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .quick-tile span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    /* Stats 4 */
+    .stats-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
 
-    .breath-guide {
+    .stat-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
       text-align: center;
-      font-size: 13px;
-      color: var(--hint-color);
-      margin-bottom: 8px;
-      min-height: 20px;
+    }
+
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .stat-lbl {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Vibe selector */
+    .vibe-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .vibe-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 4px;
+      font-size: 22px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+
+    .vibe-btn.selected {
+      border-color: var(--accent-teal);
+      background: rgba(45, 212, 191, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .vibe-bar {
+      height: 8px;
+      border-radius: 99px;
+      overflow: hidden;
+      display: flex;
+      background: var(--bg-input);
+      margin-top: 8px;
     }
 
     /* Chat */
@@ -207,57 +466,51 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      max-height: 56vh;
+      max-height: 430px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding: 4px 2px;
       margin-bottom: 12px;
     }
 
-    .msg {
-      background: var(--secondary-bg);
-      border: 1px solid var(--card-border);
-      padding: 10px 12px;
+    .msg-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
       border-radius: 14px;
+      padding: 11px 14px;
       max-width: 88%;
       align-self: flex-start;
     }
 
-    .msg.mine {
+    .msg-item.mine {
       align-self: flex-end;
-      background: rgba(6, 182, 212, 0.16);
-      border-color: rgba(6, 182, 212, 0.35);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
     }
 
-    .msg.system-hug {
-      align-self: center;
-      background: rgba(244, 63, 94, 0.14);
-      border-color: rgba(244, 63, 94, 0.35);
-      text-align: center;
-      max-width: 95%;
-      font-size: 13px;
+    .msg-item.hug {
+      background: rgba(244, 63, 94, 0.13);
+      border-color: rgba(244, 63, 94, 0.4);
     }
 
-    .msg-header {
+    .msg-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
+      gap: 8px;
       font-size: 11px;
-      color: var(--hint-color);
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
     .msg-author {
       font-weight: 700;
-      color: var(--accent);
+      color: var(--accent-teal);
     }
 
-    .role-tag {
-      background: rgba(6, 182, 212, 0.15);
-      color: var(--accent);
+    .msg-dept {
+      background: rgba(255,255,255,0.06);
       padding: 1px 6px;
       border-radius: 6px;
       font-size: 10px;
-      font-weight: 600;
     }
 
     .msg-text {
@@ -266,844 +519,1000 @@
       word-break: break-word;
     }
 
-    .chat-input-row {
+    .chat-form {
       display: flex;
       gap: 8px;
     }
 
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--card-border);
-      background: rgba(15, 23, 42, 0.65);
-      color: var(--text-color);
-      font-size: 13px;
+    .input-field {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 14px;
       outline: none;
     }
 
-    input:focus, select:focus {
+    .input-field:focus {
       border-color: var(--accent);
     }
 
-    /* Admin Constructor */
-    .builder-section {
-      margin-bottom: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--card-border);
+    /* Timer */
+    .timer-display {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 12px 0;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-teal);
     }
 
-    .builder-section:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .builder-label {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--hint-color);
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .add-row {
+    /* Team & Admin */
+    .member-row {
       display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
 
-    .chips-wrap {
+    .tag-list {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      margin: 10px 0;
     }
 
-    .chip {
+    .tag-chip {
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: var(--text-main);
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 12px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.3);
-      color: var(--text-color);
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      font-weight: 600;
     }
 
-    .chip.dept-chip {
-      background: rgba(16, 185, 129, 0.14);
-      border-color: rgba(16, 185, 129, 0.3);
-    }
-
-    .chip-del {
+    .tag-chip button {
       background: none;
       border: none;
-      color: var(--hint-color);
-      font-size: 14px;
-      line-height: 1;
+      color: #f87171;
+      font-weight: 700;
       cursor: pointer;
-      padding: 0 2px;
+      font-size: 14px;
     }
 
-    .chip-del:hover {
-      color: var(--danger);
-    }
-
-    /* Admin User List */
-    .user-row {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid var(--card-border);
-      margin-bottom: 10px;
-    }
-
-    .user-row-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .user-meta {
+    select.select-sm {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 8px;
+      border-radius: 8px;
       font-size: 12px;
-      color: var(--hint-color);
     }
 
-    .user-edit-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 6px;
-      align-items: center;
-    }
-
-    /* Bottom Nav */
+    /* Bottom Navigation (Mobile) */
     .bottom-nav {
+      display: none;
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--secondary-bg);
-      border-top: 1px solid var(--card-border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
-      z-index: 30;
+      background: rgba(16, 23, 33, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 100;
+      overflow-x: auto;
+      gap: 2px;
     }
 
-    .nav-btn {
+    .bnav-btn {
+      flex: 1;
+      min-width: 54px;
       background: none;
       border: none;
-      color: var(--hint-color);
+      color: var(--text-muted);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 4px 10px;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 2px;
       border-radius: 10px;
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--accent);
-      background: rgba(6, 182, 212, 0.12);
+    .bnav-btn.active {
+      color: var(--accent-teal);
+      background: rgba(45, 212, 191, 0.12);
+      font-weight: 700;
     }
 
-    .nav-icon {
-      font-size: 18px;
+    .bnav-icon {
+      font-size: 17px;
+      line-height: 1;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .stat-box {
-      background: rgba(15, 23, 42, 0.45);
-      border: 1px solid var(--card-border);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-    }
-
-    .stat-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--accent);
-      word-break: break-word;
-    }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--hint-color);
-      margin-top: 2px;
-    }
-
+    /* Toast */
     .toast {
       position: fixed;
-      top: 72px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(-80px);
       background: #10b981;
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 20px;
+      color: #04130d;
+      font-weight: 700;
       font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+      padding: 9px 18px;
+      border-radius: 99px;
+      z-index: 999;
+      transition: transform 0.25s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
     }
 
     .toast.show {
-      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .sidebar { display: none; }
+      .main-content { margin-left: 0; padding: 14px 14px 86px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .bottom-nav { display: flex; }
+      .stats-4 { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
 
-  <div id="toast" class="toast">Сохранено!</div>
+<div id="toast" class="toast">Сохранено!</div>
 
-  <header>
-    <div class="brand">
-      <div class="brand-badge">🔱</div>
-      <div class="brand-title">
-        <h1>НеНервы</h1>
-        <p id="header-dept">Сообщество ДВФУ</p>
-      </div>
-    </div>
-    <div class="user-pill">
-      <span id="header-role">Участник</span>
-    </div>
-  </header>
-
-  <div class="container">
-
-    <!-- Вкладка 1: Главная / Анти-стресс -->
-    <div id="tab-home" class="tab-content active">
-      <div class="card">
-        <div class="card-title">
-          <span>🫂 Обнять коллегу</span>
-          <span style="font-size: 12px; color: var(--hint-color);" id="hug-counter">Всего объятий: 0</span>
-        </div>
-        <p class="card-subtitle">Если дедлайны горят, отправь лучи поддержки в общий чат одним нажатием.</p>
-        <button class="btn btn-hug" onclick="sendHug()">🤗 Отправить тёплое объятие</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>🧘 Таймер анти-выгорания (3 мин)</span>
-        </div>
-        <p class="card-subtitle">Короткая пауза с дыханием 4-4-4, чтобы сбросить напряжение.</p>
-        <div class="breath-guide" id="breath-text">Нажмите «Старт», чтобы начать спокойный цикл</div>
-        <div class="timer-display" id="timer-display">03:00</div>
-        <div class="timer-controls">
-          <button class="btn btn-primary" id="timer-start-btn" onclick="toggleTimer()">▶ Старт</button>
-          <button class="btn btn-outline" onclick="resetTimer()">↺ Сброс</button>
+<div class="app-shell">
+  <!-- Desktop Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">🔱</div>
+        <div class="brand-info">
+          <h1>НеНервы</h1>
+          <span>IT Волонтеры ДВФУ</span>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>📢 Наш канал</span></div>
-        <p class="card-subtitle">Следите за новостями, мемами и анонсами в официальном канале сообщества.</p>
-        <button class="btn btn-outline" onclick="openChannel()">Перейти в @nenervidvfu</button>
-      </div>
+      <nav class="nav-list" id="desktop-nav">
+        <button class="nav-btn active" data-tab="pulse">
+          <span class="nav-btn-left">🏠 Пульс</span>
+        </button>
+        <button class="nav-btn" data-tab="feed">
+          <span class="nav-btn-left">📡 Лента</span>
+        </button>
+        <button class="nav-btn" data-tab="chat">
+          <span class="nav-btn-left">💬 Чат</span>
+          <span class="nav-badge" id="badge-chat">0</span>
+        </button>
+        <button class="nav-btn" data-tab="team">
+          <span class="nav-btn-left">👥 Команда</span>
+          <span class="nav-badge" id="badge-team">0</span>
+        </button>
+        <button class="nav-btn" data-tab="board">
+          <span class="nav-btn-left">📋 Доска</span>
+        </button>
+        <button class="nav-btn" data-tab="events">
+          <span class="nav-btn-left">🔥 Движ</span>
+        </button>
+        <button class="nav-btn" data-tab="fun">
+          <span class="nav-btn-left">✨ Приколы</span>
+        </button>
+        <button class="nav-btn" data-tab="admin" id="desktop-admin-btn" style="display:none; color:#fbbf24;">
+          <span class="nav-btn-left">🛡️ Админка</span>
+        </button>
+      </nav>
     </div>
 
-    <!-- Вкладка 2: Общий чат -->
-    <div id="tab-chat" class="tab-content">
-      <div class="card" style="padding: 12px;">
-        <div class="card-title">
-          <span>💬 Чат поддержки</span>
-          <button class="btn btn-outline btn-sm" onclick="loadChat()">↻ Обновить</button>
+    <div class="sidebar-footer">
+      <div class="channel-box">
+        <div class="channel-box-top">
+          <span>Канал команды</span>
+          <span id="clock-side">--:--</span>
         </div>
-        <div class="chat-box" id="chat-box">
-          <div style="text-align:center; color: var(--hint-color); font-size: 13px; padding: 20px;">Загрузка сообщений...</div>
-        </div>
-        <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Напишите сообщение..." onkeydown="if(event.key==='Enter') sendMessage()" />
-          <button class="btn btn-primary" style="width: auto; padding: 0 16px;" onclick="sendMessage()">➤</button>
+        <div style="font-size:12px; color:var(--accent-teal);">@nenervidvfu</div>
+        <a href="https://t.me/nenervidvfu" target="_blank">Открыть канал</a>
+      </div>
+
+      <div class="user-mini-card" onclick="switchTab('team')">
+        <div class="avatar-circle" id="side-avatar">Н</div>
+        <div style="overflow:hidden;">
+          <div id="side-name" style="font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Участник</div>
+          <div id="side-role" style="font-size:11px; color:var(--text-muted);">Отдел: Общий</div>
         </div>
       </div>
     </div>
+  </aside>
 
-    <!-- Вкладка 3: Профиль -->
-    <div id="tab-profile" class="tab-content">
-      <div class="card">
-        <div class="card-title"><span>👤 Мой профиль</span></div>
-        <p class="card-subtitle">Ваши данные автоматически синхронизируются с базой сообщества.</p>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="prof-role">—</div>
-            <div class="stat-lbl">Ваша роль</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="prof-dept">—</div>
-            <div class="stat-lbl">Отдел</div>
-          </div>
-        </div>
-        <div style="font-size: 13px; color: var(--hint-color); line-height: 1.7;">
-          <div><strong>Имя:</strong> <span id="prof-name">—</span></div>
-          <div><strong>Username:</strong> <span id="prof-username">—</span></div>
-          <div><strong>Telegram ID:</strong> <span id="prof-id">—</span></div>
+  <!-- Main Workspace -->
+  <main class="main-content">
+    <header class="top-header">
+      <div class="greeting-wrap">
+        <div class="avatar-circle" id="top-avatar" style="width:44px; height:44px; font-size:18px;">🔱</div>
+        <div class="greeting-text">
+          <h2 id="greeting-title">Привет, Участник 👋</h2>
+          <p id="greeting-date">Сообщество НеНервы • ДВФУ</p>
         </div>
       </div>
-    </div>
+      <div class="role-pill" id="top-role-pill">Участник • Общий</div>
+    </header>
 
-    <!-- Вкладка 4: Админка -->
-    <div id="tab-admin" class="tab-content">
-
-      <!-- Конструктор списков ролей и отделов -->
-      <div class="card">
-        <div class="card-title">
-          <span>⚙️ Конструктор ролей и отделов</span>
-        </div>
-        <p class="card-subtitle">Добавляйте новые названия — они сразу появятся в выпадающих списках у всех участников.</p>
-
-        <div class="builder-section">
-          <span class="builder-label">Роли в сообществе</span>
-          <div class="add-row">
-            <input type="text" id="new-role-input" placeholder="Например: Дизайнер, Куратор..." onkeydown="if(event.key==='Enter') addCatalogItem('role')" />
-            <button class="btn btn-primary btn-sm" onclick="addCatalogItem('role')">+ Добавить</button>
-          </div>
-          <div class="chips-wrap" id="roles-chips"></div>
-        </div>
-
-        <div class="builder-section">
-          <span class="builder-label">Отделы</span>
-          <div class="add-row">
-            <input type="text" id="new-dept-input" placeholder="Например: Медиа, Ивенты, Дизайн..." onkeydown="if(event.key==='Enter') addCatalogItem('dept')" />
-            <button class="btn btn-primary btn-sm" onclick="addCatalogItem('dept')">+ Добавить</button>
-          </div>
-          <div class="chips-wrap" id="depts-chips"></div>
-        </div>
-      </div>
-
-      <!-- Список участников -->
-      <div class="card">
-        <div class="card-title">
-          <span>🛡️ Участники сообщества</span>
-          <button class="btn btn-outline btn-sm" onclick="loadAllUsers()">↻ Обновить</button>
-        </div>
-        <p class="card-subtitle">Выберите роль и отдел из списка для каждого участника и нажмите «ОК».</p>
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-val" id="admin-total-users">0</div>
-            <div class="stat-lbl">Всего участников</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val" id="admin-total-msgs">0</div>
-            <div class="stat-lbl">Сообщений в чате</div>
-          </div>
-        </div>
-        <div id="admin-users-list">
-          <div style="text-align:center; color: var(--hint-color); font-size: 13px;">Загрузка списка...</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Нижняя навигация -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" onclick="switchTab('home', this)">
-      <span class="nav-icon">🌿</span>
-      <span>Антистресс</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('chat', this)">
-      <span class="nav-icon">💬</span>
-      <span>Чат</span>
-    </button>
-    <button class="nav-btn" onclick="switchTab('profile', this)">
-      <span class="nav-icon">👤</span>
-      <span>Профиль</span>
-    </button>
-    <button class="nav-btn" id="nav-admin-btn" style="display: none;" onclick="switchTab('admin', this)">
-      <span class="nav-icon">🛡️</span>
-      <span>Админка</span>
-    </button>
-  </nav>
-
-  <script>
-    // === КОНФИГУРАЦИЯ ===
-    const SUPABASE_URL = 'https://lmzponnzluqxvtgtqnzp.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry';
-    const OWNER_TG_ID = 563292847;
-    const CHANNEL_URL = 'https://t.me/nenervidvfu';
-
-    const DEFAULT_ROLES = ['Участник', 'Активист', 'Модератор', 'Руководитель', 'Админ'];
-    const DEFAULT_DEPTS = ['Общий', 'Руководство', 'Медиа', 'Мероприятия', 'Дизайн'];
-
-    let availableRoles = [...DEFAULT_ROLES];
-    let availableDepts = [...DEFAULT_DEPTS];
-    let cachedUsers = [];
-
-    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const tg = window.Telegram?.WebApp;
-
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const tgUser = tg?.initDataUnsafe?.user || {
-      id: OWNER_TG_ID,
-      first_name: 'Никита',
-      last_name: '',
-      username: 'admin'
-    };
-
-    let currentUserRecord = {
-      tg_id: tgUser.id,
-      full_name: [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ') || 'Участник',
-      username: tgUser.username ? '@' + tgUser.username : 'без username',
-      role: tgUser.id === OWNER_TG_ID ? 'Админ' : 'Участник',
-      department: tgUser.id === OWNER_TG_ID ? 'Руководство' : 'Общий'
-    };
-
-    function showToast(text) {
-      const el = document.getElementById('toast');
-      el.textContent = text;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      if (btnEl) btnEl.classList.add('active');
-
-      if (tabName === 'chat') loadChat();
-      if (tabName === 'admin') loadAllUsers();
-    }
-
-    function openChannel() {
-      if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink(CHANNEL_URL);
-      } else {
-        window.open(CHANNEL_URL, '_blank');
-      }
-    }
-
-    // === КОНСТРУКТОР РОЛЕЙ И ОТДЕЛОВ (СИНХРОНИЗАЦИЯ ЧЕРЕЗ SUPABASE) ===
-    // Храним кастомные справочники в служебной записи tg_id = -1 в app_users (или в localStorage как резерв)
-    async function loadCatalogs() {
-      try {
-        const localRoles = JSON.parse(localStorage.getItem('nenervy_roles') || 'null');
-        const localDepts = JSON.parse(localStorage.getItem('nenervy_depts') || 'null');
-        if (Array.isArray(localRoles) && localRoles.length) availableRoles = localRoles;
-        if (Array.isArray(localDepts) && localDepts.length) availableDepts = localDepts;
-      } catch (_) {}
-
-      try {
-        const { data } = await db
-          .from('app_users')
-          .select('*')
-          .eq('tg_id', -1)
-          .maybeSingle();
-
-        if (data && data.full_name) {
-          const parsed = JSON.parse(data.full_name);
-          if (Array.isArray(parsed.roles) && parsed.roles.length) availableRoles = parsed.roles;
-          if (Array.isArray(parsed.depts) && parsed.depts.length) availableDepts = parsed.depts;
-        }
-      } catch (e) {
-        console.warn('Используется локальный справочник ролей/отделов:', e);
-      }
-      renderCatalogChips();
-    }
-
-    async function saveCatalogs() {
-      localStorage.setItem('nenervy_roles', JSON.stringify(availableRoles));
-      localStorage.setItem('nenervy_depts', JSON.stringify(availableDepts));
-
-      const payloadJson = JSON.stringify({ roles: availableRoles, depts: availableDepts });
-      try {
-        const { data: existing } = await db
-          .from('app_users')
-          .select('tg_id')
-          .eq('tg_id', -1)
-          .maybeSingle();
-
-        if (existing) {
-          await db.from('app_users').update({ full_name: payloadJson }).eq('tg_id', -1);
-        } else {
-          await db.from('app_users').insert([{
-            tg_id: -1,
-            full_name: payloadJson,
-            username: 'system_catalog',
-            role: 'Система',
-            department: 'Система'
-          }]);
-        }
-      } catch (e) {
-        console.warn('Справочник сохранён локально:', e);
-      }
-    }
-
-    function renderCatalogChips() {
-      const rolesBox = document.getElementById('roles-chips');
-      const deptsBox = document.getElementById('depts-chips');
-      if (!rolesBox || !deptsBox) return;
-
-      rolesBox.innerHTML = availableRoles.map((r, idx) => `
-        <span class="chip">
-          <span>${escapeHtml(r)}</span>
-          ${availableRoles.length > 1 ? `<button class="chip-del" title="Удалить" onclick="removeCatalogItem('role', ${idx})">×</button>` : ''}
-        </span>
-      `).join('');
-
-      deptsBox.innerHTML = availableDepts.map((d, idx) => `
-        <span class="chip dept-chip">
-          <span>${escapeHtml(d)}</span>
-          ${availableDepts.length > 1 ? `<button class="chip-del" title="Удалить" onclick="removeCatalogItem('dept', ${idx})">×</button>` : ''}
-        </span>
-      `).join('');
-    }
-
-    async function addCatalogItem(type) {
-      const inputId = type === 'role' ? 'new-role-input' : 'new-dept-input';
-      const input = document.getElementById(inputId);
-      const val = input.value.trim();
-      if (!val) return;
-
-      if (type === 'role') {
-        if (!availableRoles.includes(val)) {
-          availableRoles.push(val);
-        }
-      } else {
-        if (!availableDepts.includes(val)) {
-          availableDepts.push(val);
-        }
-      }
-
-      input.value = '';
-      renderCatalogChips();
-      renderUsersList();
-      await saveCatalogs();
-      showToast(type === 'role' ? `Роль «${val}» добавлена!` : `Отдел «${val}» добавлен!`);
-    }
-
-    async function removeCatalogItem(type, index) {
-      if (type === 'role') {
-        if (availableRoles.length <= 1) return;
-        availableRoles.splice(index, 1);
-      } else {
-        if (availableDepts.length <= 1) return;
-        availableDepts.splice(index, 1);
-      }
-      renderCatalogChips();
-      renderUsersList();
-      await saveCatalogs();
-      showToast('Список обновлён');
-    }
-
-    // === СИНХРОНИЗАЦИЯ ПОЛЬЗОВАТЕЛЯ В SUPABASE ===
-    async function initUser() {
-      updateProfileUI();
-      try {
-        const { data: existing, error } = await db
-          .from('app_users')
-          .select('*')
-          .eq('tg_id', currentUserRecord.tg_id)
-          .maybeSingle();
-
-        if (error) {
-          console.error('Ошибка чтения app_users:', error);
-          return;
-        }
-
-        if (existing) {
-          currentUserRecord = {
-            ...currentUserRecord,
-            ...existing,
-            role: currentUserRecord.tg_id === OWNER_TG_ID ? (existing.role || 'Админ') : (existing.role || 'Участник'),
-            department: existing.department || 'Общий'
-          };
-          await db.from('app_users').update({
-            full_name: currentUserRecord.full_name,
-            username: currentUserRecord.username,
-            role: currentUserRecord.role,
-            department: currentUserRecord.department
-          }).eq('tg_id', currentUserRecord.tg_id);
-        } else {
-          await db.from('app_users').insert([currentUserRecord]);
-        }
-      } catch (e) {
-        console.error('Ошибка инициализации пользователя:', e);
-      }
-      updateProfileUI();
-    }
-
-    function updateProfileUI() {
-      document.getElementById('header-role').textContent = currentUserRecord.role;
-      document.getElementById('header-dept').textContent = 'Отдел: ' + currentUserRecord.department;
-      document.getElementById('prof-role').textContent = currentUserRecord.role;
-      document.getElementById('prof-dept').textContent = currentUserRecord.department;
-      document.getElementById('prof-name').textContent = currentUserRecord.full_name;
-      document.getElementById('prof-username').textContent = currentUserRecord.username;
-      document.getElementById('prof-id').textContent = currentUserRecord.tg_id;
-
-      if (currentUserRecord.tg_id === OWNER_TG_ID || currentUserRecord.role === 'Админ') {
-        document.getElementById('nav-admin-btn').style.display = 'flex';
-      }
-    }
-
-    // === ОБНЯТЬ КОЛЛЕГУ ===
-    async function sendHug() {
-      if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-      const hugMsg = {
-        tg_id: currentUserRecord.tg_id,
-        author_name: currentUserRecord.full_name,
-        author_role: currentUserRecord.role,
-        message: '🤗 ' + currentUserRecord.full_name + ' отправил(а) тёплое объятие всему чату!',
-        is_hug: true
-      };
-      const { error } = await db.from('app_chat').insert([hugMsg]);
-      if (!error) {
-        showToast('Объятие отправлено в чат! 🤗');
-        loadChat();
-      } else {
-        await db.from('app_chat').insert([{
-          author_name: currentUserRecord.full_name,
-          message: hugMsg.message
-        }]);
-        showToast('Объятие отправлено! 🤗');
-        loadChat();
-      }
-    }
-
-    // === ЧАТ ===
-    async function loadChat() {
-      const box = document.getElementById('chat-box');
-      const { data, error } = await db
-        .from('app_chat')
-        .select('*')
-        .order('id', { ascending: true })
-        .limit(60);
-
-      if (error) {
-        box.innerHTML = '<div style="text-align:center;color:var(--danger);font-size:13px;">Не удалось загрузить чат. Проверьте права RLS в Supabase.</div>';
-        return;
-      }
-
-      const hugsCount = (data || []).filter(m => (m.message || '').includes('обнятие')).length;
-      document.getElementById('hug-counter').textContent = 'Всего объятий: ' + hugsCount;
-      document.getElementById('admin-total-msgs').textContent = (data || []).length;
-
-      if (!data || data.length === 0) {
-        box.innerHTML = '<div style="text-align:center;color:var(--hint-color);font-size:13px;padding:20px;">Сообщений пока нет. Напишите первым!</div>';
-        return;
-      }
-
-      box.innerHTML = data.map(item => {
-        const isMine = item.tg_id && Number(item.tg_id) === Number(currentUserRecord.tg_id);
-        const isHug = item.is_hug || (item.message || '').startsWith('🤗');
-        if (isHug) {
-          return `<div class="msg system-hug">${escapeHtml(item.message)}</div>`;
-        }
-        return `
-          <div class="msg ${isMine ? 'mine' : ''}">
-            <div class="msg-header">
-              <span class="msg-author">${escapeHtml(item.author_name || 'Участник')}</span>
-              ${item.author_role ? `<span class="role-tag">${escapeHtml(item.author_role)}</span>` : ''}
+    <!-- 1. ПУЛЬС -->
+    <section class="tab-pane active" id="tab-pulse">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-sub">🧭 Совет дня</span>
+              <span class="card-sub" style="color:var(--accent-teal);">Антистресс</span>
             </div>
-            <div class="msg-text">${escapeHtml(item.message || '')}</div>
+            <div class="advice-quote" id="advice-text">Сон — лучший менеджер рисков.</div>
+            <div class="btn-row">
+              <button class="btn" onclick="nextAdvice()">↻ Другой совет</button>
+              <button class="btn" onclick="shareAdviceToChat()">➤ Отправить в чат</button>
+            </div>
           </div>
-        `;
-      }).join('');
 
-      box.scrollTop = box.scrollHeight;
-    }
+          <div class="card">
+            <div class="quick-grid">
+              <button class="quick-tile" onclick="switchTab('board')">
+                <span>➕</span>Новая задача
+              </button>
+              <button class="quick-tile" onclick="switchTab('team')">
+                <span>👥</span>Участники
+              </button>
+              <button class="quick-tile" onclick="switchTab('events')">
+                <span>📅</span>Создать движ
+              </button>
+            </div>
 
-    async function sendMessage() {
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
-      if (!text) return;
-
-      input.value = '';
-      const payload = {
-        tg_id: currentUserRecord.tg_id,
-        author_name: currentUserRecord.full_name,
-        author_role: currentUserRecord.role,
-        message: text
-      };
-
-      const { error } = await db.from('app_chat').insert([payload]);
-      if (error) {
-        await db.from('app_chat').insert([{
-          author_name: currentUserRecord.full_name,
-          message: text
-        }]);
-      }
-      loadChat();
-    }
-
-    // === АДМИНКА ===
-    async function loadAllUsers() {
-      const listEl = document.getElementById('admin-users-list');
-      await loadCatalogs();
-
-      const { data, error } = await db
-        .from('app_users')
-        .select('*')
-        .neq('tg_id', -1)
-        .order('id', { ascending: true });
-
-      if (error) {
-        listEl.innerHTML = '<div style="color:var(--danger);font-size:13px;">Ошибка загрузки списка пользователей.</div>';
-        return;
-      }
-
-      cachedUsers = data || [];
-      document.getElementById('admin-total-users').textContent = cachedUsers.length;
-      renderUsersList();
-    }
-
-    function renderUsersList() {
-      const listEl = document.getElementById('admin-users-list');
-      if (!listEl) return;
-
-      if (!cachedUsers || cachedUsers.length === 0) {
-        listEl.innerHTML = '<div style="color:var(--hint-color);font-size:13px;">Пока никто не заходил.</div>';
-        return;
-      }
-
-      listEl.innerHTML = cachedUsers.map(u => {
-        const userRole = u.role || 'Участник';
-        const userDept = u.department || 'Общий';
-
-        const roleList = availableRoles.includes(userRole) ? availableRoles : [userRole, ...availableRoles];
-        const deptList = availableDepts.includes(userDept) ? availableDepts : [userDept, ...availableDepts];
-
-        const roleOptions = roleList.map(r =>
-          `<option value="${escapeHtml(r)}" ${r === userRole ? 'selected' : ''}>${escapeHtml(r)}</option>`
-        ).join('');
-
-        const deptOptions = deptList.map(d =>
-          `<option value="${escapeHtml(d)}" ${d === userDept ? 'selected' : ''}>${escapeHtml(d)}</option>`
-        ).join('');
-
-        return `
-          <div class="user-row">
-            <div class="user-row-top">
-              <div>
-                <strong>${escapeHtml(u.full_name || 'Без имени')}</strong>
-                <div class="user-meta">${escapeHtml(u.username || '')} • ID: ${u.tg_id}</div>
+            <div class="stats-4">
+              <div class="stat-box">
+                <div class="stat-num" id="stat-users" style="color:var(--accent);">0</div>
+                <div class="stat-lbl">Участники</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="stat-msgs" style="color:var(--accent-teal);">0</div>
+                <div class="stat-lbl">Сообщений</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="stat-hugs" style="color:var(--accent-pink);">0</div>
+                <div class="stat-lbl">Объятий</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-num" id="stat-done" style="color:var(--accent-amber);">3</div>
+                <div class="stat-lbl">Готово</div>
               </div>
             </div>
-            <div class="user-edit-grid">
-              <select id="role-${u.tg_id}">${roleOptions}</select>
-              <select id="dept-${u.tg_id}">${deptOptions}</select>
-              <button class="btn btn-primary btn-sm" onclick="saveUserRole(${u.tg_id})">ОК</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🤍 Как ты сегодня?</span>
+              <span class="card-sub" id="vibe-label">Отметь вайб</span>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted);">Отметь настроение — оно попадёт в общий пульс команды.</p>
+            <div class="vibe-grid">
+              <button class="vibe-btn" onclick="selectVibe(this, 'Штормит ⛈️')">⛈️</button>
+              <button class="vibe-btn" onclick="selectVibe(this, 'Тревожно 😟')">😟</button>
+              <button class="vibe-btn" onclick="selectVibe(this, 'Ровно 🙂')">🙂</button>
+              <button class="vibe-btn" onclick="selectVibe(this, 'Тепло 😊')">😊</button>
+              <button class="vibe-btn" onclick="selectVibe(this, 'Дзен 🧘')">🧘</button>
+            </div>
+            <div class="vibe-bar">
+              <div style="width:15%; background:#f43f5e;"></div>
+              <div style="width:20%; background:#f59e0b;"></div>
+              <div style="width:30%; background:#38bdf8;"></div>
+              <div style="width:25%; background:#2dd4bf;"></div>
+              <div style="width:10%; background:#a855f7;"></div>
             </div>
           </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📢 Канал «НеНервы»</span>
+              <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary">Открыть</a>
+            </div>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Новости IT-волонтеров ДВФУ, мемы, анонсы воркшопов и поддержка.</p>
+            <button class="btn btn-pink" onclick="sendHug()">🤗 Отправить тёплое объятие в чат</button>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🧘 Таймер анти-выгорания (3 мин)</span>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted);">Дыхание 4-4-4: вдох 4 сек, задержка 4 сек, выдох 4 сек.</p>
+            <div class="timer-display" id="timer-display">03:00</div>
+            <div class="btn-row" style="justify-content:center;">
+              <button class="btn btn-primary" onclick="toggleTimer()" id="timer-btn">▶ Старт</button>
+              <button class="btn" onclick="resetTimer()">↺ Сброс</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🏆 Ваши ачивки</span>
+              <button class="btn" onclick="switchTab('fun')">Открыть приколы</button>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted);">Забота о себе тоже считается — отмечай вайб и поддерживай коллег.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ЛЕНТА -->
+    <section class="tab-pane" id="tab-feed">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📡 Лента сообщества @nenervidvfu</span>
+          <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary">Перейти в канал</a>
+        </div>
+        <div class="member-row" style="flex-direction:column; align-items:flex-start;">
+          <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">ЗАКРЕП • НЕ НЕРВЫ</div>
+          <div style="font-size:15px; font-weight:700;">Добро пожаловать в мини-приложение НеНервы!</div>
+          <p style="font-size:13px; color:var(--text-muted);">Здесь мы следим за пульсом команды, общаемся в живом чате, планируем движи и не даём друг другу выгореть на дедлайнах.</p>
+        </div>
+        <div class="member-row" style="flex-direction:column; align-items:flex-start;">
+          <div style="font-size:11px; color:var(--accent-amber); font-weight:700;">АНОНС ВОРКШОПА</div>
+          <div style="font-size:15px; font-weight:700;">Воркшоп: скетчи без перфекционизма</div>
+          <p style="font-size:13px; color:var(--text-muted);">Собираемся в кампусе ДВФУ, рисуем, пьём чай и разгружаем голову после пар.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ЧАТ -->
+    <section class="tab-pane" id="tab-chat">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">💬 Чат поддержки</span>
+          <button class="btn" onclick="loadChat()">↻ Обновить</button>
+        </div>
+
+        <div id="chat-messages" class="chat-box">
+          <div style="text-align:center; color:var(--text-muted); padding:20px;">Загрузка сообщений...</div>
+        </div>
+
+        <form class="chat-form" onsubmit="sendMessage(event)">
+          <input type="text" id="chat-input" class="input-field" placeholder="Напишите сообщение..." autocomplete="off" />
+          <button type="submit" class="btn btn-primary" style="padding:0 18px; font-size:16px;">➤</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 4. КОМАНДА -->
+    <section class="tab-pane" id="tab-team">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👤 Мой профиль</span>
+          <span class="role-pill" id="profile-role-badge">Участник</span>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; font-size:13px;">
+          <div class="stat-box" style="text-align:left; padding:12px;">
+            <div class="stat-lbl">Имя</div>
+            <div id="prof-name" style="font-weight:700; margin-top:4px;">—</div>
+          </div>
+          <div class="stat-box" style="text-align:left; padding:12px;">
+            <div class="stat-lbl">Username</div>
+            <div id="prof-username" style="font-weight:700; margin-top:4px;">—</div>
+          </div>
+          <div class="stat-box" style="text-align:left; padding:12px;">
+            <div class="stat-lbl">Отдел</div>
+            <div id="prof-dept" style="font-weight:700; margin-top:4px;">—</div>
+          </div>
+          <div class="stat-box" style="text-align:left; padding:12px;">
+            <div class="stat-lbl">Telegram ID</div>
+            <div id="prof-id" style="font-weight:700; margin-top:4px;">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">👥 Участники сообщества</span>
+          <button class="btn" onclick="loadUsers()">↻ Обновить</button>
+        </div>
+        <div id="team-list">
+          <div style="color:var(--text-muted); font-size:13px;">Загрузка списка...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ДОСКА -->
+    <section class="tab-pane" id="tab-board">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📋 Доска задач по отделам</span>
+          <span class="card-sub">Этап 2: интерактивная доска</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:14px;">Базовый предпросмотр задач сообщества (на Этапе 2 подключим создание и перетаскивание задач в базу Supabase).</p>
+        <div class="member-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Запуск Mini App «НеНервы»</div>
+            <div style="font-size:12px; color:var(--text-muted);">Отдел: Руководство • IT</div>
+          </div>
+          <span class="role-pill" style="color:var(--accent-teal); border-color:var(--accent-teal);">В работе</span>
+        </div>
+        <div class="member-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">Пост-анонс в канале @nenervidvfu</div>
+            <div style="font-size:12px; color:var(--text-muted);">Отдел: Медиа и СММ</div>
+          </div>
+          <span class="role-pill">К выполнению</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ДВИЖ -->
+    <section class="tab-pane" id="tab-events">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔥 Расписание движей НеНервов</span>
+          <span class="card-sub">Этап 2: запись на события</span>
+        </div>
+        <div class="member-row">
+          <div>
+            <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">16 ДЕКАБРЯ • 15:00 • КАМПУС ДВФУ</div>
+            <div style="font-size:15px; font-weight:700; margin:2px 0;">Воркшоп: скетчи без перфекционизма</div>
+            <div style="font-size:12px; color:var(--text-muted);">Тёплая встреча, чай и антистресс-рисование.</div>
+          </div>
+          <button class="btn btn-primary" onclick="showToast('Вы отметились на движ!')">✋ Пойду</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ПРИКОЛЫ -->
+    <section class="tab-pane" id="tab-fun">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">✨ Антистресс-приколы и ачивки</span>
+        </div>
+        <div class="member-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">🤗 Мастер объятий</div>
+            <div style="font-size:12px; color:var(--text-muted);">Отправь тёплое объятие коллегам в общий чат</div>
+          </div>
+          <button class="btn btn-pink" style="width:auto;" onclick="sendHug()">Обнять</button>
+        </div>
+        <div class="member-row">
+          <div>
+            <div style="font-weight:700; font-size:14px;">🫧 Лопни пупырку</div>
+            <div style="font-size:12px; color:var(--text-muted);">Кликни для мгновенного сброса напряжения</div>
+          </div>
+          <button class="btn btn-primary" onclick="popBubble(this)">Чпок! (0)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. АДМИНКА (Только для ID 563292847) -->
+    <section class="tab-pane" id="tab-admin">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">⚙️ Конструктор ролей и отделов</span>
+        </div>
+        <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">Добавляйте новые названия — они сразу появятся в выпадающих списках у всех участников.</p>
+
+        <div style="margin-bottom:14px;">
+          <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Роли в сообществе:</div>
+          <div class="tag-list" id="admin-roles-tags"></div>
+          <div class="chat-form">
+            <input type="text" id="new-role-input" class="input-field" placeholder="Новая роль (напр. Куратор)" />
+            <button type="button" class="btn btn-primary" onclick="addCustomRole()">+ Добавить</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Отделы:</div>
+          <div class="tag-list" id="admin-depts-tags"></div>
+          <div class="chat-form">
+            <input type="text" id="new-dept-input" class="input-field" placeholder="Новый отдел (напр. Медиа)" />
+            <button type="button" class="btn btn-primary" onclick="addCustomDept()">+ Добавить</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🛡️ Управление участниками</span>
+          <button class="btn" onclick="loadUsers()">↻ Обновить</button>
+        </div>
+        <div id="admin-users-list">
+          <div style="color:var(--text-muted); font-size:13px;">Загрузка списка...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Mobile Bottom Navigation (7 + 1 tabs) -->
+<nav class="bottom-nav" id="mobile-nav">
+  <button class="bnav-btn active" data-tab="pulse">
+    <span class="bnav-icon">🏠</span><span>Пульс</span>
+  </button>
+  <button class="bnav-btn" data-tab="feed">
+    <span class="bnav-icon">📡</span><span>Лента</span>
+  </button>
+  <button class="bnav-btn" data-tab="chat">
+    <span class="bnav-icon">💬</span><span>Чат</span>
+  </button>
+  <button class="bnav-btn" data-tab="team">
+    <span class="bnav-icon">👥</span><span>Команда</span>
+  </button>
+  <button class="bnav-btn" data-tab="board">
+    <span class="bnav-icon">📋</span><span>Доска</span>
+  </button>
+  <button class="bnav-btn" data-tab="events">
+    <span class="bnav-icon">🔥</span><span>Движ</span>
+  </button>
+  <button class="bnav-btn" data-tab="fun">
+    <span class="bnav-icon">✨</span><span>Приколы</span>
+  </button>
+  <button class="bnav-btn" data-tab="admin" id="mobile-admin-btn" style="display:none; color:#fbbf24;">
+    <span class="bnav-icon">🛡️</span><span>Админ</span>
+  </button>
+</nav>
+
+<script>
+  const SUPABASE_URL = "https://lmzponnzluqxvtgtqnzp.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry";
+  const ADMIN_ID = 563292847;
+
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+  }
+
+  let currentUser = {
+    tg_id: ADMIN_ID,
+    first_name: "Никита",
+    last_name: "",
+    username: "@LizardDee",
+    photo_url: "",
+    role: "Админ",
+    department: "Руководство"
+  };
+
+  let allUsers = [];
+  let customRoles = JSON.parse(localStorage.getItem("nn_roles") || '["Участник", "Волонтёр", "Куратор", "Руководитель", "Админ"]');
+  let customDepts = JSON.parse(localStorage.getItem("nn_depts") || '["Общий", "Руководство", "IT-разработка", "Медиа и СММ", "Мероприятия"]');
+
+  const advices = [
+    "Сон — лучший менеджер рисков.",
+    "Маленький шаг сегодня лучше идеального плана завтра.",
+    "Выпей стакан воды и расправь плечи прямо сейчас.",
+    "Ни один дедлайн не стоит твоих нервных клеток.",
+    "Разбей большую задачу на шаги по 15 минут — и станет легче.",
+    "Похвали себя за то, что уже сделал сегодня."
+  ];
+  let adviceIdx = 0;
+
+  function showToast(msg, isError = false) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.style.background = isError ? "#f43f5e" : "#10b981";
+    el.style.color = isError ? "#fff" : "#04130d";
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+    const target = document.getElementById("tab-" + tabName);
+    if (target) target.classList.add("active");
+
+    document.querySelectorAll(".nav-btn, .bnav-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.tab === tabName);
+    });
+
+    if (tabName === "chat") loadChat();
+    if (tabName === "team" || tabName === "admin") loadUsers();
+  }
+
+  document.querySelectorAll(".nav-btn, .bnav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  function updateClock() {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+    const dateStr = now.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const sideClock = document.getElementById("clock-side");
+    if (sideClock) sideClock.textContent = timeStr;
+    const gDate = document.getElementById("greeting-date");
+    if (gDate) gDate.textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1) + " • " + timeStr;
+  }
+  setInterval(updateClock, 15000);
+  updateClock();
+
+  function renderProfileUI() {
+    const displayName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ") || currentUser.username || "Участник";
+    const role = currentUser.role || "Участник";
+    const dept = currentUser.department || "Общий";
+
+    document.getElementById("greeting-title").textContent = `Привет, ${displayName} 👋`;
+    document.getElementById("top-role-pill").textContent = `${role} • ${dept}`;
+    document.getElementById("side-name").textContent = displayName;
+    document.getElementById("side-role").textContent = `Отдел: ${dept}`;
+
+    document.getElementById("profile-role-badge").textContent = role;
+    document.getElementById("prof-name").textContent = displayName;
+    document.getElementById("prof-username").textContent = currentUser.username || "—";
+    document.getElementById("prof-dept").textContent = dept;
+    document.getElementById("prof-id").textContent = currentUser.tg_id;
+
+    if (currentUser.photo_url) {
+      document.getElementById("top-avatar").innerHTML = `<img src="${currentUser.photo_url}" alt="">`;
+      document.getElementById("side-avatar").innerHTML = `<img src="${currentUser.photo_url}" alt="">`;
+    } else {
+      const letter = displayName.charAt(0).toUpperCase();
+      document.getElementById("top-avatar").textContent = letter;
+      document.getElementById("side-avatar").textContent = letter;
+    }
+
+    if (Number(currentUser.tg_id) === ADMIN_ID) {
+      document.getElementById("desktop-admin-btn").style.display = "flex";
+      document.getElementById("mobile-admin-btn").style.display = "flex";
+    }
+  }
+
+  async function initUser() {
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      const u = tg.initDataUnsafe.user;
+      currentUser.tg_id = Number(u.id);
+      currentUser.first_name = u.first_name || "";
+      currentUser.last_name = u.last_name || "";
+      currentUser.username = u.username ? "@" + u.username : "";
+      currentUser.photo_url = u.photo_url || "";
+    }
+
+    if (currentUser.tg_id === ADMIN_ID) {
+      currentUser.role = "Админ";
+      currentUser.department = "Руководство";
+    }
+
+    renderProfileUI();
+
+    try {
+      const { data: existing } = await sb
+        .from("app_users")
+        .select("*")
+        .eq("tg_id", currentUser.tg_id)
+        .maybeSingle();
+
+      if (existing) {
+        currentUser.role = existing.role || currentUser.role;
+        currentUser.department = existing.department || existing.dept || currentUser.department;
+        if (!currentUser.first_name && existing.first_name) currentUser.first_name = existing.first_name;
+        if (!currentUser.username && existing.username) currentUser.username = existing.username;
+
+        await sb.from("app_users").update({
+          first_name: currentUser.first_name || existing.first_name,
+          last_name: currentUser.last_name || existing.last_name,
+          username: currentUser.username || existing.username,
+          photo_url: currentUser.photo_url || existing.photo_url
+        }).eq("tg_id", currentUser.tg_id);
+      } else {
+        await sb.from("app_users").insert([{
+          tg_id: currentUser.tg_id,
+          first_name: currentUser.first_name,
+          last_name: currentUser.last_name,
+          username: currentUser.username,
+          photo_url: currentUser.photo_url,
+          role: currentUser.role
+        }]);
+      }
+      renderProfileUI();
+    } catch (e) {
+      console.error("User sync error:", e);
+    }
+  }
+
+  // Exact schema of app_chat: id (text), tg_id (int8), name (text), dept (text), text (text), ts (int8)
+  async function loadChat() {
+    const box = document.getElementById("chat-messages");
+    try {
+      const { data, error } = await sb
+        .from("app_chat")
+        .select("*")
+        .order("ts", { ascending: true })
+        .limit(80);
+
+      if (error) throw error;
+
+      const msgs = data || [];
+      document.getElementById("badge-chat").textContent = msgs.length;
+      document.getElementById("stat-msgs").textContent = msgs.length;
+
+      const hugsCount = msgs.filter(m => (m.text || "").includes("🤗")).length;
+      document.getElementById("stat-hugs").textContent = hugsCount;
+
+      if (msgs.length === 0) {
+        box.innerHTML = `<div style="text-align:center; color:var(--text-muted); padding:24px;">Сообщений пока нет. Напишите первым! 👋</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const isMine = Number(m.tg_id) === Number(currentUser.tg_id);
+        const isHug = (m.text || "").includes("отправил(а) тёплое объятие");
+        const time = m.ts ? new Date(Number(m.ts)).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
+        return `
+          <div class="msg-item ${isMine ? "mine" : ""} ${isHug ? "hug" : ""}">
+            <div class="msg-meta">
+              <span class="msg-author">${escapeHtml(m.name || "Участник")}</span>
+              ${m.dept ? `<span class="msg-dept">${escapeHtml(m.dept)}</span>` : ""}
+              <span style="margin-left:auto;">${time}</span>
+            </div>
+            <div class="msg-text">${escapeHtml(m.text || "")}</div>
+          </div>
         `;
-      }).join('');
+      }).join("");
+
+      box.scrollTop = box.scrollHeight;
+    } catch (err) {
+      console.error("Chat load error:", err);
+      box.innerHTML = `<div style="text-align:center; color:#f87171; padding:16px;">Ошибка загрузки чата: ${escapeHtml(err.message || "проверьте соединение")}</div>`;
     }
+  }
 
-    async function saveUserRole(targetTgId) {
-      const newRole = document.getElementById('role-' + targetTgId).value;
-      const newDept = document.getElementById('dept-' + targetTgId).value;
+  async function sendMessage(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById("chat-input");
+    const text = input.value.trim();
+    if (!text) return;
 
-      const { error } = await db
-        .from('app_users')
-        .update({ role: newRole, department: newDept })
-        .eq('tg_id', targetTgId);
+    input.value = "";
+    await pushChatRow(text);
+  }
 
-      if (!error) {
-        showToast('Роль и отдел сохранены!');
-        const idx = cachedUsers.findIndex(item => Number(item.tg_id) === Number(targetTgId));
-        if (idx !== -1) {
-          cachedUsers[idx].role = newRole;
-          cachedUsers[idx].department = newDept;
-        }
-        if (Number(targetTgId) === Number(currentUserRecord.tg_id)) {
-          currentUserRecord.role = newRole;
-          currentUserRecord.department = newDept;
-          updateProfileUI();
-        }
-      } else {
-        showToast('Ошибка сохранения');
+  async function pushChatRow(text) {
+    const authorName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ") || currentUser.username || "Участник";
+    const row = {
+      id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      tg_id: Number(currentUser.tg_id),
+      name: authorName,
+      dept: `${currentUser.role || "Участник"} • ${currentUser.department || "Общий"}`,
+      text: text,
+      ts: Date.now()
+    };
+
+    try {
+      const { error } = await sb.from("app_chat").insert([row]);
+      if (error) throw error;
+      await loadChat();
+    } catch (err) {
+      console.error("Send error:", err);
+      showToast("Ошибка отправки: " + (err.message || ""), true);
+    }
+  }
+
+  async function sendHug() {
+    await pushChatRow("🤗 отправил(а) тёплое объятие всей команде НеНервы!");
+    showToast("Тёплое объятие отправлено в чат! 🤗");
+  }
+
+  async function loadUsers() {
+    try {
+      const { data, error } = await sb.from("app_users").select("*");
+      if (error) throw error;
+
+      allUsers = data || [];
+      document.getElementById("badge-team").textContent = allUsers.length;
+      document.getElementById("stat-users").textContent = allUsers.length;
+
+      const teamList = document.getElementById("team-list");
+      teamList.innerHTML = allUsers.map(u => {
+        const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || ("ID " + u.tg_id);
+        return `
+          <div class="member-row">
+            <div>
+              <div style="font-weight:700; font-size:14px;">${escapeHtml(name)}</div>
+              <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(u.username || "")} • ${escapeHtml(u.department || "Общий")}</div>
+            </div>
+            <span class="role-pill">${escapeHtml(u.role || "Участник")}</span>
+          </div>
+        `;
+      }).join("") || `<div style="color:var(--text-muted);">Пока нет участников</div>`;
+
+      renderAdminPanel();
+    } catch (err) {
+      console.error("Users load error:", err);
+    }
+  }
+
+  function renderAdminPanel() {
+    const rolesBox = document.getElementById("admin-roles-tags");
+    const deptsBox = document.getElementById("admin-depts-tags");
+    if (!rolesBox || !deptsBox) return;
+
+    rolesBox.innerHTML = customRoles.map((r, i) => `
+      <span class="tag-chip">${escapeHtml(r)} <button onclick="removeRole(${i})">×</button></span>
+    `).join("");
+
+    deptsBox.innerHTML = customDepts.map((d, i) => `
+      <span class="tag-chip">${escapeHtml(d)} <button onclick="removeDept(${i})">×</button></span>
+    `).join("");
+
+    const adminList = document.getElementById("admin-users-list");
+    adminList.innerHTML = allUsers.map(u => {
+      const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || ("ID " + u.tg_id);
+      const roleOpts = customRoles.map(r => `<option value="${escapeHtml(r)}" ${u.role === r ? "selected" : ""}>${escapeHtml(r)}</option>`).join("");
+      const deptOpts = customDepts.map(d => `<option value="${escapeHtml(d)}" ${(u.department || "Общий") === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
+
+      return `
+        <div class="member-row">
+          <div>
+            <div style="font-weight:700; font-size:13px;">${escapeHtml(name)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">ID: ${u.tg_id}</div>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <select class="select-sm" id="role-sel-${u.tg_id}">${roleOpts}</select>
+            <select class="select-sm" id="dept-sel-${u.tg_id}">${deptOpts}</select>
+            <button class="btn btn-primary" style="padding:6px 10px;" onclick="saveUserRole(${u.tg_id})">ОК</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function addCustomRole() {
+    const inp = document.getElementById("new-role-input");
+    const val = inp.value.trim();
+    if (!val || customRoles.includes(val)) return;
+    customRoles.push(val);
+    localStorage.setItem("nn_roles", JSON.stringify(customRoles));
+    inp.value = "";
+    renderAdminPanel();
+    showToast("Роль добавлена");
+  }
+
+  function removeRole(idx) {
+    if (customRoles.length <= 1) return;
+    customRoles.splice(idx, 1);
+    localStorage.setItem("nn_roles", JSON.stringify(customRoles));
+    renderAdminPanel();
+  }
+
+  function addCustomDept() {
+    const inp = document.getElementById("new-dept-input");
+    const val = inp.value.trim();
+    if (!val || customDepts.includes(val)) return;
+    customDepts.push(val);
+    localStorage.setItem("nn_depts", JSON.stringify(customDepts));
+    inp.value = "";
+    renderAdminPanel();
+    showToast("Отдел добавлен");
+  }
+
+  function removeDept(idx) {
+    if (customDepts.length <= 1) return;
+    customDepts.splice(idx, 1);
+    localStorage.setItem("nn_depts", JSON.stringify(customDepts));
+    renderAdminPanel();
+  }
+
+  async function saveUserRole(tgId) {
+    const newRole = document.getElementById("role-sel-" + tgId).value;
+    const newDept = document.getElementById("dept-sel-" + tgId).value;
+
+    try {
+      const { error } = await sb
+        .from("app_users")
+        .update({ role: newRole })
+        .eq("tg_id", tgId);
+
+      if (error) throw error;
+
+      if (Number(tgId) === Number(currentUser.tg_id)) {
+        currentUser.role = newRole;
+        currentUser.department = newDept;
+        renderProfileUI();
       }
+      showToast("Роль обновлена!");
+      await loadUsers();
+    } catch (err) {
+      showToast("Ошибка сохранения: " + (err.message || ""), true);
     }
+  }
 
-    // === ТАЙМЕР АНТИ-ВЫГОРАНИЯ ===
-    let timerSeconds = 180;
-    let timerInterval = null;
+  // Pulse widgets
+  function nextAdvice() {
+    adviceIdx = (adviceIdx + 1) % advices.length;
+    document.getElementById("advice-text").textContent = advices[adviceIdx];
+  }
 
-    function updateTimerUI() {
-      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
-      const s = String(timerSeconds % 60).padStart(2, '0');
-      document.getElementById('timer-display').textContent = `${m}:${s}`;
+  async function shareAdviceToChat() {
+    const txt = document.getElementById("advice-text").textContent;
+    await pushChatRow(`🧭 Совет дня: «${txt}»`);
+    showToast("Совет отправлен в чат!");
+  }
 
-      if (timerInterval) {
-        const phase = (180 - timerSeconds) % 12;
-        const guide = document.getElementById('breath-text');
-        if (phase < 4) guide.textContent = '🌬️ Медленный вдох (4 сек)...';
-        else if (phase < 8) guide.textContent = '⏸️ Задержите дыхание (4 сек)...';
-        else guide.textContent = '🍃 Плавный выдох (4 сек)...';
-      }
-    }
+  function selectVibe(btn, label) {
+    document.querySelectorAll(".vibe-btn").forEach(b => b.classList.remove("selected"));
+    btn.classList.add("selected");
+    document.getElementById("vibe-label").textContent = label;
+    showToast("Вайб дня отмечен: " + label);
+  }
 
-    function toggleTimer() {
-      const btn = document.getElementById('timer-start-btn');
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        btn.textContent = '▶ Продолжить';
-        document.getElementById('breath-text').textContent = 'Пауза';
-      } else {
-        btn.textContent = '⏸ Пауза';
-        updateTimerUI();
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            updateTimerUI();
-          } else {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            btn.textContent = '▶ Старт';
-            document.getElementById('breath-text').textContent = '✨ Отлично! Вы восстановили силы.';
-            if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-          }
-        }, 1000);
-      }
-    }
+  // Timer
+  let timerSeconds = 180;
+  let timerInterval = null;
 
-    function resetTimer() {
+  function renderTimer() {
+    const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+    const s = String(timerSeconds % 60).padStart(2, "0");
+    document.getElementById("timer-display").textContent = `${m}:${s}`;
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("timer-btn");
+    if (timerInterval) {
       clearInterval(timerInterval);
       timerInterval = null;
-      timerSeconds = 180;
-      document.getElementById('timer-start-btn').textContent = '▶ Старт';
-      document.getElementById('breath-text').textContent = 'Нажмите «Старт», чтобы начать спокойный цикл';
-      updateTimerUI();
+      btn.textContent = "▶ Старт";
+    } else {
+      btn.textContent = "⏸ Пауза";
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          renderTimer();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "▶ Старт";
+          showToast("Пауза завершена! Стало спокойнее 🧘");
+        }
+      }, 1000);
     }
+  }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    timerSeconds = 180;
+    document.getElementById("timer-btn").textContent = "▶ Старт";
+    renderTimer();
+  }
 
-    // Запуск при открытии
-    loadCatalogs();
-    initUser();
-    loadChat();
-    setInterval(loadChat, 8000);
-  </script>
+  let pops = 0;
+  function popBubble(btn) {
+    pops++;
+    btn.textContent = `Чпок! (${pops})`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  (async function boot() {
+    await initUser();
+    await Promise.all([loadChat(), loadUsers()]);
+  })();
+</script>
 </body>
 </html>
