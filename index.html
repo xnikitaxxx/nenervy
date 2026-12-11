@@ -150,6 +150,12 @@
     }
     .tag button { background: none; border: none; color: inherit; cursor: pointer; font-weight: 700; font-size: 14px; }
 
+    /* Feed post image */
+    .feed-img {
+      width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; margin: 6px 0;
+      border: 1px solid var(--border);
+    }
+
     /* Tab Panes */
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
@@ -304,13 +310,13 @@
       </div>
     </section>
 
-    <!-- 2. ЛЕНТА (Автозагрузка постов из @nenervidvfu) -->
+    <!-- 2. ЛЕНТА (Мульти-прокси загрузка постов из @nenervidvfu) -->
     <section class="tab-pane" id="tab-feed">
       <div class="card">
         <div class="card-header">
           <span class="card-title">📡 Лента сообщества @nenervidvfu</span>
           <div style="display:flex; gap:6px;">
-            <button class="btn" onclick="loadFeed()" title="Обновить посты">↻</button>
+            <button class="btn" onclick="loadFeed(true)" title="Обновить посты">↻</button>
             <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary">В канал</a>
           </div>
         </div>
@@ -574,38 +580,102 @@
     }
   }
 
-  // Load Feed from @nenervidvfu
-  async function loadFeed() {
+  // Fetch helper with timeout & multi-proxy fallback for @nenervidvfu
+  async function fetchChannelHtml(channelUrl) {
+    const proxies = [
+      async (u) => {
+        const r = await fetch("https://corsproxy.io/?" + encodeURIComponent(u), { signal: AbortSignal.timeout(7000) });
+        if (!r.ok) throw new Error("corsproxy failed");
+        return await r.text();
+      },
+      async (u) => {
+        const r = await fetch("https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u), { signal: AbortSignal.timeout(7000) });
+        if (!r.ok) throw new Error("codetabs failed");
+        return await r.text();
+      },
+      async (u) => {
+        const r = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(u) + "&t=" + Date.now(), { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) throw new Error("allorigins failed");
+        const j = await r.json();
+        return j.contents || "";
+      }
+    ];
+
+    for (const proxyFn of proxies) {
+      try {
+        const html = await proxyFn(channelUrl);
+        if (html && html.includes("tgme_widget_message")) {
+          return html;
+        }
+      } catch (err) {
+        console.warn("Proxy fallback:", err.message);
+      }
+    }
+    return null;
+  }
+
+  function renderFeedPosts(postsData) {
     const box = document.getElementById("feed-list");
     if (!box) return;
-    box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Обновляем посты из @nenervidvfu...</div>`;
+    box.innerHTML = postsData.map(item => `
+      <div class="member-row" style="flex-direction:column; align-items:flex-start;">
+        <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">@nenervidvfu • ${escapeHtml(item.date)}</div>
+        ${item.img ? `<img src="${escapeHtml(item.img)}" class="feed-img" alt="post image" loading="lazy" />` : ""}
+        <div style="font-size:13px; line-height:1.45; margin:4px 0; white-space:pre-line;">${escapeHtml(item.text)}</div>
+        <a href="${escapeHtml(item.href)}" target="_blank" class="btn" style="padding:5px 10px; font-size:11px;">Открыть пост в Telegram ↗</a>
+      </div>
+    `).join("");
+  }
+
+  async function loadFeed(forceRefresh = false) {
+    const box = document.getElementById("feed-list");
+    if (!box) return;
+
+    const cached = JSON.parse(localStorage.getItem("nn_feed_cache") || "null");
+    if (cached && cached.length && !forceRefresh) {
+      renderFeedPosts(cached);
+    } else {
+      box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Загружаем свежие посты из @nenervidvfu...</div>`;
+    }
+
     try {
-      const res = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent("https://t.me/s/nenervidvfu"));
-      const json = await res.json();
-      const doc = new DOMParser().parseFromString(json.contents, "text/html");
-      const posts = Array.from(doc.querySelectorAll(".tgme_widget_message_wrap")).slice(-6).reverse();
-      if (!posts.length) throw new Error("Пусто");
-      box.innerHTML = posts.map(p => {
+      const html = await fetchChannelHtml("https://t.me/s/nenervidvfu");
+      if (!html) throw new Error("Не удалось получить HTML канала");
+
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      const wraps = Array.from(doc.querySelectorAll(".tgme_widget_message_wrap")).slice(-8).reverse();
+      const parsed = wraps.map(p => {
         const textEl = p.querySelector(".tgme_widget_message_text");
         const dateEl = p.querySelector("time");
         const linkEl = p.querySelector(".tgme_widget_message_date");
-        const rawText = textEl ? textEl.innerText.trim() : "Медиа-пост в канале @nenervidvfu";
-        const shortText = rawText.length > 280 ? rawText.slice(0, 280) + "..." : rawText;
+        const photoEl = p.querySelector(".tgme_widget_message_photo_wrap");
+
+        let imgUrl = "";
+        if (photoEl && photoEl.style && photoEl.style.backgroundImage) {
+          const match = photoEl.style.backgroundImage.match(/url\(['"]?(.*?)['"]?\)/);
+          if (match && match[1]) imgUrl = match[1];
+        }
+
+        const rawText = textEl ? textEl.innerText.trim() : (imgUrl ? "Фото-пост в канале @nenervidvfu" : "Публикация в канале @nenervidvfu");
+        const shortText = rawText.length > 320 ? rawText.slice(0, 320) + "..." : rawText;
         const date = dateEl ? new Date(dateEl.getAttribute("datetime")).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "Недавно";
         const href = linkEl ? linkEl.href : "https://t.me/nenervidvfu";
-        return `<div class="member-row" style="flex-direction:column; align-items:flex-start;">
-          <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">@nenervidvfu • ${date}</div>
-          <div style="font-size:13px; line-height:1.45; margin:4px 0; white-space:pre-line;">${escapeHtml(shortText)}</div>
-          <a href="${href}" target="_blank" class="btn" style="padding:5px 10px; font-size:11px;">Открыть пост в Telegram ↗</a>
-        </div>`;
-      }).join("");
+
+        return { text: shortText, date, href, img: imgUrl };
+      }).filter(x => x.text);
+
+      if (!parsed.length) throw new Error("Посты не найдены");
+      localStorage.setItem("nn_feed_cache", JSON.stringify(parsed));
+      renderFeedPosts(parsed);
     } catch (e) {
-      box.innerHTML = `<div class="member-row" style="flex-direction:column; align-items:flex-start;">
-        <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">ЗАКРЕП • НЕ НЕРВЫ</div>
-        <div style="font-size:14px; font-weight:700;">Добро пожаловать в мини-приложение НеНервы!</div>
-        <p class="card-sub">Свежие публикации и анонсы доступны напрямую в канале сообщества.</p>
-        <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary" style="margin-top:6px;">Перейти в @nenervidvfu</a>
-      </div>`;
+      if (!cached || !cached.length) {
+        box.innerHTML = `<div class="member-row" style="flex-direction:column; align-items:flex-start;">
+          <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">КАНАЛ @NENERVIDVFU</div>
+          <div style="font-size:14px; font-weight:700;">Свежие новости и анонсы IT-волонтеров ДВФУ</div>
+          <p class="card-sub">Прямая загрузка превью временно ограничена сетью. Нажмите «↻» чуть позже или откройте канал напрямую.</p>
+          <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary" style="margin-top:6px;">Перейти в @nenervidvfu</a>
+        </div>`;
+      }
     }
   }
 
