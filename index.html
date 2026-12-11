@@ -41,10 +41,13 @@
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--accent-teal); color: #042f2e; border-color: transparent; }
   .btn-blue { background: var(--accent-blue); color: #fff; border-color: transparent; }
+  .btn-purple { background: rgba(139, 92, 246, 0.2); color: #ddd6fe; border-color: rgba(139, 92, 246, 0.45); }
+  .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
   .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
 
-  .input, .select { width: 100%; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none; }
-  .input:focus, .select:focus { border-color: var(--accent-teal); }
+  .input, .select, .textarea { width: 100%; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none; }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--accent-teal); }
+  .textarea { resize: vertical; min-height: 58px; }
 
   /* Stats Grid */
   .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
@@ -68,6 +71,20 @@
   .list-item { background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
   .feed-date { font-size: 11px; color: var(--accent-teal); font-weight: 700; margin-bottom: 4px; }
   .feed-text { font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
+
+  /* Tasks Board */
+  .filter-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .pill { background: rgba(255,255,255,0.05); border: 1px solid var(--border); color: var(--text-muted); border-radius: 999px; padding: 5px 11px; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .pill.active { background: rgba(20, 184, 166, 0.18); border-color: var(--accent-teal); color: var(--accent-teal); }
+  .status-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid transparent; }
+  .st-todo { background: rgba(148, 163, 184, 0.15); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.3); }
+  .st-progress { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.35); }
+  .st-done { background: rgba(20, 184, 166, 0.16); color: #5eead4; border-color: rgba(20, 184, 166, 0.35); }
+
+  /* Events */
+  .event-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--accent-amber); font-weight: 700; margin-bottom: 5px; }
+  .participants-box { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .p-chip { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 999px; padding: 2px 8px; font-size: 11px; color: #cbd5e1; }
 
   /* Chat */
   .chat-box { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding-right: 2px; }
@@ -118,16 +135,16 @@
         <div class="stat-lbl">Участников в базе</div>
       </div>
       <div class="stat-box">
+        <div class="stat-val" id="stat-tasks">0</div>
+        <div class="stat-lbl">Активных задач</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-events">0</div>
+        <div class="stat-lbl">Ближайших движей</div>
+      </div>
+      <div class="stat-box">
         <div class="stat-val" id="stat-hugs">0</div>
         <div class="stat-lbl">Отправлено объятий</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="stat-msgs">0</div>
-        <div class="stat-lbl">Сообщений в чате</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val" id="stat-posts">0</div>
-        <div class="stat-lbl">Постов в ленте</div>
       </div>
     </div>
 
@@ -203,31 +220,56 @@
     </div>
   </section>
 
-  <!-- TAB 5: ДОСКА -->
+  <!-- TAB 5: ДОСКА ЗАДАЧ -->
   <section class="tab-pane" id="tab-board">
     <div class="card">
-      <div class="card-header"><span class="card-title">📋 Доска задач по отделам</span></div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Интерактивная доска с синхронизацией в Supabase будет подключена на следующем шаге (Подэтап 2.2).</p>
-      <div class="list-item">
-        <div class="feed-date">МЕДИА И ДИЗАЙН • В РАБОТЕ</div>
-        <div style="font-size:13px; font-weight:600;">Оформление анонса ближайшего митапа в ДВФУ</div>
+      <div class="card-header">
+        <span class="card-title">➕ Новая задача</span>
       </div>
-      <div class="list-item">
-        <div class="feed-date">РАЗРАБОТКА • К ВЫПОЛНЕНИЮ</div>
-        <div style="font-size:13px; font-weight:600;">Подключение интерактивного трекера задач к базе</div>
+      <form onsubmit="createTask(event)" style="display:flex; flex-direction:column; gap:8px;">
+        <input type="text" id="task-title-input" class="input" placeholder="Что нужно сделать? (напр. Сверстать афишу)" maxlength="160" required>
+        <div style="display:grid; grid-template-columns: 1fr auto; gap:8px;">
+          <select id="task-dept-select" class="select"></select>
+          <button type="submit" class="btn btn-primary">+ Добавить</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📋 Доска задач по отделам</span>
+        <button class="btn btn-sm" onclick="loadTasks()">↻</button>
+      </div>
+      <div class="filter-pills" id="task-dept-filters"></div>
+      <div style="font-size:11px; color:var(--text-muted); margin-bottom:8px;">Нажмите на статус задачи, чтобы переключить его:</div>
+      <div id="tasks-list">
+        <div style="color:var(--text-muted); font-size:13px;">Загрузка задач...</div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 6: ДВИЖ -->
+  <!-- TAB 6: ДВИЖ (МЕРОПРИЯТИЯ) -->
   <section class="tab-pane" id="tab-events">
     <div class="card">
-      <div class="card-header"><span class="card-title">🔥 Движ и мероприятия ДВФУ</span></div>
-      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Запись на события кнопкой «Пойду» откроется в Подэтапе 2.3.</p>
-      <div class="list-item">
-        <div class="feed-date">КАМПУС ДВФУ • СКОРО</div>
-        <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Вечерний разбор проектов и настолки</div>
-        <div style="font-size:12px; color:var(--text-muted);">Следите за точным временем в @nenervidvfu</div>
+      <div class="card-header"><span class="card-title">🗓️ Создать движ / встречу</span></div>
+      <form onsubmit="createEvent(event)" style="display:flex; flex-direction:column; gap:8px;">
+        <input type="text" id="ev-title" class="input" placeholder="Название (напр. Хакатон-разбор и настолки)" maxlength="120" required>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+          <input type="text" id="ev-date" class="input" placeholder="Когда (напр. Пт, 18:30)" maxlength="60" required>
+          <input type="text" id="ev-loc" class="input" placeholder="Где (напр. Корпус A, 4 этаж)" maxlength="80" required>
+        </div>
+        <textarea id="ev-desc" class="textarea" placeholder="Короткое описание или что взять с собой..." maxlength="300"></textarea>
+        <button type="submit" class="btn btn-primary">🔥 Опубликовать движ</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">🔥 Расписание движей НеНервов</span>
+        <button class="btn btn-sm" onclick="loadEvents()">↻</button>
+      </div>
+      <div id="events-list">
+        <div style="color:var(--text-muted); font-size:13px;">Загрузка мероприятий...</div>
       </div>
     </div>
   </section>
@@ -318,6 +360,10 @@ let currentUser = {
 };
 
 let allUsers = [];
+let allTasks = [];
+let allEvents = [];
+let currentTaskFilter = "Все";
+
 let customLists = JSON.parse(localStorage.getItem("nenervy_lists") || "null") || {
   roles: ["Участник", "Активист", "Куратор", "Руководитель", "Админ"],
   depts: ["Общий", "Разработка", "Медиа", "Мероприятия", "Руководство"]
@@ -326,6 +372,7 @@ let customLists = JSON.parse(localStorage.getItem("nenervy_lists") || "null") ||
 function saveLists() {
   localStorage.setItem("nenervy_lists", JSON.stringify(customLists));
   renderAdminTags();
+  renderTaskDepts();
 }
 
 function escapeHtml(str) {
@@ -509,18 +556,270 @@ async function updateUserRole(tgId) {
   }
 }
 
+/* TASKS BOARD (app_tasks) */
+function renderTaskDepts() {
+  const sel = document.getElementById("task-dept-select");
+  const pills = document.getElementById("task-dept-filters");
+  if (!sel || !pills) return;
+
+  sel.innerHTML = customLists.depts.map(d =>
+    `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`
+  ).join("");
+
+  const filterList = ["Все", ...customLists.depts];
+  pills.innerHTML = filterList.map(f =>
+    `<button class="pill ${currentTaskFilter === f ? "active" : ""}" onclick="setTaskFilter('${escapeHtml(f)}')">${escapeHtml(f)}</button>`
+  ).join("");
+}
+
+function setTaskFilter(dept) {
+  currentTaskFilter = dept;
+  renderTaskDepts();
+  renderTasks();
+}
+
+async function loadTasks() {
+  const box = document.getElementById("tasks-list");
+  try {
+    allTasks = await sbFetch("app_tasks?select=*&order=ts.desc");
+    const activeCount = allTasks.filter(t => t.status !== "Готово").length;
+    document.getElementById("stat-tasks").textContent = activeCount;
+    renderTasks();
+  } catch (e) {
+    box.innerHTML = `<div style="color:var(--danger); font-size:13px;">Таблица app_tasks ещё не создана. Выполните SQL-скрипт в Supabase и нажмите ↻.</div>`;
+  }
+}
+
+function renderTasks() {
+  const box = document.getElementById("tasks-list");
+  if (!box) return;
+  const filtered = currentTaskFilter === "Все"
+    ? allTasks
+    : allTasks.filter(t => t.dept === currentTaskFilter);
+
+  if (!filtered.length) {
+    box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">В этом разделе задач пока нет. Добавьте первую сверху!</div>`;
+    return;
+  }
+
+  box.innerHTML = filtered.map(t => {
+    const st = t.status || "К выполнению";
+    let stClass = "st-todo";
+    let stIcon = "⚪";
+    if (st === "В работе") { stClass = "st-progress"; stIcon = "🟡"; }
+    else if (st === "Готово") { stClass = "st-done"; stIcon = "✅"; }
+
+    const canDelete = Number(currentUser.tg_id) === ADMIN_ID || Number(t.tg_id) === Number(currentUser.tg_id);
+    const delBtn = canDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteTask('${escapeHtml(t.id)}')" title="Удалить">×</button>` : "";
+
+    return `<div class="list-item">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:6px;">
+        <span class="feed-date" style="margin:0;">${escapeHtml(t.dept || "Общий")}</span>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button class="status-badge ${stClass}" onclick="cycleTaskStatus('${escapeHtml(t.id)}', '${escapeHtml(st)}')">${stIcon} ${escapeHtml(st)}</button>
+          ${delBtn}
+        </div>
+      </div>
+      <div style="font-size:14px; font-weight:600; margin-bottom:4px; ${st === "Готово" ? "text-decoration:line-through; opacity:0.65;" : ""}">${escapeHtml(t.title)}</div>
+      <div style="font-size:11px; color:var(--text-muted);">Автор: ${escapeHtml(t.author_name || "Участник")}</div>
+    </div>`;
+  }).join("");
+}
+
+async function createTask(e) {
+  e.preventDefault();
+  const inp = document.getElementById("task-title-input");
+  const dept = document.getElementById("task-dept-select").value;
+  const title = inp.value.trim();
+  if (!title) return;
+
+  const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  const payload = {
+    id: "task_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    tg_id: Number(currentUser.tg_id),
+    author_name: fullName,
+    dept: dept,
+    title: title,
+    status: "К выполнению",
+    ts: Date.now()
+  };
+
+  inp.value = "";
+  try {
+    await sbFetch("app_tasks", { method: "POST", body: JSON.stringify(payload) });
+    await loadTasks();
+  } catch (err) {
+    alert("Ошибка создания задачи. Проверьте, создана ли таблица app_tasks в Supabase.");
+  }
+}
+
+async function cycleTaskStatus(taskId, currentStatus) {
+  const order = ["К выполнению", "В работе", "Готово"];
+  const nextStatus = order[(order.indexOf(currentStatus) + 1) % order.length];
+  try {
+    await sbFetch(`app_tasks?id=eq.${encodeURIComponent(taskId)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ status: nextStatus })
+    });
+    await loadTasks();
+  } catch (e) {
+    alert("Не удалось обновить статус");
+  }
+}
+
+async function deleteTask(taskId) {
+  try {
+    await sbFetch(`app_tasks?id=eq.${encodeURIComponent(taskId)}`, { method: "DELETE" });
+    await loadTasks();
+  } catch (e) {
+    alert("Не удалось удалить задачу");
+  }
+}
+
+/* EVENTS / ДВИЖ (app_events) */
+async function loadEvents() {
+  const box = document.getElementById("events-list");
+  try {
+    allEvents = await sbFetch("app_events?select=*&order=ts.desc");
+    document.getElementById("stat-events").textContent = allEvents.length;
+    renderEvents();
+  } catch (e) {
+    box.innerHTML = `<div style="color:var(--danger); font-size:13px;">Таблица app_events ещё не создана. Выполните SQL-скрипт в Supabase и нажмите ↻.</div>`;
+  }
+}
+
+function renderEvents() {
+  const box = document.getElementById("events-list");
+  if (!box) return;
+  if (!allEvents.length) {
+    box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Мероприятий пока нет. Создайте первый движ в форме выше!</div>`;
+    return;
+  }
+
+  const myName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  box.innerHTML = allEvents.map(ev => {
+    let list = [];
+    try { list = JSON.parse(ev.participants || "[]"); } catch (_) { list = []; }
+    if (!Array.isArray(list)) list = [];
+
+    const isGoing = list.some(p => Number(p.tg_id) === Number(currentUser.tg_id));
+    const canDelete = Number(currentUser.tg_id) === ADMIN_ID || Number(ev.tg_id) === Number(currentUser.tg_id);
+    const delBtn = canDelete ? `<button class="btn btn-danger btn-sm" onclick="deleteEvent('${escapeHtml(ev.id)}')" title="Удалить">×</button>` : "";
+
+    const chipsHtml = list.length
+      ? list.map(p => `<span class="p-chip">${escapeHtml(p.name)}</span>`).join("")
+      : `<span style="font-size:11px; color:var(--text-muted);">Пока никто не записался — будь первым!</span>`;
+
+    return `<div class="list-item">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div class="event-meta">
+          <span>📅 ${escapeHtml(ev.event_date || "Скоро")}</span>
+          <span>📍 ${escapeHtml(ev.location || "Кампус ДВФУ")}</span>
+        </div>
+        ${delBtn}
+      </div>
+      <div style="font-size:15px; font-weight:700; margin-bottom:4px;">${escapeHtml(ev.title)}</div>
+      ${ev.description ? `<div style="font-size:12px; color:#cbd5e1; line-height:1.4; margin-bottom:8px;">${escapeHtml(ev.description)}</div>` : ""}
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:6px;">
+        <button class="btn btn-sm ${isGoing ? "btn-primary" : "btn-purple"}" onclick="toggleJoinEvent('${escapeHtml(ev.id)}')">
+          ${isGoing ? "✅ Я иду!" : "✋ Пойду"} (${list.length})
+        </button>
+        <span style="font-size:11px; color:var(--text-muted);">Орг: ${escapeHtml(ev.author_name || "Команда")}</span>
+      </div>
+      <div class="participants-box">${chipsHtml}</div>
+    </div>`;
+  }).join("");
+}
+
+async function createEvent(e) {
+  e.preventDefault();
+  const titleEl = document.getElementById("ev-title");
+  const dateEl = document.getElementById("ev-date");
+  const locEl = document.getElementById("ev-loc");
+  const descEl = document.getElementById("ev-desc");
+
+  const title = titleEl.value.trim();
+  const event_date = dateEl.value.trim();
+  const location = locEl.value.trim();
+  const description = descEl.value.trim();
+  if (!title) return;
+
+  const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  const initialParticipants = JSON.stringify([{ tg_id: Number(currentUser.tg_id), name: fullName }]);
+
+  const payload = {
+    id: "ev_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    tg_id: Number(currentUser.tg_id),
+    author_name: fullName,
+    title: title,
+    event_date: event_date,
+    location: location,
+    description: description,
+    participants: initialParticipants,
+    ts: Date.now()
+  };
+
+  titleEl.value = "";
+  dateEl.value = "";
+  locEl.value = "";
+  descEl.value = "";
+
+  try {
+    await sbFetch("app_events", { method: "POST", body: JSON.stringify(payload) });
+    await loadEvents();
+  } catch (err) {
+    alert("Ошибка создания события. Проверьте, создана ли таблица app_events в Supabase.");
+  }
+}
+
+async function toggleJoinEvent(eventId) {
+  const ev = allEvents.find(x => x.id === eventId);
+  if (!ev) return;
+  let list = [];
+  try { list = JSON.parse(ev.participants || "[]"); } catch (_) { list = []; }
+  if (!Array.isArray(list)) list = [];
+
+  const myId = Number(currentUser.tg_id);
+  const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  const idx = list.findIndex(p => Number(p.tg_id) === myId);
+
+  if (idx >= 0) {
+    list.splice(idx, 1);
+  } else {
+    list.push({ tg_id: myId, name: fullName });
+  }
+
+  try {
+    await sbFetch(`app_events?id=eq.${encodeURIComponent(eventId)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ participants: JSON.stringify(list) })
+    });
+    await loadEvents();
+  } catch (e) {
+    alert("Не удалось обновить запись на событие");
+  }
+}
+
+async function deleteEvent(eventId) {
+  try {
+    await sbFetch(`app_events?id=eq.${encodeURIComponent(eventId)}`, { method: "DELETE" });
+    await loadEvents();
+  } catch (e) {
+    alert("Не удалось удалить мероприятие");
+  }
+}
+
 /* FEED FROM SUPABASE app_feed */
 async function loadFeed() {
   const box = document.getElementById("feed-list");
   if (!box) return;
   try {
     const posts = await sbFetch("app_feed?select=*&order=ts.desc&limit=15");
-    document.getElementById("stat-posts").textContent = posts.length;
     if (!posts || posts.length === 0) {
       box.innerHTML = `<div class="list-item">
         <div class="feed-date">КАНАЛ @NENERVIDVFU</div>
         <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Постов в базе пока нет</div>
-        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Опубликуйте или отредактируйте любой пост в канале @nenervidvfu — бот автоматически сохранит его сюда!</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Опубликуйте новый пост в канале @nenervidvfu — бот автоматически сохранит его сюда!</div>
         <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary btn-sm">Открыть @nenervidvfu ↗</a>
       </div>`;
       return;
@@ -545,7 +844,6 @@ async function loadChat() {
   const box = document.getElementById("chat-messages");
   try {
     const rows = await sbFetch("app_chat?select=*&order=ts.asc&limit=50");
-    document.getElementById("stat-msgs").textContent = rows.length;
     const hugsCount = rows.filter(r => (r.text || "").includes("🤗")).length;
     document.getElementById("stat-hugs").textContent = hugsCount;
 
@@ -689,8 +987,9 @@ function resetTimer() {
 (async function boot() {
   renderHeader();
   renderAdminTags();
+  renderTaskDepts();
   await syncCurrentUser();
-  await Promise.all([loadUsers(), loadChat(), loadFeed()]);
+  await Promise.all([loadUsers(), loadChat(), loadFeed(), loadTasks(), loadEvents()]);
 })();
 </script>
 </body>
