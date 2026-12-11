@@ -1,937 +1,697 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>НеНервы — IT Волонтеры ДВФУ</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg-main: #0d131a;
-      --bg-card: #161f2c;
-      --bg-card-hover: #1d2838;
-      --bg-input: #0f1722;
-      --border: rgba(255, 255, 255, 0.08);
-      --text-main: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent-teal: #2dd4bf;
-      --accent-blue: #38bdf8;
-      --accent-pink: #fb7185;
-      --accent-amber: #fbbf24;
-      --accent-purple: #a78bfa;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>НеНервы — IT Волонтеры ДВФУ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-hover: #273549;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-teal: #14b8a6;
+    --accent-blue: #3b82f6;
+    --accent-purple: #8b5cf6;
+    --accent-amber: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 84px; }
+  .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+  
+  /* Header */
+  .app-header { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; gap: 10px; }
+  .user-info { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-teal), var(--accent-blue)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .user-meta { min-width: 0; }
+  .user-name { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .user-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .role-badge { display: inline-block; margin-top: 5px; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600; background: rgba(20, 184, 166, 0.15); color: var(--accent-teal); border: 1px solid rgba(20, 184, 166, 0.35); }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg-main); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; }
+  /* Cards & Controls */
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+  .btn { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.15s; }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--accent-teal); color: #042f2e; border-color: transparent; }
+  .btn-blue { background: var(--accent-blue); color: #fff; border-color: transparent; }
+  .btn-sm { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
 
-    /* Layout */
-    .app-shell { display: flex; flex: 1; min-height: 100vh; }
-    .sidebar {
-      width: 240px; background: #101722; border-right: 1px solid var(--border);
-      padding: 20px 14px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; }
-    .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: linear-gradient(135deg, #0ea5e9, #14b8a6);
-      display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; color: #06202a;
-    }
-    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.1; }
-    .brand-sub { font-size: 10px; color: var(--accent-teal); letter-spacing: 0.5px; text-transform: uppercase; }
+  .input, .select { width: 100%; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 9px 11px; font-size: 13px; outline: none; }
+  .input:focus, .select:focus { border-color: var(--accent-teal); }
 
-    .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .nav-btn {
-      background: none; border: none; color: var(--text-muted); padding: 10px 12px;
-      border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 14px;
-      font-weight: 500; cursor: pointer; text-align: left; transition: 0.15s;
-    }
-    .nav-btn:hover { background: rgba(255,255,255,0.04); color: var(--text-main); }
-    .nav-btn.active { background: rgba(45, 212, 191, 0.14); color: var(--accent-teal); font-weight: 600; }
+  /* Stats Grid */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+  .stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+  .stat-val { font-size: 20px; font-weight: 800; color: var(--accent-teal); }
+  .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .sidebar-card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
-      font-size: 12px;
-    }
+  /* Tabs */
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeIn 0.18s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
 
-    .main-area { flex: 1; padding: 18px; max-width: 980px; width: 100%; margin: 0 auto; padding-bottom: 84px; }
+  /* Vibe & Timer */
+  .vibe-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .vibe-btn { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; color: var(--text); font-size: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .vibe-btn.selected { border-color: var(--accent-teal); background: rgba(20, 184, 166, 0.15); }
+  .timer-display { font-size: 32px; font-weight: 800; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; color: var(--accent-teal); }
+  .breath-guide { text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
 
-    /* Header */
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      margin-bottom: 18px; flex-wrap: wrap;
-    }
-    .user-greet { display: flex; align-items: center; gap: 12px; }
-    .avatar {
-      width: 44px; height: 44px; border-radius: 12px; background: #1e293b;
-      display: flex; align-items: center; justify-content: center; font-weight: 700;
-      color: var(--accent-teal); overflow: hidden; border: 1px solid var(--border); flex-shrink: 0;
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .greet-title { font-size: 18px; font-weight: 800; }
-    .greet-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-    .role-pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(56, 189, 248, 0.14); color: var(--accent-blue); border: 1px solid rgba(56, 189, 248, 0.3);
-    }
+  /* Feed & Lists */
+  .list-item { background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; }
+  .feed-date { font-size: 11px; color: var(--accent-teal); font-weight: 700; margin-bottom: 4px; }
+  .feed-text { font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; margin-bottom: 8px; }
 
-    /* Cards & Grid */
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; margin-bottom: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
-      padding: 16px; margin-bottom: 14px;
-    }
-    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .card-sub { font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+  /* Chat */
+  .chat-box { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding-right: 2px; }
+  .msg-item { background: rgba(15, 23, 42, 0.65); border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; }
+  .msg-item.hug { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.35); }
+  .msg-top { display: flex; justify-content: space-between; font-size: 11px; margin-bottom: 4px; gap: 6px; }
+  .msg-author { font-weight: 700; color: var(--accent-teal); }
+  .msg-dept { color: var(--text-muted); }
+  .msg-body { font-size: 13px; line-height: 1.4; word-break: break-word; }
+  .chat-form { display: flex; gap: 8px; }
 
-    .stat-box {
-      background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; text-align: center;
-    }
-    .stat-num { font-size: 20px; font-weight: 800; color: var(--text-main); }
-    .stat-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-top: 3px; letter-spacing: 0.4px; }
+  /* Admin Tags */
+  .tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { display: inline-flex; align-items: center; gap: 5px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd; padding: 4px 9px; border-radius: 999px; font-size: 12px; }
+  .tag button { background: none; border: none; color: #fca5a5; cursor: pointer; font-weight: 700; font-size: 13px; }
+  .admin-user-row { background: rgba(15, 23, 42, 0.55); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 8px; }
+  .admin-controls { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 8px; }
 
-    /* Buttons & Inputs */
-    .btn {
-      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text-main);
-      padding: 8px 13px; border-radius: 10px; font-size: 12px; font-weight: 600;
-      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      text-decoration: none; transition: 0.15s;
-    }
-    .btn:hover { background: rgba(255,255,255,0.11); }
-    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #14b8a6); color: #052028; border: none; font-weight: 700; }
-    .btn-pink { background: linear-gradient(135deg, #fb7185, #f43f5e); color: #fff; border: none; font-weight: 700; width: 100%; padding: 12px; font-size: 14px; }
-    .input, select {
-      background: var(--bg-input); border: 1px solid var(--border); color: var(--text-main);
-      padding: 9px 12px; border-radius: 10px; font-size: 13px; outline: none; width: 100%;
-    }
-    .input:focus, select:focus { border-color: var(--accent-teal); }
-
-    /* Mood Bar */
-    .mood-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 10px 0; }
-    .mood-btn {
-      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 4px; font-size: 20px; cursor: pointer; text-align: center; transition: 0.15s;
-    }
-    .mood-btn.selected { border-color: var(--accent-teal); background: rgba(45, 212, 191, 0.15); transform: translateY(-2px); }
-
-    /* Timer */
-    .timer-display { font-size: 34px; font-weight: 800; text-align: center; color: var(--accent-teal); margin: 10px 0; font-variant-numeric: tabular-nums; }
-    .timer-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    /* Chat */
-    .chat-box {
-      max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px;
-      margin-bottom: 12px; padding-right: 4px;
-    }
-    .msg-item {
-      background: var(--bg-input); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px;
-    }
-    .msg-item.hug { border-color: rgba(251, 113, 133, 0.45); background: rgba(251, 113, 133, 0.08); }
-    .msg-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
-    .msg-author { font-size: 12px; font-weight: 700; color: var(--accent-blue); }
-    .msg-badge { font-size: 10px; color: var(--text-muted); background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 6px; }
-    .msg-time { font-size: 10px; color: var(--text-muted); margin-left: auto; }
-    .msg-text { font-size: 13px; line-height: 1.4; word-break: break-word; }
-    .chat-form { display: flex; gap: 8px; }
-
-    /* Lists & Tags */
-    .member-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; background: var(--bg-input); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 8px; flex-wrap: wrap;
-    }
-    .tag-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
-    .tag {
-      background: rgba(45, 212, 191, 0.12); color: var(--accent-teal); border: 1px solid rgba(45, 212, 191, 0.3);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px;
-    }
-    .tag button { background: none; border: none; color: inherit; cursor: pointer; font-weight: 700; font-size: 14px; }
-
-    /* Feed post image */
-    .feed-img {
-      width: 100%; max-height: 220px; object-fit: cover; border-radius: 10px; margin: 6px 0;
-      border: 1px solid var(--border);
-    }
-
-    /* Tab Panes */
-    .tab-pane { display: none; }
-    .tab-pane.active { display: block; }
-
-    /* Bottom Mobile Nav — Compact for all 8 tabs on one screen */
-    .bottom-nav {
-      display: none; position: fixed; bottom: 0; left: 0; right: 0;
-      background: #101722; border-top: 1px solid var(--border);
-      padding: 5px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 50;
-      justify-content: space-between; gap: 1px;
-    }
-    .bnav-btn {
-      flex: 1 1 0;
-      min-width: 0;
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 4px 1px;
-      border-radius: 8px;
-      font-size: 9px;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .bnav-btn span.ico { font-size: 15px; line-height: 1.1; }
-    .bnav-btn.active { color: var(--accent-teal); background: rgba(45, 212, 191, 0.14); font-weight: 700; }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 820px) {
-      .sidebar { display: none; }
-      .bottom-nav { display: flex; }
-      .grid-2 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .main-area { padding: 14px 12px 78px; }
-    }
-  </style>
+  /* Bottom Navigation - Compact 8 Tabs */
+  .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-between; padding: 5px 3px env(safe-area-inset-bottom, 6px); z-index: 100; }
+  .bnav-btn { flex: 1 1 0; min-width: 0; background: none; border: none; color: var(--text-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 1px; border-radius: 8px; font-size: 9px; font-weight: 600; cursor: pointer; overflow: hidden; }
+  .bnav-btn .ico { font-size: 15px; line-height: 1; }
+  .bnav-btn span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .bnav-btn.active { color: var(--accent-teal); background: rgba(20, 184, 166, 0.12); }
+</style>
 </head>
 <body>
 
-<div class="app-shell">
-  <!-- Desktop Sidebar -->
-  <aside class="sidebar">
-    <div class="brand">
-      <div class="brand-logo">🔱</div>
-      <div>
-        <div class="brand-title">НеНервы</div>
-        <div class="brand-sub">IT Волонтеры ДВФУ</div>
+<div class="container">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="user-info">
+      <div class="avatar" id="user-avatar">НН</div>
+      <div class="user-meta">
+        <div class="user-name" id="user-greeting">Привет, Волонтер 👋</div>
+        <div class="user-sub" id="live-clock">Загрузка времени...</div>
+        <div class="role-badge" id="user-role-badge">Участник • Общий</div>
+      </div>
+    </div>
+    <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-sm">@nenervidvfu</a>
+  </header>
+
+  <!-- TAB 1: ПУЛЬС -->
+  <section class="tab-pane active" id="tab-pulse">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-members">1</div>
+        <div class="stat-lbl">Участников в базе</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-hugs">0</div>
+        <div class="stat-lbl">Отправлено объятий</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-msgs">0</div>
+        <div class="stat-lbl">Сообщений в чате</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-posts">0</div>
+        <div class="stat-lbl">Постов в ленте</div>
       </div>
     </div>
 
-    <nav class="nav-list" id="desktop-nav">
-      <button class="nav-btn active" data-tab="pulse">🏠 Пульс</button>
-      <button class="nav-btn" data-tab="feed">📡 Лента</button>
-      <button class="nav-btn" data-tab="chat">💬 Чат</button>
-      <button class="nav-btn" data-tab="team">👥 Команда</button>
-      <button class="nav-btn" data-tab="board">📋 Доска</button>
-      <button class="nav-btn" data-tab="events">🔥 Движ</button>
-      <button class="nav-btn" data-tab="fun">✨ Приколы</button>
-      <button class="nav-btn hidden" id="desk-admin-btn" data-tab="admin">🛡️ Админка</button>
-    </nav>
-
-    <div class="sidebar-card">
-      <div style="display:flex; justify-content:space-between; color:var(--text-muted); margin-bottom:4px;">
-        <span>Канал команды</span>
-        <span id="clock-display">--:--</span>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">💡 Совет дня для IT-волонтера</span>
+        <button class="btn btn-sm" onclick="nextTip()">Другой</button>
       </div>
-      <div style="font-weight:700; margin-bottom:8px;">@nenervidvfu</div>
-      <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary" style="width:100%;">Открыть канал</a>
+      <p id="daily-tip" style="font-size:13px; line-height:1.45; color:#e2e8f0;"></p>
     </div>
-  </aside>
 
-  <!-- Main Content -->
-  <main class="main-area">
-    <header class="topbar">
-      <div class="user-greet">
-        <div class="avatar" id="user-avatar">Н</div>
-        <div>
-          <div class="greet-title" id="greet-name">Привет, Участник 👋</div>
-          <div class="greet-sub" id="greet-date">Сообщество НеНервы • ДВФУ</div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">🌡️ Твой вайб сегодня</span></div>
+      <div class="vibe-row">
+        <button class="vibe-btn" onclick="selectVibe(this, 'Заряжен ⚡')"><span>⚡</span><span>Заряжен</span></button>
+        <button class="vibe-btn" onclick="selectVibe(this, 'В потоке 🌊')"><span>🌊</span><span>В потоке</span></button>
+        <button class="vibe-btn" onclick="selectVibe(this, 'Устал 🔋')"><span>🔋</span><span>Устал</span></button>
+        <button class="vibe-btn" onclick="selectVibe(this, 'Нужен чай 🍵')"><span>🍵</span><span>Нужен чай</span></button>
+      </div>
+      <div id="vibe-status" style="font-size:12px; color:var(--accent-teal); margin-top:8px; text-align:center;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">🤗 Быстрая поддержка</span></div>
+      <p style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Отправь тёплое объятие в общий чат, если кто-то устал перед дедлайном.</p>
+      <button class="btn btn-primary" style="width:100%;" onclick="sendHug()">🤗 Отправить тёплое объятие в чат</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: ЛЕНТА -->
+  <section class="tab-pane" id="tab-feed">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📡 Лента сообщества @nenervidvfu</span>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm" onclick="loadFeed()">↻</button>
+          <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary btn-sm">В канал</a>
         </div>
       </div>
-      <div class="role-pill" id="user-role-pill">Участник • Общий</div>
-    </header>
+      <div id="feed-list">
+        <div style="color:var(--text-muted); font-size:13px;">Загрузка постов из базы...</div>
+      </div>
+    </div>
+  </section>
 
-    <!-- 1. ПУЛЬС -->
-    <section class="tab-pane active" id="tab-pulse">
-      <div class="grid-2">
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <span class="card-title">🧭 Совет дня</span>
-            <span style="font-size:11px; color:var(--accent-teal);">Антистресс</span>
-          </div>
-          <p id="advice-text" style="font-size:14px; line-height:1.5; margin-bottom:12px;">Сон — лучший менеджер рисков.</p>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="nextAdvice()">↻ Другой совет</button>
-            <button class="btn btn-primary" onclick="shareAdviceToChat()">➤ Отправить в чат</button>
-          </div>
-        </div>
+  <!-- TAB 3: ЧАТ -->
+  <section class="tab-pane" id="tab-chat">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">💬 Общий чат НеНервов</span>
+        <button class="btn btn-sm" onclick="loadChat()">↻ Обновить</button>
+      </div>
+      <div class="chat-box" id="chat-messages">
+        <div style="color:var(--text-muted); font-size:13px;">Загрузка сообщений...</div>
+      </div>
+      <form class="chat-form" onsubmit="sendChatMessage(event)">
+        <input type="text" id="chat-input" class="input" placeholder="Написать коллегам..." maxlength="400" required>
+        <button type="submit" class="btn btn-primary">➤</button>
+      </form>
+    </div>
+  </section>
 
-        <div class="card" style="margin-bottom:0;">
-          <div class="card-header">
-            <span class="card-title">📢 Канал «НеНервы»</span>
-            <a href="https://t.me/nenervidvfu" target="_blank" class="btn">Открыть</a>
-          </div>
-          <p class="card-sub" style="margin-bottom:10px;">Новости IT-волонтеров ДВФУ, мемы, анонсы воркшопов и поддержка.</p>
-          <button class="btn btn-pink" onclick="sendHug()">🤗 Отправить тёплое объятие в чат</button>
-        </div>
+  <!-- TAB 4: КОМАНДА -->
+  <section class="tab-pane" id="tab-team">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">👥 Команда IT-волонтеров</span>
+        <button class="btn btn-sm" onclick="loadUsers()">↻</button>
+      </div>
+      <div id="team-list">
+        <div style="color:var(--text-muted); font-size:13px;">Загрузка списка...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 5: ДОСКА -->
+  <section class="tab-pane" id="tab-board">
+    <div class="card">
+      <div class="card-header"><span class="card-title">📋 Доска задач по отделам</span></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Интерактивная доска с синхронизацией в Supabase будет подключена на следующем шаге (Подэтап 2.2).</p>
+      <div class="list-item">
+        <div class="feed-date">МЕДИА И ДИЗАЙН • В РАБОТЕ</div>
+        <div style="font-size:13px; font-weight:600;">Оформление анонса ближайшего митапа в ДВФУ</div>
+      </div>
+      <div class="list-item">
+        <div class="feed-date">РАЗРАБОТКА • К ВЫПОЛНЕНИЮ</div>
+        <div style="font-size:13px; font-weight:600;">Подключение интерактивного трекера задач к базе</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ДВИЖ -->
+  <section class="tab-pane" id="tab-events">
+    <div class="card">
+      <div class="card-header"><span class="card-title">🔥 Движ и мероприятия ДВФУ</span></div>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:10px;">Запись на события кнопкой «Пойду» откроется в Подэтапе 2.3.</p>
+      <div class="list-item">
+        <div class="feed-date">КАМПУС ДВФУ • СКОРО</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Вечерний разбор проектов и настолки</div>
+        <div style="font-size:12px; color:var(--text-muted);">Следите за точным временем в @nenervidvfu</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 7: ПРИКОЛЫ -->
+  <section class="tab-pane" id="tab-fun">
+    <div class="card">
+      <div class="card-header"><span class="card-title">🧘 Таймер анти-выгорания (3 мин)</span></div>
+      <div class="timer-display" id="timer-val">03:00</div>
+      <div class="breath-guide" id="breath-text">Цикл 4-4-4: вдох 4 сек — задержка 4 сек — выдох 4 сек</div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="toggleTimer()" id="timer-btn">▶ Старт</button>
+        <button class="btn" onclick="resetTimer()">Сброс</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="card-title">🔮 Кнопка антистресса</span></div>
+      <p id="antistress-quote" style="font-size:13px; color:#e2e8f0; margin-bottom:10px;">Нажми кнопку ниже, чтобы получить порцию поддержки.</p>
+      <button class="btn btn-blue" style="width:100%;" onclick="rollAntistress()">✨ Сбросить напряжение</button>
+    </div>
+  </section>
+
+  <!-- TAB 8: АДМИНКА -->
+  <section class="tab-pane" id="tab-admin">
+    <div class="card">
+      <div class="card-header"><span class="card-title">🛡️ Конструктор ролей и отделов</span></div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">Доступные роли:</div>
+      <div class="tag-list" id="admin-roles-tags"></div>
+      <div style="display:flex; gap:6px; margin-bottom:12px;">
+        <input type="text" id="new-role-input" class="input" placeholder="Новая роль (напр. Куратор)">
+        <button class="btn btn-primary" onclick="addCustomItem('roles', 'new-role-input')">+ Добавить</button>
       </div>
 
-      <div class="grid-4" style="margin-top:14px;">
-        <div class="stat-box"><div class="stat-num" id="stat-users">0</div><div class="stat-lbl">Участники</div></div>
-        <div class="stat-box"><div class="stat-num" id="stat-msgs">0</div><div class="stat-lbl">Сообщений</div></div>
-        <div class="stat-box"><div class="stat-num" id="stat-hugs">0</div><div class="stat-lbl">Объятий</div></div>
-        <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Готово</div></div>
+      <div style="font-size:12px; color:var(--text-muted); margin-bottom:4px;">Доступные отделы:</div>
+      <div class="tag-list" id="admin-depts-tags"></div>
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="new-dept-input" class="input" placeholder="Новый отдел (напр. Медиа)">
+        <button class="btn btn-primary" onclick="addCustomItem('depts', 'new-dept-input')">+ Добавить</button>
       </div>
+    </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">🤍 Как ты сегодня?</span>
-            <span id="mood-status" style="font-size:11px; color:var(--accent-teal);">Отметь вайб</span>
-          </div>
-          <p class="card-sub">Отметь настроение — оно попадёт в общий пульс команды.</p>
-          <div class="mood-row">
-            <button class="mood-btn" onclick="selectMood(this, 'Штормит')">⛈️</button>
-            <button class="mood-btn" onclick="selectMood(this, 'Тревожно')">😟</button>
-            <button class="mood-btn" onclick="selectMood(this, 'Ровно')">🙂</button>
-            <button class="mood-btn" onclick="selectMood(this, 'Тепло')">😊</button>
-            <button class="mood-btn" onclick="selectMood(this, 'Дзен')">🧘</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title">🧘 Таймер анти-выгорания (3 мин)</span>
-          </div>
-          <p class="card-sub">Дыхание 4-4-4: вдох 4 сек, задержка 4 сек, выдох 4 сек.</p>
-          <div class="timer-display" id="timer-val">03:00</div>
-          <div class="timer-controls">
-            <button class="btn btn-primary" id="timer-toggle" onclick="toggleTimer()">▶ Старт</button>
-            <button class="btn" onclick="resetTimer()">↺ Сброс</button>
-          </div>
-        </div>
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">👑 Управление участниками</span>
+        <button class="btn btn-sm" onclick="loadUsers()">↻</button>
       </div>
-    </section>
-
-    <!-- 2. ЛЕНТА (Мульти-прокси загрузка постов из @nenervidvfu) -->
-    <section class="tab-pane" id="tab-feed">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">📡 Лента сообщества @nenervidvfu</span>
-          <div style="display:flex; gap:6px;">
-            <button class="btn" onclick="loadFeed(true)" title="Обновить посты">↻</button>
-            <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary">В канал</a>
-          </div>
-        </div>
-        <div id="feed-list">
-          <div style="color:var(--text-muted); font-size:13px;">Загрузка постов из канала @nenervidvfu...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. ЧАТ -->
-    <section class="tab-pane" id="tab-chat">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">💬 Чат поддержки</span>
-          <button class="btn" onclick="loadChat()">↻ Обновить</button>
-        </div>
-        <div class="chat-box" id="chat-messages">
-          <div style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">Загрузка сообщений...</div>
-        </div>
-        <form class="chat-form" onsubmit="handleSendMessage(event)">
-          <input type="text" class="input" id="chat-input" placeholder="Напишите сообщение..." maxlength="400" required />
-          <button type="submit" class="btn btn-primary">➤</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- 4. КОМАНДА -->
-    <section class="tab-pane" id="tab-team">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">👥 Участники сообщества</span>
-          <button class="btn" onclick="loadUsers()">↻ Обновить</button>
-        </div>
-        <div id="team-list">
-          <div style="color:var(--text-muted); font-size:13px;">Загрузка списка...</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. ДОСКА -->
-    <section class="tab-pane" id="tab-board">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">📋 Доска задач по отделам</span>
-          <span style="font-size:11px; color:var(--accent-teal);">Подэтап 2.2: интерактивная база</span>
-        </div>
-        <p class="card-sub" style="margin-bottom:12px;">Базовый предпросмотр задач сообщества (в Подэтапе 2.2 подключим создание задач и смену статусов в Supabase).</p>
-        <div class="member-row">
-          <div>
-            <div style="font-size:13px; font-weight:700;">Запуск Mini App «НеНервы»</div>
-            <div style="font-size:11px; color:var(--text-muted);">Отдел: Руководство • IT</div>
-          </div>
-          <span class="tag">В работе</span>
-        </div>
-        <div class="member-row">
-          <div>
-            <div style="font-size:13px; font-weight:700;">Пост-анонс в канале @nenervidvfu</div>
-            <div style="font-size:11px; color:var(--text-muted);">Отдел: Медиа и СММ</div>
-          </div>
-          <span class="tag">К выполнению</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. ДВИЖ -->
-    <section class="tab-pane" id="tab-events">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">🔥 Расписание движей НеНервов</span>
-          <span style="font-size:11px; color:var(--accent-teal);">Подэтап 2.3: запись на события</span>
-        </div>
-        <div class="member-row" style="flex-direction:column; align-items:flex-start;">
-          <div style="font-size:11px; color:var(--accent-amber); font-weight:700;">16 ДЕКАБРЯ • 15:00 • КАМПУС ДВФУ</div>
-          <div style="font-size:15px; font-weight:700;">Воркшоп: скетчи без перфекционизма</div>
-          <p class="card-sub">Тёплая встреча, чай и антистресс-рисование.</p>
-          <button class="btn btn-primary" onclick="this.textContent='✅ Вы записаны!'">✋ Пойду</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. ПРИКОЛЫ -->
-    <section class="tab-pane" id="tab-fun">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">✨ Антистресс-приколы и ачивки</span>
-        </div>
-        <div class="grid-2">
-          <div class="member-row" style="flex-direction:column; align-items:flex-start;">
-            <div style="font-size:14px; font-weight:700;">🤗 Мастер объятий</div>
-            <p class="card-sub">Отправь тёплое объятие коллегам в общий чат</p>
-            <button class="btn btn-pink" style="width:auto; padding:8px 14px; font-size:12px;" onclick="sendHug()">Обнять</button>
-          </div>
-          <div class="member-row" style="flex-direction:column; align-items:flex-start;">
-            <div style="font-size:14px; font-weight:700;">🫧 Лопни пупырку</div>
-            <p class="card-sub">Кликни для мгновенного сброса напряжения</p>
-            <button class="btn btn-primary" id="pop-btn" onclick="popBubble()">Чпок! (0)</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. АДМИНКА (Только для ID 563292847) -->
-    <section class="tab-pane" id="tab-admin">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">⚙️ Конструктор ролей и отделов</span>
-        </div>
-        <p class="card-sub" style="margin-bottom:10px;">Добавляйте новые названия — они сразу появятся в выпадающих списках у всех участников.</p>
-
-        <div style="font-size:12px; font-weight:700; margin-top:8px;">Роли в сообществе:</div>
-        <div class="tag-wrap" id="roles-tags"></div>
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <input type="text" class="input" id="new-role-input" placeholder="Новая роль (напр. Куратор)" />
-          <button class="btn btn-primary" onclick="addCustomItem('roles', 'new-role-input')">+ Добавить</button>
-        </div>
-
-        <div style="font-size:12px; font-weight:700;">Отделы:</div>
-        <div class="tag-wrap" id="depts-tags"></div>
-        <div style="display:flex; gap:8px;">
-          <input type="text" class="input" id="new-dept-input" placeholder="Новый отдел (напр. Дизайн)" />
-          <button class="btn btn-primary" onclick="addCustomItem('depts', 'new-dept-input')">+ Добавить</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <span class="card-title">🛡️ Управление участниками</span>
-          <button class="btn" onclick="loadUsers()">↻ Обновить</button>
-        </div>
-        <div id="admin-users-list">
-          <div style="color:var(--text-muted); font-size:13px;">Загрузка списка...</div>
-        </div>
-      </div>
-    </section>
-  </main>
+      <div id="admin-users-list"></div>
+    </div>
+  </section>
 </div>
 
-<!-- Mobile Bottom Navigation (8 compact tabs) -->
-<nav class="bottom-nav" id="mobile-nav">
-  <button class="bnav-btn active" data-tab="pulse"><span class="ico">🏠</span>Пульс</button>
-  <button class="bnav-btn" data-tab="feed"><span class="ico">📡</span>Лента</button>
-  <button class="bnav-btn" data-tab="chat"><span class="ico">💬</span>Чат</button>
-  <button class="bnav-btn" data-tab="team"><span class="ico">👥</span>Команда</button>
-  <button class="bnav-btn" data-tab="board"><span class="ico">📋</span>Доска</button>
-  <button class="bnav-btn" data-tab="events"><span class="ico">🔥</span>Движ</button>
-  <button class="bnav-btn" data-tab="fun"><span class="ico">✨</span>Приколы</button>
-  <button class="bnav-btn hidden" id="mob-admin-btn" data-tab="admin"><span class="ico">🛡️</span>Админ</button>
+<!-- Bottom Navigation -->
+<nav class="bottom-nav" id="bottom-nav">
+  <button class="bnav-btn active" onclick="switchTab('pulse', this)"><span class="ico">🏠</span><span>Пульс</span></button>
+  <button class="bnav-btn" onclick="switchTab('feed', this)"><span class="ico">📡</span><span>Лента</span></button>
+  <button class="bnav-btn" onclick="switchTab('chat', this)"><span class="ico">💬</span><span>Чат</span></button>
+  <button class="bnav-btn" onclick="switchTab('team', this)"><span class="ico">👥</span><span>Команда</span></button>
+  <button class="bnav-btn" onclick="switchTab('board', this)"><span class="ico">📋</span><span>Доска</span></button>
+  <button class="bnav-btn" onclick="switchTab('events', this)"><span class="ico">🔥</span><span>Движ</span></button>
+  <button class="bnav-btn" onclick="switchTab('fun', this)"><span class="ico">✨</span><span>Приколы</span></button>
+  <button class="bnav-btn" id="nav-admin-btn" style="display:none;" onclick="switchTab('admin', this)"><span class="ico">🛡️</span><span>Админ</span></button>
 </nav>
 
 <script>
-  const SUPABASE_URL = "https://lmzponnzluqxvtgtqnzp.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry";
-  const ADMIN_ID = 563292847;
+const SB_URL = "https://lmzponnzluqxvtgtqnzp.supabase.co";
+const SB_KEY = "sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry";
+const ADMIN_ID = 563292847;
 
-  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) { tg.ready(); tg.expand(); }
 
-  if (tg) {
-    tg.ready();
-    tg.expand();
+const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {
+  id: 563292847,
+  first_name: "Никита",
+  last_name: "Кутырев",
+  username: "LizardDee",
+  photo_url: ""
+};
+
+let currentUser = {
+  tg_id: Number(tgUser.id) || ADMIN_ID,
+  first_name: tgUser.first_name || "Волонтер",
+  last_name: tgUser.last_name || "",
+  username: tgUser.username || "",
+  photo_url: tgUser.photo_url || "",
+  role: (Number(tgUser.id) === ADMIN_ID) ? "Админ • Руководство" : "Участник • Общий"
+};
+
+let allUsers = [];
+let customLists = JSON.parse(localStorage.getItem("nenervy_lists") || "null") || {
+  roles: ["Участник", "Активист", "Куратор", "Руководитель", "Админ"],
+  depts: ["Общий", "Разработка", "Медиа", "Мероприятия", "Руководство"]
+};
+
+function saveLists() {
+  localStorage.setItem("nenervy_lists", JSON.stringify(customLists));
+  renderAdminTags();
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[m]));
+}
+
+async function sbFetch(path, options = {}) {
+  const headers = Object.assign({
+    "apikey": SB_KEY,
+    "Authorization": "Bearer " + SB_KEY,
+    "Content-Type": "application/json"
+  }, options.headers || {});
+  const res = await fetch(SB_URL + "/rest/v1/" + path, Object.assign({}, options, { headers }));
+  if (!res.ok) throw new Error(await res.text());
+  const text = await res.text();
+  return text ? JSON.parse(text) : [];
+}
+
+function switchTab(tabId, btnEl) {
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".bnav-btn").forEach(b => b.classList.remove("active"));
+  const target = document.getElementById("tab-" + tabId);
+  if (target) target.classList.add("active");
+  if (btnEl) btnEl.classList.add("active");
+}
+
+function updateClock() {
+  const now = new Date();
+  const str = now.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) +
+    " • " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  const el = document.getElementById("live-clock");
+  if (el) el.textContent = str;
+}
+setInterval(updateClock, 10000);
+updateClock();
+
+function renderHeader() {
+  const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  document.getElementById("user-greeting").textContent = "Привет, " + fullName + " 👋";
+  document.getElementById("user-role-badge").textContent = currentUser.role || "Участник • Общий";
+  const av = document.getElementById("user-avatar");
+  if (currentUser.photo_url) {
+    av.innerHTML = `<img src="${escapeHtml(currentUser.photo_url)}" alt="avatar">`;
+  } else {
+    av.textContent = (currentUser.first_name[0] || "Н") + (currentUser.last_name ? currentUser.last_name[0] : "Н");
   }
-
-  const tgUser = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : {
-    id: ADMIN_ID,
-    first_name: "Никита",
-    last_name: "Кутырев",
-    username: "LizardDee",
-    photo_url: ""
-  };
-
-  let currentUserProfile = {
-    tg_id: Number(tgUser.id),
-    first_name: tgUser.first_name || "Участник",
-    last_name: tgUser.last_name || "",
-    username: tgUser.username ? "@" + tgUser.username.replace(/^@/, "") : "",
-    photo_url: tgUser.photo_url || "",
-    role: Number(tgUser.id) === ADMIN_ID ? "Админ" : "Участник",
-    dept: Number(tgUser.id) === ADMIN_ID ? "Руководство" : "Общий"
-  };
-
-  const DEFAULT_ROLES = ["Участник", "Активист", "Куратор", "Модератор", "Руководитель", "Админ"];
-  const DEFAULT_DEPTS = ["Общий", "Руководство", "IT и Разработка", "Медиа и СММ", "Мероприятия", "Дизайн"];
-
-  let customRoles = JSON.parse(localStorage.getItem("nn_roles") || "null") || [...DEFAULT_ROLES];
-  let customDepts = JSON.parse(localStorage.getItem("nn_depts") || "null") || [...DEFAULT_DEPTS];
-  let userDeptsMap = JSON.parse(localStorage.getItem("nn_user_depts") || "{}");
-
-  const ADVICES = [
-    "Сон — лучший менеджер рисков.",
-    "Сделай 3 глубоких вдоха перед тем, как открыть рабочий чат.",
-    "Маленький шаг сегодня лучше идеального плана «с понедельника».",
-    "Выпей стакан воды и расправь плечи — спина скажет спасибо.",
-    "Ты не обязан тащить все дедлайны в одиночку: напиши в чат НеНервов."
-  ];
-  let adviceIdx = 0;
-
-  // Clock & Date
-  function updateClock() {
-    const now = new Date();
-    const clk = document.getElementById("clock-display");
-    if (clk) clk.textContent = now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-    const dt = document.getElementById("greet-date");
-    if (dt) dt.textContent = now.toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) + " • " + now.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  if (Number(currentUser.tg_id) === ADMIN_ID) {
+    document.getElementById("nav-admin-btn").style.display = "flex";
   }
-  setInterval(updateClock, 1000);
-  updateClock();
+}
 
-  // Tabs Navigation
-  function switchTab(tabName) {
-    document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-    document.querySelectorAll(".nav-btn, .bnav-btn").forEach(b => b.classList.remove("active"));
-    const pane = document.getElementById("tab-" + tabName);
-    if (pane) pane.classList.add("active");
-    document.querySelectorAll(`[data-tab="${tabName}"]`).forEach(b => b.classList.add("active"));
-  }
-
-  document.querySelectorAll("[data-tab]").forEach(btn => {
-    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-  });
-
-  // Render Header
-  function renderHeader() {
-    const fullName = [currentUserProfile.first_name, currentUserProfile.last_name].filter(Boolean).join(" ") || "Участник";
-    document.getElementById("greet-name").textContent = `Привет, ${fullName} 👋`;
-    const savedDept = userDeptsMap[currentUserProfile.tg_id] || currentUserProfile.dept || "Общий";
-    currentUserProfile.dept = savedDept;
-    document.getElementById("user-role-pill").textContent = `${currentUserProfile.role} • ${savedDept}`;
-
-    const av = document.getElementById("user-avatar");
-    if (currentUserProfile.photo_url) {
-      av.innerHTML = `<img src="${currentUserProfile.photo_url}" alt="avatar" />`;
+async function syncCurrentUser() {
+  try {
+    const existing = await sbFetch(`app_users?tg_id=eq.${currentUser.tg_id}`);
+    if (existing && existing.length > 0) {
+      currentUser.role = existing[0].role || currentUser.role;
+      await sbFetch(`app_users?tg_id=eq.${currentUser.tg_id}`, {
+        method: "PATCH",
+        body: JSON.stringify({
+          first_name: currentUser.first_name,
+          last_name: currentUser.last_name,
+          username: currentUser.username,
+          photo_url: currentUser.photo_url
+        })
+      });
     } else {
-      av.textContent = fullName.charAt(0).toUpperCase();
+      await sbFetch("app_users", {
+        method: "POST",
+        body: JSON.stringify(currentUser)
+      });
     }
-
-    if (Number(currentUserProfile.tg_id) === ADMIN_ID) {
-      document.getElementById("desk-admin-btn").classList.remove("hidden");
-      document.getElementById("mob-admin-btn").classList.remove("hidden");
-    }
+  } catch (e) {
+    console.warn("User sync error:", e);
   }
+  renderHeader();
+}
 
-  // Sync Current User to app_users
-  async function syncUser() {
-    try {
-      const { data: existing } = await db.from("app_users").select("*").eq("tg_id", currentUserProfile.tg_id).maybeSingle();
-      if (existing) {
-        currentUserProfile.role = existing.role || currentUserProfile.role;
-      } else {
-        await db.from("app_users").insert([{
-          tg_id: currentUserProfile.tg_id,
-          first_name: currentUserProfile.first_name,
-          last_name: currentUserProfile.last_name,
-          username: currentUserProfile.username,
-          photo_url: currentUserProfile.photo_url,
-          role: currentUserProfile.role
-        }]);
-      }
-      renderHeader();
-    } catch (e) {
-      console.error("Ошибка синхронизации профиля:", e);
-    }
+async function loadUsers() {
+  try {
+    allUsers = await sbFetch("app_users?select=*");
+    document.getElementById("stat-members").textContent = allUsers.length || 1;
+    renderTeam();
+    renderAdminUsers();
+  } catch (e) {
+    document.getElementById("team-list").innerHTML = `<div style="color:var(--danger); font-size:13px;">Ошибка загрузки команды</div>`;
   }
+}
 
-  // Fetch helper with timeout & multi-proxy fallback for @nenervidvfu
-  async function fetchChannelHtml(channelUrl) {
-    const proxies = [
-      async (u) => {
-        const r = await fetch("https://corsproxy.io/?" + encodeURIComponent(u), { signal: AbortSignal.timeout(7000) });
-        if (!r.ok) throw new Error("corsproxy failed");
-        return await r.text();
-      },
-      async (u) => {
-        const r = await fetch("https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u), { signal: AbortSignal.timeout(7000) });
-        if (!r.ok) throw new Error("codetabs failed");
-        return await r.text();
-      },
-      async (u) => {
-        const r = await fetch("https://api.allorigins.win/get?url=" + encodeURIComponent(u) + "&t=" + Date.now(), { signal: AbortSignal.timeout(8000) });
-        if (!r.ok) throw new Error("allorigins failed");
-        const j = await r.json();
-        return j.contents || "";
-      }
-    ];
-
-    for (const proxyFn of proxies) {
-      try {
-        const html = await proxyFn(channelUrl);
-        if (html && html.includes("tgme_widget_message")) {
-          return html;
-        }
-      } catch (err) {
-        console.warn("Proxy fallback:", err.message);
-      }
-    }
-    return null;
+function renderTeam() {
+  const box = document.getElementById("team-list");
+  if (!allUsers.length) {
+    box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Пока никого нет</div>`;
+    return;
   }
-
-  function renderFeedPosts(postsData) {
-    const box = document.getElementById("feed-list");
-    if (!box) return;
-    box.innerHTML = postsData.map(item => `
-      <div class="member-row" style="flex-direction:column; align-items:flex-start;">
-        <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">@nenervidvfu • ${escapeHtml(item.date)}</div>
-        ${item.img ? `<img src="${escapeHtml(item.img)}" class="feed-img" alt="post image" loading="lazy" />` : ""}
-        <div style="font-size:13px; line-height:1.45; margin:4px 0; white-space:pre-line;">${escapeHtml(item.text)}</div>
-        <a href="${escapeHtml(item.href)}" target="_blank" class="btn" style="padding:5px 10px; font-size:11px;">Открыть пост в Telegram ↗</a>
+  box.innerHTML = allUsers.map(u => {
+    const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Участник";
+    const uname = u.username ? `@${escapeHtml(u.username)}` : `ID: ${u.tg_id}`;
+    return `<div class="list-item" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div>
+        <div style="font-size:14px; font-weight:700;">${escapeHtml(name)}</div>
+        <div style="font-size:11px; color:var(--text-muted);">${uname}</div>
       </div>
-    `).join("");
+      <span class="role-badge" style="margin:0;">${escapeHtml(u.role || "Участник • Общий")}</span>
+    </div>`;
+  }).join("");
+}
+
+function renderAdminTags() {
+  const rBox = document.getElementById("admin-roles-tags");
+  const dBox = document.getElementById("admin-depts-tags");
+  if (!rBox || !dBox) return;
+  rBox.innerHTML = customLists.roles.map((r, i) =>
+    `<span class="tag">${escapeHtml(r)} <button onclick="removeCustomItem('roles', ${i})">×</button></span>`
+  ).join("");
+  dBox.innerHTML = customLists.depts.map((d, i) =>
+    `<span class="tag">${escapeHtml(d)} <button onclick="removeCustomItem('depts', ${i})">×</button></span>`
+  ).join("");
+}
+
+function addCustomItem(type, inputId) {
+  const inp = document.getElementById(inputId);
+  const val = inp.value.trim();
+  if (!val) return;
+  if (!customLists[type].includes(val)) {
+    customLists[type].push(val);
+    saveLists();
+    renderAdminUsers();
   }
+  inp.value = "";
+}
 
-  async function loadFeed(forceRefresh = false) {
-    const box = document.getElementById("feed-list");
-    if (!box) return;
+function removeCustomItem(type, idx) {
+  if (customLists[type].length <= 1) return;
+  customLists[type].splice(idx, 1);
+  saveLists();
+  renderAdminUsers();
+}
 
-    const cached = JSON.parse(localStorage.getItem("nn_feed_cache") || "null");
-    if (cached && cached.length && !forceRefresh) {
-      renderFeedPosts(cached);
-    } else {
-      box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Загружаем свежие посты из @nenervidvfu...</div>`;
-    }
+function renderAdminUsers() {
+  const box = document.getElementById("admin-users-list");
+  if (!box) return;
+  box.innerHTML = allUsers.map(u => {
+    const parts = (u.role || "Участник • Общий").split("•").map(s => s.trim());
+    const curRole = parts[0] || customLists.roles[0];
+    const curDept = parts[1] || customLists.depts[0];
+    const roleOpts = [...new Set([curRole, ...customLists.roles])].map(r =>
+      `<option value="${escapeHtml(r)}" ${r === curRole ? "selected" : ""}>${escapeHtml(r)}</option>`
+    ).join("");
+    const deptOpts = [...new Set([curDept, ...customLists.depts])].map(d =>
+      `<option value="${escapeHtml(d)}" ${d === curDept ? "selected" : ""}>${escapeHtml(d)}</option>`
+    ).join("");
+    const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || "Участник";
 
-    try {
-      const html = await fetchChannelHtml("https://t.me/s/nenervidvfu");
-      if (!html) throw new Error("Не удалось получить HTML канала");
+    return `<div class="admin-user-row">
+      <div style="font-size:13px; font-weight:700;">${escapeHtml(name)} <span style="color:var(--text-muted); font-weight:400;">(${u.tg_id})</span></div>
+      <div class="admin-controls">
+        <select class="select" id="sel-role-${u.tg_id}">${roleOpts}</select>
+        <select class="select" id="sel-dept-${u.tg_id}">${deptOpts}</select>
+        <button class="btn btn-primary btn-sm" onclick="updateUserRole(${u.tg_id})">ОК</button>
+      </div>
+    </div>`;
+  }).join("");
+}
 
-      const doc = new DOMParser().parseFromString(html, "text/html");
-      const wraps = Array.from(doc.querySelectorAll(".tgme_widget_message_wrap")).slice(-8).reverse();
-      const parsed = wraps.map(p => {
-        const textEl = p.querySelector(".tgme_widget_message_text");
-        const dateEl = p.querySelector("time");
-        const linkEl = p.querySelector(".tgme_widget_message_date");
-        const photoEl = p.querySelector(".tgme_widget_message_photo_wrap");
-
-        let imgUrl = "";
-        if (photoEl && photoEl.style && photoEl.style.backgroundImage) {
-          const match = photoEl.style.backgroundImage.match(/url\(['"]?(.*?)['"]?\)/);
-          if (match && match[1]) imgUrl = match[1];
-        }
-
-        const rawText = textEl ? textEl.innerText.trim() : (imgUrl ? "Фото-пост в канале @nenervidvfu" : "Публикация в канале @nenervidvfu");
-        const shortText = rawText.length > 320 ? rawText.slice(0, 320) + "..." : rawText;
-        const date = dateEl ? new Date(dateEl.getAttribute("datetime")).toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) : "Недавно";
-        const href = linkEl ? linkEl.href : "https://t.me/nenervidvfu";
-
-        return { text: shortText, date, href, img: imgUrl };
-      }).filter(x => x.text);
-
-      if (!parsed.length) throw new Error("Посты не найдены");
-      localStorage.setItem("nn_feed_cache", JSON.stringify(parsed));
-      renderFeedPosts(parsed);
-    } catch (e) {
-      if (!cached || !cached.length) {
-        box.innerHTML = `<div class="member-row" style="flex-direction:column; align-items:flex-start;">
-          <div style="font-size:11px; color:var(--accent-teal); font-weight:700;">КАНАЛ @NENERVIDVFU</div>
-          <div style="font-size:14px; font-weight:700;">Свежие новости и анонсы IT-волонтеров ДВФУ</div>
-          <p class="card-sub">Прямая загрузка превью временно ограничена сетью. Нажмите «↻» чуть позже или откройте канал напрямую.</p>
-          <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary" style="margin-top:6px;">Перейти в @nenervidvfu</a>
-        </div>`;
-      }
-    }
-  }
-
-  // Load Chat from app_chat
-  async function loadChat() {
-    const box = document.getElementById("chat-messages");
-    try {
-      const { data, error } = await db.from("app_chat").select("*").order("ts", { ascending: true }).limit(60);
-      if (error) throw error;
-
-      const msgs = data || [];
-      document.getElementById("stat-msgs").textContent = msgs.length;
-      const hugsCount = msgs.filter(m => (m.text || "").includes("тёплое объятие")).length;
-      document.getElementById("stat-hugs").textContent = hugsCount;
-
-      if (!msgs.length) {
-        box.innerHTML = `<div style="color:var(--text-muted); font-size:13px; text-align:center; padding:20px;">Сообщений пока нет. Напишите первым!</div>`;
-        return;
-      }
-
-      box.innerHTML = msgs.map(m => {
-        const isHug = (m.text || "").includes("тёплое объятие");
-        const timeStr = m.ts ? new Date(Number(m.ts)).toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }) : "";
-        return `
-          <div class="msg-item ${isHug ? "hug" : ""}">
-            <div class="msg-head">
-              <span class="msg-author">${escapeHtml(m.name || "Участник")}</span>
-              <span class="msg-badge">${escapeHtml(m.dept || "Общий")}</span>
-              <span class="msg-time">${timeStr}</span>
-            </div>
-            <div class="msg-text">${escapeHtml(m.text || "")}</div>
-          </div>
-        `;
-      }).join("");
-      box.scrollTop = box.scrollHeight;
-    } catch (e) {
-      box.innerHTML = `<div style="color:#fb7185; font-size:13px; text-align:center; padding:16px;">Ошибка загрузки чата: ${escapeHtml(e.message || "проверьте соединение")}</div>`;
-    }
-  }
-
-  async function postToChat(text) {
-    const fullName = [currentUserProfile.first_name, currentUserProfile.last_name].filter(Boolean).join(" ") || "Участник";
-    const badge = `${currentUserProfile.role} • ${currentUserProfile.dept}`;
-    const payload = {
-      id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-      tg_id: Number(currentUserProfile.tg_id),
-      name: fullName,
-      dept: badge,
-      text: text,
-      ts: Date.now()
-    };
-    const { error } = await db.from("app_chat").insert([payload]);
-    if (error) {
-      alert("Не удалось отправить: " + error.message);
-      return false;
-    }
-    await loadChat();
-    return true;
-  }
-
-  async function handleSendMessage(e) {
-    e.preventDefault();
-    const input = document.getElementById("chat-input");
-    const val = input.value.trim();
-    if (!val) return;
-    input.value = "";
-    await postToChat(val);
-  }
-
-  async function sendHug() {
-    const ok = await postToChat("🤗 Отправил(а) тёплое объятие всему сообществу! Держимся, всё получится!");
-    if (ok) {
-      switchTab("chat");
-    }
-  }
-
-  function nextAdvice() {
-    adviceIdx = (adviceIdx + 1) % ADVICES.length;
-    document.getElementById("advice-text").textContent = ADVICES[adviceIdx];
-  }
-
-  async function shareAdviceToChat() {
-    const ok = await postToChat("🧭 Совет дня: " + ADVICES[adviceIdx]);
-    if (ok) switchTab("chat");
-  }
-
-  // Load Users for Team & Admin
-  async function loadUsers() {
-    try {
-      const { data, error } = await db.from("app_users").select("*");
-      if (error) throw error;
-      const users = data || [];
-      document.getElementById("stat-users").textContent = users.length;
-
-      const teamBox = document.getElementById("team-list");
-      teamBox.innerHTML = users.length ? users.map(u => {
-        const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || ("ID " + u.tg_id);
-        const dept = userDeptsMap[u.tg_id] || (Number(u.tg_id) === ADMIN_ID ? "Руководство" : "Общий");
-        return `
-          <div class="member-row">
-            <div>
-              <div style="font-size:14px; font-weight:700;">${escapeHtml(name)}</div>
-              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(u.username || "")} • Отдел: ${escapeHtml(dept)}</div>
-            </div>
-            <span class="role-pill">${escapeHtml(u.role || "Участник")}</span>
-          </div>
-        `;
-      }).join("") : `<div style="color:var(--text-muted); font-size:13px;">Пока нет участников.</div>`;
-
-      const adminBox = document.getElementById("admin-users-list");
-      if (adminBox) {
-        adminBox.innerHTML = users.map(u => {
-          const name = [u.first_name, u.last_name].filter(Boolean).join(" ") || u.username || ("ID " + u.tg_id);
-          const curDept = userDeptsMap[u.tg_id] || (Number(u.tg_id) === ADMIN_ID ? "Руководство" : "Общий");
-          const roleOpts = customRoles.map(r => `<option value="${escapeHtml(r)}" ${u.role === r ? "selected" : ""}>${escapeHtml(r)}</option>`).join("");
-          const deptOpts = customDepts.map(d => `<option value="${escapeHtml(d)}" ${curDept === d ? "selected" : ""}>${escapeHtml(d)}</option>`).join("");
-          return `
-            <div class="member-row" style="flex-direction:column; align-items:stretch;">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <span style="font-weight:700; font-size:13px;">${escapeHtml(name)}</span>
-                <span style="font-size:11px; color:var(--text-muted);">ID: ${u.tg_id}</span>
-              </div>
-              <div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:6px; margin-top:6px;">
-                <select id="role-sel-${u.tg_id}">${roleOpts}</select>
-                <select id="dept-sel-${u.tg_id}">${deptOpts}</select>
-                <button class="btn btn-primary" onclick="saveUserAccess(${u.tg_id})">ОК</button>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-    } catch (e) {
-      console.error("Ошибка загрузки участников:", e);
-    }
-  }
-
-  // Admin Custom Lists
-  function renderCustomTags() {
-    const rBox = document.getElementById("roles-tags");
-    const dBox = document.getElementById("depts-tags");
-    if (rBox) {
-      rBox.innerHTML = customRoles.map((r, i) => `<span class="tag">${escapeHtml(r)} <button onclick="removeCustomItem('roles', ${i})">×</button></span>`).join("");
-    }
-    if (dBox) {
-      dBox.innerHTML = customDepts.map((d, i) => `<span class="tag">${escapeHtml(d)} <button onclick="removeCustomItem('depts', ${i})">×</button></span>`).join("");
-    }
-  }
-
-  function addCustomItem(type, inputId) {
-    const inp = document.getElementById(inputId);
-    const val = inp.value.trim();
-    if (!val) return;
-    if (type === "roles" && !customRoles.includes(val)) {
-      customRoles.push(val);
-      localStorage.setItem("nn_roles", JSON.stringify(customRoles));
-    } else if (type === "depts" && !customDepts.includes(val)) {
-      customDepts.push(val);
-      localStorage.setItem("nn_depts", JSON.stringify(customDepts));
-    }
-    inp.value = "";
-    renderCustomTags();
-    loadUsers();
-  }
-
-  function removeCustomItem(type, idx) {
-    if (type === "roles" && customRoles.length > 1) {
-      customRoles.splice(idx, 1);
-      localStorage.setItem("nn_roles", JSON.stringify(customRoles));
-    } else if (type === "depts" && customDepts.length > 1) {
-      customDepts.splice(idx, 1);
-      localStorage.setItem("nn_depts", JSON.stringify(customDepts));
-    }
-    renderCustomTags();
-    loadUsers();
-  }
-
-  async function saveUserAccess(tgId) {
-    const newRole = document.getElementById("role-sel-" + tgId).value;
-    const newDept = document.getElementById("dept-sel-" + tgId).value;
-    userDeptsMap[tgId] = newDept;
-    localStorage.setItem("nn_user_depts", JSON.stringify(userDeptsMap));
-
-    const { error } = await db.from("app_users").update({ role: newRole }).eq("tg_id", tgId);
-    if (error) {
-      alert("Ошибка сохранения роли: " + error.message);
-      return;
-    }
-    if (Number(tgId) === Number(currentUserProfile.tg_id)) {
-      currentUserProfile.role = newRole;
-      currentUserProfile.dept = newDept;
+async function updateUserRole(tgId) {
+  const r = document.getElementById("sel-role-" + tgId).value;
+  const d = document.getElementById("sel-dept-" + tgId).value;
+  const combined = `${r} • ${d}`;
+  try {
+    await sbFetch(`app_users?tg_id=eq.${tgId}`, {
+      method: "PATCH",
+      body: JSON.stringify({ role: combined })
+    });
+    if (Number(tgId) === Number(currentUser.tg_id)) {
+      currentUser.role = combined;
       renderHeader();
     }
     await loadUsers();
+  } catch (e) {
+    alert("Ошибка сохранения роли");
   }
+}
 
-  // Mood & Fun
-  function selectMood(btn, label) {
-    document.querySelectorAll(".mood-btn").forEach(b => b.classList.remove("selected"));
-    btn.classList.add("selected");
-    document.getElementById("mood-status").textContent = "Сегодня: " + label;
-  }
-
-  let pops = 0;
-  function popBubble() {
-    pops++;
-    document.getElementById("pop-btn").textContent = `Чпок! (${pops})`;
-    if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-  }
-
-  // Timer 3 min
-  let timerSec = 180;
-  let timerInt = null;
-  function updateTimerView() {
-    const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
-    const s = String(timerSec % 60).padStart(2, "0");
-    document.getElementById("timer-val").textContent = `${m}:${s}`;
-  }
-  function toggleTimer() {
-    const btn = document.getElementById("timer-toggle");
-    if (timerInt) {
-      clearInterval(timerInt);
-      timerInt = null;
-      btn.textContent = "▶ Старт";
-    } else {
-      btn.textContent = "⏸ Пауза";
-      timerInt = setInterval(() => {
-        if (timerSec > 0) {
-          timerSec--;
-          updateTimerView();
-        } else {
-          clearInterval(timerInt);
-          timerInt = null;
-          btn.textContent = "▶ Старт";
-        }
-      }, 1000);
+/* FEED FROM SUPABASE app_feed */
+async function loadFeed() {
+  const box = document.getElementById("feed-list");
+  if (!box) return;
+  try {
+    const posts = await sbFetch("app_feed?select=*&order=ts.desc&limit=15");
+    document.getElementById("stat-posts").textContent = posts.length;
+    if (!posts || posts.length === 0) {
+      box.innerHTML = `<div class="list-item">
+        <div class="feed-date">КАНАЛ @NENERVIDVFU</div>
+        <div style="font-size:14px; font-weight:700; margin-bottom:4px;">Постов в базе пока нет</div>
+        <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">Опубликуйте или отредактируйте любой пост в канале @nenervidvfu — бот автоматически сохранит его сюда!</div>
+        <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary btn-sm">Открыть @nenervidvfu ↗</a>
+      </div>`;
+      return;
     }
+    box.innerHTML = posts.map(p => `
+      <div class="list-item">
+        <div class="feed-date">@nenervidvfu • ${escapeHtml(p.date_str || "Недавно")}</div>
+        <div class="feed-text">${escapeHtml(p.text)}</div>
+        <a href="${escapeHtml(p.link || "https://t.me/nenervidvfu")}" target="_blank" class="btn btn-sm">Открыть в Telegram ↗</a>
+      </div>
+    `).join("");
+  } catch (e) {
+    box.innerHTML = `<div class="list-item">
+      <div style="font-size:13px; color:var(--danger); margin-bottom:8px;">Не удалось загрузить ленту из базы.</div>
+      <a href="https://t.me/nenervidvfu" target="_blank" class="btn btn-primary btn-sm">Перейти в @nenervidvfu</a>
+    </div>`;
   }
-  function resetTimer() {
-    clearInterval(timerInt);
-    timerInt = null;
-    timerSec = 180;
-    updateTimerView();
-    document.getElementById("timer-toggle").textContent = "▶ Старт";
-  }
+}
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-  }
+/* CHAT */
+async function loadChat() {
+  const box = document.getElementById("chat-messages");
+  try {
+    const rows = await sbFetch("app_chat?select=*&order=ts.asc&limit=50");
+    document.getElementById("stat-msgs").textContent = rows.length;
+    const hugsCount = rows.filter(r => (r.text || "").includes("🤗")).length;
+    document.getElementById("stat-hugs").textContent = hugsCount;
 
-  // Boot
-  (async function boot() {
-    renderHeader();
-    renderCustomTags();
-    await syncUser();
-    await Promise.all([loadChat(), loadUsers(), loadFeed()]);
-  })();
+    if (!rows.length) {
+      box.innerHTML = `<div style="color:var(--text-muted); font-size:13px;">Сообщений пока нет. Напишите первым!</div>`;
+      return;
+    }
+    box.innerHTML = rows.map(m => {
+      const isHug = (m.text || "").includes("🤗");
+      return `<div class="msg-item ${isHug ? "hug" : ""}">
+        <div class="msg-top">
+          <span class="msg-author">${escapeHtml(m.name || "Участник")}</span>
+          <span class="msg-dept">${escapeHtml(m.dept || "")}</span>
+        </div>
+        <div class="msg-body">${escapeHtml(m.text)}</div>
+      </div>`;
+    }).join("");
+    box.scrollTop = box.scrollHeight;
+  } catch (e) {
+    box.innerHTML = `<div style="color:var(--danger); font-size:13px;">Ошибка загрузки чата</div>`;
+  }
+}
+
+async function postToChat(text) {
+  const fullName = [currentUser.first_name, currentUser.last_name].filter(Boolean).join(" ");
+  const payload = {
+    id: "msg_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    tg_id: Number(currentUser.tg_id),
+    name: fullName,
+    dept: currentUser.role || "Участник • Общий",
+    text: text,
+    ts: Date.now()
+  };
+  await sbFetch("app_chat", { method: "POST", body: JSON.stringify(payload) });
+  await loadChat();
+}
+
+async function sendChatMessage(e) {
+  e.preventDefault();
+  const inp = document.getElementById("chat-input");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  try {
+    await postToChat(txt);
+  } catch (err) {
+    alert("Не удалось отправить сообщение");
+  }
+}
+
+async function sendHug() {
+  try {
+    await postToChat("🤗 Отправил(а) тёплое объятие всей команде НеНервов!");
+    switchTab("chat", document.querySelectorAll(".bnav-btn")[2]);
+  } catch (e) {
+    alert("Не удалось отправить объятие");
+  }
+}
+
+/* TIPS, VIBE & TIMER */
+const tips = [
+  "Правило 20-20-20: каждые 20 минут смотри на объект в 6 метрах от тебя в течение 20 секунд — глаза скажут спасибо.",
+  "Не пытайся закрыть все задачи за одну ночь: разбей большую фичу на шаги по 25 минут.",
+  "Стакан воды перед созвоном или деплоем снижает уровень кортизола быстрее, чем третья кружка кофе.",
+  "Если баг не чинится больше 40 минут — отойди от ноутбука на 10 минут, решение придёт само."
+];
+let tipIdx = 0;
+function nextTip() {
+  tipIdx = (tipIdx + 1) % tips.length;
+  document.getElementById("daily-tip").textContent = tips[tipIdx];
+}
+nextTip();
+
+function selectVibe(btn, label) {
+  document.querySelectorAll(".vibe-btn").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  document.getElementById("vibe-status").textContent = "Отмечено: " + label;
+}
+
+const antistressQuotes = [
+  "Ты уже сделал больше, чем кажется. Сделай глубокий вдох и расправь плечи!",
+  "Даже у серверов бывает плановое обслуживание — и тебе можно отдохнуть 5 минут.",
+  "Команда НеНервов рядом: если застрял на задаче, просто напиши в общий чат!",
+  "Ни один дедлайн не стоит твоих нервных клеток. Выпей чаю и продолжай в своём темпе."
+];
+function rollAntistress() {
+  const q = antistressQuotes[Math.floor(Math.random() * antistressQuotes.length)];
+  document.getElementById("antistress-quote").textContent = q;
+}
+
+let timerSec = 180;
+let timerInterval = null;
+function renderTimer() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  document.getElementById("timer-val").textContent = `${m}:${s}`;
+  const phase = (180 - timerSec) % 12;
+  const guide = document.getElementById("breath-text");
+  if (!timerInterval) {
+    guide.textContent = "Цикл 4-4-4: вдох 4 сек — задержка 4 сек — выдох 4 сек";
+  } else if (phase < 4) {
+    guide.textContent = "🌬️ Медленный вдох (4 сек)...";
+  } else if (phase < 8) {
+    guide.textContent = "⏸️ Задержи дыхание (4 сек)...";
+  } else {
+    guide.textContent = "🍃 Плавный выдох (4 сек)...";
+  }
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("timer-btn");
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = "▶ Продолжить";
+    renderTimer();
+  } else {
+    btn.textContent = "⏸ Пауза";
+    timerInterval = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        renderTimer();
+      } else {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "▶ Старт";
+        document.getElementById("breath-text").textContent = "✅ Отлично! Голова стала свежее.";
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerSec = 180;
+  document.getElementById("timer-btn").textContent = "▶ Старт";
+  renderTimer();
+}
+
+(async function boot() {
+  renderHeader();
+  renderAdminTags();
+  await syncCurrentUser();
+  await Promise.all([loadUsers(), loadChat(), loadFeed()]);
+})();
 </script>
 </body>
 </html>
