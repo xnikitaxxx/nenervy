@@ -305,6 +305,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
       <span id="vl-clock">Владивосток: --:--</span>
       <span>•</span>
       <span class="hdr-badge" id="user-role-badge">Участник • Общий</span>
+      <span style="opacity:.5;">• v3.2</span>
     </div>
   </div>
   <div class="hdr-actions">
@@ -485,10 +486,10 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
         <span class="tag t-amber">+20 🪙</span>
       </div>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
-        <input type="text" id="ev-title" class="input" placeholder="Название движа (напр. Хакатон / Чай и настолки)">
+        <input type="text" id="ev-title" class="input" placeholder="Название движа (напр. Хакатон / Чай и настолки)" onkeydown="if(event.key==='Enter') createEvent()">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-          <input type="text" id="ev-date" class="input" placeholder="Дата (напр. Пт, 18:00)">
-          <input type="text" id="ev-place" class="input" placeholder="Место (корпус / ауд.)">
+          <input type="text" id="ev-date" class="input" placeholder="Дата (напр. Пт, 18:00)" onkeydown="if(event.key==='Enter') createEvent()">
+          <input type="text" id="ev-place" class="input" placeholder="Место (корпус / ауд.)" onkeydown="if(event.key==='Enter') createEvent()">
         </div>
         <select id="ev-cat" class="select">
           <option value="🧘 Релакс-сессия">🧘 Релакс-сессия</option>
@@ -711,7 +712,7 @@ const memStore = {};
 function getLocal(key, defVal) {
   if (memStore[key] !== undefined) return JSON.parse(JSON.stringify(memStore[key]));
   try {
-    const v = localStorage.getItem('nn_v8_' + key);
+    const v = localStorage.getItem('nn_v9_' + key);
     if (v !== null) {
       const parsed = JSON.parse(v);
       if (parsed !== null && parsed !== undefined) {
@@ -728,7 +729,7 @@ function getLocalArr(key) {
 }
 function setLocal(key, val) {
   memStore[key] = JSON.parse(JSON.stringify(val));
-  try { localStorage.setItem('nn_v8_' + key, JSON.stringify(val)); } catch (e) {}
+  try { localStorage.setItem('nn_v9_' + key, JSON.stringify(val)); } catch (e) {}
 }
 
 function esc(str) {
@@ -1124,7 +1125,6 @@ async function syncCurrentUser() {
       last_seen: new Date().toISOString()
     }).eq('tg_id', currentUser.tg_id);
   } else {
-    // Колонка id в app_users является identity-колонкой — БД генерирует её сама
     const newUserRow = {
       tg_id: currentUser.tg_id,
       first_name: currentUser.first_name,
@@ -1582,7 +1582,7 @@ async function createEvent() {
     const evId = 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 7);
     const initialParticipants = JSON.stringify([{ tg_id: currentUser.tg_id, name: currentUser.full_name }]);
 
-    const payload = {
+    const fullPayload = {
       id: evId,
       tg_id: Number(currentUser.tg_id) || 1,
       author_name: currentUser.full_name || 'Волонтер',
@@ -1596,8 +1596,18 @@ async function createEvent() {
       ts: nowTs
     };
 
+    const minimalPayload = {
+      id: evId,
+      tg_id: Number(currentUser.tg_id) || 1,
+      author_name: currentUser.full_name || 'Волонтер',
+      title: title,
+      event_date: dt,
+      location: loc,
+      ts: nowTs
+    };
+
     const localEvents = getLocalArr('events');
-    localEvents.unshift({ ...payload, _localOnly: true });
+    localEvents.unshift({ ...fullPayload, _localOnly: true });
     setLocal('events', localEvents);
 
     const joined = getLocalArr('joined_events');
@@ -1614,9 +1624,17 @@ async function createEvent() {
     if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
     if (sb) {
-      const res = await sb.from('app_events').insert([payload]).select();
+      let res = await sb.from('app_events').insert([fullPayload]).select();
+      if (res.error) {
+        res = await sb.from('app_events').insert([minimalPayload]).select();
+      }
+      if (res.error) {
+        const insOnly = await sb.from('app_events').insert([minimalPayload]);
+        if (!insOnly.error) res = { data: [fullPayload], error: null };
+      }
+
       if (!res.error) {
-        const savedRow = (Array.isArray(res.data) && res.data[0]) ? res.data[0] : payload;
+        const savedRow = (Array.isArray(res.data) && res.data[0]) ? res.data[0] : fullPayload;
         const updated = getLocalArr('events').map(e => e.id === evId ? savedRow : e);
         setLocal('events', updated);
         renderEventsList(updated);
