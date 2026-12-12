@@ -23,7 +23,7 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
             margin: 0;
             padding: 0;
-            padding-bottom: 86px;
+            padding-bottom: 108px;
             -webkit-tap-highlight-color: transparent;
         }
         .card {
@@ -56,29 +56,33 @@
             cursor: pointer;
             user-select: none;
             transition: opacity 0.15s, transform 0.1s;
+            display: block;
+            width: 100%;
+            border: none;
         }
         .btn-primary:active {
             opacity: 0.85;
             transform: scale(0.98);
         }
+        /* Адаптивная нижняя панель: автоматически подстраивается под любое количество вкладок */
         .tab-bar {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
             background-color: var(--secondary-bg-color);
-            border-top: 1px solid rgba(255,255,255,0.1);
+            border-top: 1px solid rgba(255,255,255,0.12);
             display: flex;
-            overflow-x: auto;
+            flex-wrap: wrap;
+            justify-content: center;
             z-index: 50;
-            padding-bottom: env(safe-area-inset-bottom, 6px);
-            scrollbar-width: none;
+            padding: 4px 4px env(safe-area-inset-bottom, 6px) 4px;
+            gap: 2px;
         }
-        .tab-bar::-webkit-scrollbar { display: none; }
         .tab-item {
-            flex: 0 0 auto;
-            min-width: 68px;
-            padding: 8px 4px;
+            flex: 1 1 var(--tab-basis, 20%);
+            min-width: 0;
+            padding: 5px 2px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -86,12 +90,17 @@
             font-size: 10px;
             color: var(--hint-color);
             cursor: pointer;
+            border-radius: 10px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .tab-item.active {
             color: var(--link-color);
+            background-color: rgba(56, 189, 248, 0.12);
             font-weight: 700;
         }
-        .tab-icon { font-size: 19px; margin-bottom: 2px; }
+        .tab-icon { font-size: 17px; line-height: 1.1; margin-bottom: 1px; }
         .section { display: none; }
         .section.active { display: block; }
         .vibe-btn {
@@ -177,9 +186,9 @@
             <div class="card space-y-2.5">
                 <div class="font-bold text-sm">🤗 Быстрая поддержка</div>
                 <p class="text-xs opacity-75">Отправь тёплое объятие в общий чат, если кто-то устал перед дедлайном.</p>
-                <div onclick="sendWarmHug()" class="btn-primary bg-pink-600">
+                <button type="button" onclick="sendWarmHug()" class="btn-primary bg-pink-600">
                     🤗 Отправить тёплое объятие в чат
-                </div>
+                </button>
             </div>
         </section>
 
@@ -203,12 +212,12 @@
                 <h2 class="text-base font-bold">💬 Общий чат НеНервов</h2>
                 <button type="button" onclick="loadChat(true)" class="text-xs px-2.5 py-1 rounded-lg bg-white/10">↻ Обновить</button>
             </div>
-            <div id="chat-messages" class="card h-[56vh] overflow-y-auto space-y-2.5 flex flex-col">
+            <div id="chat-messages" class="card h-[52vh] overflow-y-auto space-y-2.5 flex flex-col">
                 <div class="text-center text-sm opacity-70 my-auto">Загрузка сообщений...</div>
             </div>
             <div class="flex gap-2">
                 <input type="text" id="chat-input" class="input-field" placeholder="Написать в общий чат..." onkeydown="if(event.key==='Enter') sendChatMessage()">
-                <div onclick="sendChatMessage()" class="btn-primary px-5 flex items-center justify-center">➤</div>
+                <button type="button" onclick="sendChatMessage()" class="btn-primary !w-auto px-5 flex items-center justify-center">➤</button>
             </div>
         </section>
 
@@ -230,7 +239,7 @@
                 <input type="text" id="task-title" class="input-field" placeholder="Что нужно сделать?">
                 <div class="flex gap-2">
                     <select id="task-dept" class="input-field"></select>
-                    <div id="btn-add-task" onclick="createTask()" class="btn-primary whitespace-nowrap px-4">+ Добавить</div>
+                    <button type="button" id="btn-add-task" onclick="createTask()" class="btn-primary !w-auto whitespace-nowrap px-4">+ Добавить</button>
                 </div>
             </div>
 
@@ -257,9 +266,10 @@
                     <input type="text" id="ev-place" class="input-field" placeholder="Место (корпус / ауд.)">
                 </div>
                 <textarea id="ev-desc" rows="2" class="input-field" placeholder="Описание или детали встречи..."></textarea>
-                <div id="btn-publish-event" onclick="createEvent()" class="btn-primary w-full bg-orange-600">
+                <button type="button" id="btn-publish-event" onclick="createEvent()" class="btn-primary bg-orange-600">
                     🔥 Опубликовать движ
-                </div>
+                </button>
+                <div id="ev-debug-msg" class="text-xs text-amber-300 hidden"></div>
             </div>
 
             <div class="flex items-center justify-between">
@@ -282,8 +292,8 @@
                 <div class="text-4xl font-mono font-extrabold text-indigo-400" id="breath-timer">03:00</div>
                 <div class="text-xs opacity-75" id="breath-phase">Цикл 4-4-4: вдох 4 сек — задержка 4 сек — выдох 4 сек</div>
                 <div class="flex gap-2 justify-center pt-1">
-                    <div onclick="startBreathTimer()" class="btn-primary px-5">▶ Старт</div>
-                    <div onclick="resetBreathTimer()" class="btn-primary bg-white/10 px-5">Сброс</div>
+                    <button type="button" onclick="startBreathTimer()" class="btn-primary !w-auto px-5">▶ Старт</button>
+                    <button type="button" onclick="resetBreathTimer()" class="btn-primary !w-auto bg-white/10 px-5">Сброс</button>
                 </div>
             </div>
 
@@ -292,9 +302,9 @@
                 <p id="antistress-text" class="text-sm opacity-85 min-h-[42px] flex items-center justify-center">
                     Нажми кнопку ниже, чтобы получить порцию поддержки.
                 </p>
-                <div onclick="triggerAntistress()" class="btn-primary bg-purple-600">
+                <button type="button" onclick="triggerAntistress()" class="btn-primary bg-purple-600">
                     ✨ Сбросить напряжение
-                </div>
+                </button>
             </div>
         </section>
 
@@ -308,7 +318,7 @@
                     <div id="admin-roles-list" class="flex flex-wrap gap-1.5"></div>
                     <div class="flex gap-2 pt-1">
                         <input type="text" id="new-role-inp" class="input-field" placeholder="Новая роль">
-                        <div onclick="addAdminRole()" class="btn-primary whitespace-nowrap">+ Добавить</div>
+                        <button type="button" onclick="addAdminRole()" class="btn-primary !w-auto whitespace-nowrap">+ Добавить</button>
                     </div>
                 </div>
 
@@ -317,7 +327,7 @@
                     <div id="admin-depts-list" class="flex flex-wrap gap-1.5"></div>
                     <div class="flex gap-2 pt-1">
                         <input type="text" id="new-dept-inp" class="input-field" placeholder="Новый отдел">
-                        <div onclick="addAdminDept()" class="btn-primary whitespace-nowrap">+ Добавить</div>
+                        <button type="button" onclick="addAdminDept()" class="btn-primary !w-auto whitespace-nowrap">+ Добавить</button>
                     </div>
                 </div>
             </div>
@@ -333,14 +343,14 @@
             <div class="card space-y-2">
                 <div class="font-bold text-xs opacity-80">Диагностика базы Supabase</div>
                 <div id="diag-output" class="text-[11px] font-mono bg-black/40 p-2.5 rounded-lg whitespace-pre-wrap opacity-80">Нажмите кнопку для проверки таблиц app_*</div>
-                <div onclick="checkSupabaseTables()" class="btn-primary text-xs py-2 bg-white/10">Проверить таблицы</div>
+                <button type="button" onclick="checkSupabaseTables()" class="btn-primary text-xs py-2 bg-white/10">Проверить таблицы</button>
             </div>
         </section>
 
     </main>
 
-    <!-- Bottom Tab Bar -->
-    <nav class="tab-bar">
+    <!-- Bottom Tab Bar: автоматически рассчитывает сетку под любое число вкладок -->
+    <nav class="tab-bar" id="main-tab-bar">
         <div class="tab-item active" onclick="switchTab('pulse', this)">
             <span class="tab-icon">🏠</span>
             <span>Пульс</span>
@@ -376,13 +386,28 @@
     </nav>
 
     <script>
-        // Ваш проект Supabase подключен (базовый URL без /rest/v1/)
+        // Автоматическая подстройка нижней панели под количество вкладок и ширину экрана
+        function adjustTabBarLayout() {
+            const bar = document.getElementById('main-tab-bar');
+            if (!bar) return;
+            const visibleTabs = Array.from(bar.querySelectorAll('.tab-item')).filter(el => el.style.display !== 'none');
+            const count = visibleTabs.length || 1;
+            const cols = count <= 5 ? count : Math.ceil(count / 2);
+            const basisPercent = (100 / cols) - 1.5;
+            bar.style.setProperty('--tab-basis', basisPercent + '%');
+            document.body.style.paddingBottom = (bar.offsetHeight + 16) + 'px';
+        }
+        window.addEventListener('resize', adjustTabBarLayout);
+        document.addEventListener('DOMContentLoaded', adjustTabBarLayout);
+
         const SUPABASE_URL = 'https://lmzponnzluqxvtgtqnzp.supabase.co';
         const SUPABASE_ANON_KEY = 'sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry';
 
         let sb = null;
         try {
-            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            if (window.supabase && window.supabase.createClient) {
+                sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
         } catch (e) {
             console.error('Supabase init error:', e);
         }
@@ -702,7 +727,7 @@
             }
 
             btn.textContent = '...';
-            btn.style.pointerEvents = 'none';
+            btn.disabled = true;
 
             const newTask = {
                 id: Date.now(),
@@ -733,7 +758,7 @@
             }
 
             btn.textContent = '+ Добавить';
-            btn.style.pointerEvents = 'auto';
+            btn.disabled = false;
             await loadTasks(false);
         }
 
@@ -755,19 +780,45 @@
         }
 
         // ==================== ДВИЖ / РАСПИСАНИЕ ДВИЖЕЙ (app_events) ====================
-        async function loadEvents(manual = false) {
+        function renderEventsList(events) {
             const list = document.getElementById('events-list');
+            document.getElementById('stat-events').textContent = events.length;
+
+            if (!events || events.length === 0) {
+                list.innerHTML = '<div class="card text-center text-sm opacity-70">Пока нет запланированных движей. Создай первый выше!</div>';
+                return;
+            }
+
+            list.innerHTML = events.map(ev => {
+                const title = ev.title || ev.name || 'Движ НеНервов';
+                const dt = ev.event_date || ev.date || ev.event_time || ev.time || 'Дата уточняется';
+                const place = ev.place || ev.location || 'Кампус ДВФУ';
+                const desc = ev.description || ev.desc || '';
+                const author = ev.author_name || ev.organizer || 'Организатор';
+                return `
+                    <div class="card space-y-1.5 border-l-4 border-l-orange-500">
+                        <div class="flex justify-between items-start gap-2">
+                            <div class="font-bold text-base">${esc(title)}</div>
+                            <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 shrink-0">${esc(dt)}</span>
+                        </div>
+                        <div class="text-xs opacity-75">📍 ${esc(place)} • 👤 ${esc(author)}</div>
+                        ${desc ? `<div class="text-sm opacity-90 pt-1">${esc(desc)}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadEvents(manual = false) {
             const spin = document.getElementById('ev-spin');
             const btn = document.getElementById('btn-reload-events');
             const syncLabel = document.getElementById('ev-sync-status');
 
             if (spin) spin.classList.add('spin');
             if (btn) btn.disabled = true;
-            if (manual) {
-                list.innerHTML = '<div class="card text-center text-sm opacity-70">Обновление расписания движей...</div>';
-            }
 
             let events = getLocal('events', []);
+            renderEventsList(events);
+
             if (sb) {
                 let { data, error } = await sb.from('app_events').select('*').order('id', { ascending: false });
                 if (error) {
@@ -776,38 +827,18 @@
                     error = retry.error;
                 }
                 if (!error && Array.isArray(data)) {
-                    events = data;
-                    setLocal('events', events);
+                    if (data.length > 0) {
+                        events = data;
+                        setLocal('events', events);
+                        renderEventsList(events);
+                    }
                 } else if (error && manual) {
-                    showAlert('Ошибка обновления движей из app_events: ' + error.message);
+                    showAlert('Ошибка Supabase (app_events): ' + error.message);
                 }
             }
 
-            document.getElementById('stat-events').textContent = events.length;
             const nowTime = new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
             if (syncLabel) syncLabel.textContent = `Синхронизировано в ${nowTime}`;
-
-            if (!events || events.length === 0) {
-                list.innerHTML = '<div class="card text-center text-sm opacity-70">Пока нет запланированных движей. Создай первый выше!</div>';
-            } else {
-                list.innerHTML = events.map(ev => {
-                    const title = ev.title || ev.name || 'Движ НеНервов';
-                    const dt = ev.event_date || ev.date || ev.event_time || ev.time || 'Дата уточняется';
-                    const place = ev.place || ev.location || 'Кампус ДВФУ';
-                    const desc = ev.description || ev.desc || '';
-                    const author = ev.author_name || ev.organizer || 'Организатор';
-                    return `
-                        <div class="card space-y-1.5 border-l-4 border-l-orange-500">
-                            <div class="flex justify-between items-start gap-2">
-                                <div class="font-bold text-base">${esc(title)}</div>
-                                <span class="text-xs px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 shrink-0">${esc(dt)}</span>
-                            </div>
-                            <div class="text-xs opacity-75">📍 ${esc(place)} • 👤 ${esc(author)}</div>
-                            ${desc ? `<div class="text-sm opacity-90 pt-1">${esc(desc)}</div>` : ''}
-                        </div>
-                    `;
-                }).join('');
-            }
 
             if (spin) spin.classList.remove('spin');
             if (btn) btn.disabled = false;
@@ -819,6 +850,7 @@
             const placeEl = document.getElementById('ev-place');
             const descEl = document.getElementById('ev-desc');
             const btn = document.getElementById('btn-publish-event');
+            const debugEl = document.getElementById('ev-debug-msg');
 
             const title = titleEl.value.trim();
             const dt = dateEl.value.trim() || 'Скоро';
@@ -831,7 +863,7 @@
             }
 
             btn.textContent = 'Публикация...';
-            btn.style.pointerEvents = 'none';
+            btn.disabled = true;
 
             const newEv = {
                 id: Date.now(),
@@ -844,6 +876,7 @@
             const localEvents = getLocal('events', []);
             localEvents.unshift(newEv);
             setLocal('events', localEvents);
+            renderEventsList(localEvents);
 
             titleEl.value = '';
             dateEl.value = '';
@@ -851,36 +884,35 @@
             descEl.value = '';
 
             if (sb) {
-                let { error } = await sb.from('app_events').insert([{
-                    title: title,
-                    event_date: dt,
-                    place: place,
-                    description: desc,
-                    author_name: currentUser.full_name
-                }]);
+                let savedOk = false;
+                let lastErr = '';
 
-                if (error) {
-                    const retry1 = await sb.from('app_events').insert([{
-                        title: title,
-                        date: dt,
-                        location: place,
-                        description: desc
-                    }]);
-                    if (retry1.error) {
-                        const retry2 = await sb.from('app_events').insert([{
-                            title: title,
-                            description: `${dt} • ${place}${desc ? ' — ' + desc : ''}`
-                        }]);
-                        if (retry2.error) {
-                            showAlert('Ошибка Supabase (app_events): ' + error.message);
-                        }
+                const variants = [
+                    { title: title, event_date: dt, place: place, description: desc, author_name: currentUser.full_name },
+                    { title: title, date: dt, location: place, description: desc },
+                    { title: title, description: `${dt} • ${place}${desc ? ' — ' + desc : ''}` },
+                    { title: title }
+                ];
+
+                for (const payload of variants) {
+                    const { error } = await sb.from('app_events').insert([payload]);
+                    if (!error) {
+                        savedOk = true;
+                        break;
                     }
+                    lastErr = error.message;
+                }
+
+                if (!savedOk && debugEl) {
+                    debugEl.textContent = '⚠️ Ошибка записи в базу: ' + lastErr;
+                    debugEl.classList.remove('hidden');
+                } else if (debugEl) {
+                    debugEl.classList.add('hidden');
                 }
             }
 
             btn.textContent = '🔥 Опубликовать движ';
-            btn.style.pointerEvents = 'auto';
-            await loadEvents(false);
+            btn.disabled = false;
         }
 
         // ==================== ПРИКОЛЫ ====================
@@ -1034,6 +1066,7 @@
         }
 
         // Инициализация
+        adjustTabBarLayout();
         renderAdminLists();
         syncCurrentUser();
         loadFeed(false);
