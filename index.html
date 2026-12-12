@@ -56,7 +56,7 @@
 body {
   font-family: var(--body); background: var(--bg0); color: var(--ink);
   font-size: 14px; line-height: 1.5; min-height: 100vh; overflow-x: hidden;
-  padding-bottom: 112px;
+  padding-bottom: 118px;
 }
 button, input, select, textarea { font-family: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
@@ -74,7 +74,7 @@ a { color: var(--teal-t); text-decoration: none; }
 header {
   position: sticky; top: 0; z-index: 40;
   padding: calc(10px + var(--sa-top)) 14px 10px;
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
   background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }
@@ -83,30 +83,36 @@ header::after {
   background: linear-gradient(90deg, transparent, var(--teal) 30%, var(--violet) 70%, transparent); opacity: .5;
 }
 .logo-box {
-  width: 40px; height: 40px; border-radius: 14px; background: var(--grad-btn);
-  color: var(--btn-ink); font-family: var(--disp); font-weight: 800; font-size: 13px;
+  width: 38px; height: 38px; border-radius: 13px; background: var(--grad-btn);
+  color: var(--btn-ink); font-family: var(--disp); font-weight: 800; font-size: 12.5px;
   display: flex; align-items: center; justify-content: center; flex: none;
-  box-shadow: 0 4px 16px rgba(20,224,200,.35);
+  box-shadow: 0 4px 16px rgba(20,224,200,.35); overflow: hidden;
 }
+.logo-box img { width: 100%; height: 100%; object-fit: cover; }
 .hdr-info { min-width: 0; flex: 1; }
-.hdr-title { font-family: var(--disp); font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hdr-sub { font-size: 11px; color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hdr-title { font-family: var(--disp); font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hdr-sub { font-size: 10.5px; color: var(--muted); display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 .hdr-badge { color: var(--teal-t); font-weight: 700; }
-.hdr-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.hdr-actions { display: flex; align-items: center; gap: 5px; flex: none; }
+.points-pill {
+  font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 11px;
+  background: rgba(255,182,72,.15); border: 1px solid rgba(255,182,72,.38); color: var(--amber-t);
+  white-space: nowrap;
+}
 .icon-btn {
-  width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--line);
+  width: 32px; height: 32px; border-radius: 10px; border: 1px solid var(--line);
   background: rgba(255,255,255,.04); display: flex; align-items: center; justify-content: center;
-  font-size: 15px; transition: transform .15s, border-color .2s;
+  font-size: 14px; transition: transform .15s;
 }
 .icon-btn:active { transform: scale(.92); }
 .chan-pill {
-  font-size: 11px; font-weight: 800; padding: 6px 10px; border-radius: 11px;
+  font-size: 10.5px; font-weight: 800; padding: 6px 9px; border-radius: 10px;
   background: rgba(62,199,255,.14); border: 1px solid rgba(62,199,255,.32); color: var(--blue-t);
 }
 
 /* Основной контейнер */
 main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding: 14px; }
-.section { display: none; animation: rise .32s ease-out; }
+.section { display: none; animation: rise .3s ease-out; }
 .section.active { display: block; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -118,7 +124,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
 }
 .hero-card { background: var(--hero); border-color: rgba(20,224,200,.3); box-shadow: var(--shadow); }
 .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.sec-head h2 { font-family: var(--disp); font-weight: 600; font-size: 16px; }
+.sec-head h2 { font-family: var(--disp); font-weight: 600; font-size: 15.5px; }
 .card-title { font-family: var(--disp); font-weight: 600; font-size: 13px; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .sub { font-size: 12px; color: var(--muted); }
 
@@ -168,7 +174,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
 .stat-box {
   background: var(--glass); border: 1px solid var(--line); border-radius: 17px; padding: 13px;
 }
-.stat-box b { font-family: var(--disp); font-size: 22px; font-weight: 800; display: block; line-height: 1.15; }
+.stat-box b { font-family: var(--disp); font-size: 21px; font-weight: 800; display: block; line-height: 1.15; }
 .stat-box span { font-size: 11px; color: var(--muted); font-weight: 600; }
 
 /* Вайб */
@@ -205,9 +211,21 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
 }
 .chip.on { color: var(--teal-t); border-color: var(--teal); background: rgba(20,224,200,.14); }
 
-/* Приколы: Дыхание, Пупырка, Шар 8, Колесо, Шредер */
+/* Приколы и Мини-игра «Поймай Дзен» */
+.zen-arena {
+  position: relative; width: 100%; height: 210px; border-radius: 16px;
+  background: radial-gradient(circle at 50% 30%, rgba(20,224,200,.15), rgba(7,14,23,.85));
+  border: 1px solid var(--line2); overflow: hidden; margin: 10px 0; user-select: none;
+}
+.zen-target {
+  position: absolute; font-size: 28px; cursor: pointer; user-select: none;
+  transform: translate(-50%, -50%); animation: popIn .2s ease-out;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.4));
+}
+@keyframes popIn { from { transform: translate(-50%, -50%) scale(0.3); } to { transform: translate(-50%, -50%) scale(1); } }
+
 .breath-circle {
-  width: 126px; height: 126px; border-radius: 50%; margin: 12px auto;
+  width: 120px; height: 120px; border-radius: 50%; margin: 12px auto;
   background: radial-gradient(circle at 32% 30%, var(--teal), var(--blue) 60%, var(--violet));
   box-shadow: 0 0 36px rgba(20,224,200,.38);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -225,15 +243,15 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
   box-shadow: inset 0 3px 6px rgba(0,0,0,.5); transform: scale(.9);
 }
 .ball8 {
-  width: 144px; height: 144px; border-radius: 50%; margin: 10px auto;
+  width: 136px; height: 136px; border-radius: 50%; margin: 10px auto;
   background: radial-gradient(circle at 32% 26%, #3c2a68, #120d24 68%, #06040e);
   border: 1.5px solid rgba(157,123,255,.48); box-shadow: 0 12px 28px rgba(0,0,0,.45);
-  display: flex; align-items: center; justify-content: center; padding: 16px;
+  display: flex; align-items: center; justify-content: center; padding: 14px;
 }
 .ball8-win {
-  width: 92px; height: 92px; border-radius: 50%; background: #0b071c;
+  width: 88px; height: 88px; border-radius: 50%; background: #0b071c;
   border: 2px solid rgba(62,199,255,.45); display: flex; align-items: center; justify-content: center;
-  text-align: center; font-size: 10.5px; font-weight: 800; color: var(--blue-t); padding: 6px;
+  text-align: center; font-size: 10px; font-weight: 800; color: var(--blue-t); padding: 6px;
 }
 .shake { animation: b8shake .5s ease-in-out; }
 @keyframes b8shake { 20% { transform: translateX(-6px) rotate(-5deg); } 50% { transform: translateX(6px) rotate(5deg); } 80% { transform: translateX(-4px); } }
@@ -244,24 +262,24 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
   background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
   border-top: 1px solid var(--line2);
   display: flex; flex-wrap: wrap; justify-content: center;
-  padding: 5px 5px calc(6px + var(--sa-bottom)) 5px; gap: 3px;
+  padding: 5px 4px calc(6px + var(--sa-bottom)) 4px; gap: 2px;
 }
 .tab-item {
-  flex: 1 1 var(--tab-basis, 22%); min-width: 0;
-  padding: 6px 2px; border-radius: 12px;
+  flex: 1 1 var(--tab-basis, 18%); min-width: 0;
+  padding: 5px 2px; border-radius: 11px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: 10px; font-weight: 700; color: var(--muted);
+  font-size: 9.5px; font-weight: 700; color: var(--muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   transition: all .18s;
 }
 .tab-item.active {
   color: var(--teal-t); background: rgba(20,224,200,.14); font-weight: 800;
 }
-.tab-icon { font-size: 17px; line-height: 1.1; margin-bottom: 2px; }
+.tab-icon { font-size: 16px; line-height: 1.1; margin-bottom: 2px; }
 
 /* Тост-уведомление */
 #toast {
-  position: fixed; top: calc(68px + var(--sa-top)); left: 50%; transform: translateX(-50%) translateY(-16px);
+  position: fixed; top: calc(66px + var(--sa-top)); left: 50%; transform: translateX(-50%) translateY(-16px);
   z-index: 90; background: var(--overlay); border: 1px solid var(--teal);
   color: var(--ink); padding: 10px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
   box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: all .25s;
@@ -280,7 +298,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
 
 <!-- Шапка -->
 <header>
-  <div class="logo-box">НН</div>
+  <div class="logo-box" id="user-avatar-box">НН</div>
   <div class="hdr-info">
     <div class="hdr-title" id="greeting-title">Привет, Волонтер 👋</div>
     <div class="hdr-sub">
@@ -290,6 +308,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     </div>
   </div>
   <div class="hdr-actions">
+    <span class="points-pill" id="user-points-badge" title="Твои Нерво-коины">🪙 0</span>
     <button type="button" class="icon-btn" onclick="toggleTheme()" id="theme-btn" title="Сменить тему">🌙</button>
     <a href="https://t.me/nenervidvfu" target="_blank" class="chan-pill">@nenervidvfu</a>
   </div>
@@ -328,7 +347,10 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🌡 Как твой вайб сегодня?</span></div>
+      <div class="card-title">
+        <span>🌡 Как твой вайб сегодня?</span>
+        <span class="tag t-amber">+10 🪙</span>
+      </div>
       <p class="sub">Отметь состояние — коллеги увидят его в списке команды</p>
       <div class="vibe-grid" id="vibe-grid">
         <button type="button" class="vibe-btn" onclick="setVibe('⚡ Заряжен', this)">⚡ Заряжен</button>
@@ -339,7 +361,10 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🤗 Быстрая поддержка</span></div>
+      <div class="card-title">
+        <span>🤗 Быстрая поддержка</span>
+        <span class="tag t-amber">+5 🪙</span>
+      </div>
       <p class="sub" style="margin-bottom: 10px;">Отправь тёплое объятие в общий чат, если кто-то устал перед дедлайном.</p>
       <button type="button" class="btn warm" onclick="sendWarmHug()">🤗 Отправить тёплое объятие в чат</button>
     </div>
@@ -370,8 +395,37 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     </div>
   </section>
 
-  <!-- 4. КОМАНДА (app_users) -->
+  <!-- 4. АНОНИМНАЯ СТЕНА ВЫГОВОРИТЬСЯ (app_wall) -->
+  <section id="sec-wall" class="section">
+    <div class="card hero-card">
+      <div class="card-title"><span>🧱 Анонимная стена «Выговориться»</span></div>
+      <p class="sub" style="margin-bottom: 9px;">Здесь не сохраняется имя или Telegram ID. Поделись тем, что накипело, или поддержи других.</p>
+      <div class="chips" id="wall-tag-chips">
+        <button type="button" class="chip on" onclick="selectWallTag('💭 Выговориться', this)">💭 Выговориться</button>
+        <button type="button" class="chip" onclick="selectWallTag('🔥 Дедлайн давит', this)">🔥 Дедлайн давит</button>
+        <button type="button" class="chip" onclick="selectWallTag('😴 Устал(а)', this)">😴 Устал(а)</button>
+        <button type="button" class="chip" onclick="selectWallTag('❤️ Спасибо команде', this)">❤️ Спасибо команде</button>
+      </div>
+      <textarea id="wall-input" rows="3" class="textarea" placeholder="Напиши анонимно..."></textarea>
+      <button type="button" id="btn-post-wall" class="btn primary" style="margin-top: 8px;" onclick="createWallPost()">🕊 Опубликовать анонимно</button>
+      <div id="wall-debug-msg" class="debug-banner hidden"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2>🕯 Лента поддержки</h2>
+      <button type="button" class="btn ghost sm" onclick="loadWall(true)">↻ Обновить</button>
+    </div>
+    <div id="wall-list"></div>
+  </section>
+
+  <!-- 5. КОМАНДА И РЕЙТИНГ (app_users) -->
   <section id="sec-team" class="section">
+    <div class="card hero-card">
+      <div class="card-title"><span>🏆 Топ волонтёров (Нерво-коины)</span></div>
+      <p class="sub" style="margin-bottom: 8px;">Баллы начисляются за закрытые задачи, движи, чек-ины и поддержку</p>
+      <div id="leaderboard-list" style="display: flex; flex-direction: column; gap: 6px;"></div>
+    </div>
+
     <div class="sec-head">
       <h2>👥 Команда IT-волонтеров</h2>
       <button type="button" class="btn ghost sm" onclick="loadTeam(true)">↻</button>
@@ -383,10 +437,13 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     <div id="team-list"></div>
   </section>
 
-  <!-- 5. ДОСКА ЗАДАЧ (app_tasks) -->
+  <!-- 6. ДОСКА ЗАДАЧ (app_tasks) -->
   <section id="sec-tasks" class="section">
     <div class="card">
-      <div class="card-title"><span>➕ Новая задача</span></div>
+      <div class="card-title">
+        <span>➕ Новая задача</span>
+        <span class="tag t-mint">+15 🪙 за выполнение</span>
+      </div>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
         <input type="text" id="task-title" class="input" placeholder="Что нужно сделать?">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -420,10 +477,13 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     <div id="tasks-list"></div>
   </section>
 
-  <!-- 6. ДВИЖ (app_events) -->
+  <!-- 7. ДВИЖ (app_events) -->
   <section id="sec-events" class="section">
     <div class="card hero-card">
-      <div class="card-title"><span>🗓 Создать движ / встречу</span></div>
+      <div class="card-title">
+        <span>🗓 Создать движ / встречу</span>
+        <span class="tag t-amber">+20 🪙</span>
+      </div>
       <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
         <input type="text" id="ev-title" class="input" placeholder="Название движа (напр. Хакатон / Чай и настолки)">
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
@@ -455,8 +515,24 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     <div id="events-list"></div>
   </section>
 
-  <!-- 7. ПРИКОЛЫ -->
+  <!-- 8. ПРИКОЛЫ И МИНИ-ИГРА -->
   <section id="sec-fun" class="section">
+    <!-- Мини-игра Поймай Дзен -->
+    <div class="card hero-card">
+      <div class="card-title">
+        <span>🍵 Мини-игра «Поймай Дзен»</span>
+        <span class="tag t-amber" id="zen-game-stat">Счёт: 0 • 20с</span>
+      </div>
+      <p class="sub">Лови чай 🍵, котиков 🐈‍⬛ и мяту 🌿 (+1), не нажимай на горящие дедлайны 🔥 (-1)!</p>
+      <div class="zen-arena" id="zen-arena">
+        <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:16px;" id="zen-overlay">
+          <span class="sub">Нажми «Играть», чтобы заработать бонусные Нерво-коины 🪙</span>
+        </div>
+      </div>
+      <button type="button" id="btn-start-zen" class="btn primary" onclick="startZenGame()">🎮 Играть (20 сек)</button>
+    </div>
+
+    <!-- Дыхание 4-4-6 -->
     <div class="card" style="text-align: center;">
       <div class="card-title" style="justify-content: center;"><span>🧘 Дыхание 4·4·6 против стресса</span></div>
       <p class="sub" id="breath-phase">Вдох 4 сек — пауза 4 сек — выдох 6 сек</p>
@@ -470,6 +546,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
       </div>
     </div>
 
+    <!-- Бесконечная пупырка -->
     <div class="card">
       <div class="card-title">
         <span>🫧 Бесконечная пупырка</span>
@@ -480,6 +557,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
       <button type="button" class="btn ghost sm" style="width: 100%;" onclick="resetPopGrid()">↻ Новый лист пупырки</button>
     </div>
 
+    <!-- Колесо антистресса -->
     <div class="card" style="text-align: center;">
       <div class="card-title" style="justify-content: center;"><span>🎡 Колесо антистресса</span></div>
       <p class="sub">Пусть судьба выберет твою легальную паузу</p>
@@ -489,6 +567,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
       <button type="button" class="btn warm" onclick="spinAntistressWheel()">🎲 Крутить колесо</button>
     </div>
 
+    <!-- Шар 8 -->
     <div class="card" style="text-align: center;">
       <div class="card-title" style="justify-content: center;"><span>🎱 Шар «А можно не сегодня?»</span></div>
       <p class="sub">Задай вопрос про дедлайн и нажми на шар</p>
@@ -497,6 +576,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
       </button>
     </div>
 
+    <!-- Шредер тревожных мыслей -->
     <div class="card">
       <div class="card-title"><span>🔥 Шредер тревожных мыслей</span></div>
       <p class="sub" style="margin-bottom: 8px;">Напиши, что тревожит. Текст нигде не сохраняется — мы просто сожжём его.</p>
@@ -505,7 +585,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
     </div>
   </section>
 
-  <!-- 8. АДМИН -->
+  <!-- 9. АДМИН -->
   <section id="sec-admin" class="section">
     <div class="card">
       <div class="card-title"><span>🛡 Конструктор ролей и отделов</span></div>
@@ -530,15 +610,23 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
 
     <div class="card">
       <div class="card-title">
-        <span>👑 Управление участниками</span>
+        <span>👑 Управление участниками и баллами</span>
         <button type="button" class="btn ghost sm" onclick="loadAdminUsers()">↻</button>
       </div>
       <div id="admin-users-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;"></div>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>🔌 Диагностика записи и чтения Supabase</span></div>
-      <div id="diag-output" style="font-family: monospace; font-size: 11.5px; background: rgba(0,0,0,.35); padding: 10px; border-radius: 12px; margin: 8px 0; white-space: pre-wrap;">Нажмите кнопку для проверки прав INSERT и SELECT в таблицах app_*</div>
+      <div class="card-title">
+        <span>🧱 Модерация стены «Выговориться»</span>
+        <button type="button" class="btn ghost sm" onclick="loadAdminWall()">↻</button>
+      </div>
+      <div id="admin-wall-list" style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔌 Диагностика Supabase</span></div>
+      <div id="diag-output" style="font-family: monospace; font-size: 11px; background: rgba(0,0,0,.35); padding: 10px; border-radius: 12px; margin: 8px 0; white-space: pre-wrap;">Нажмите кнопку для проверки чтения и записи во все таблицы app_*</div>
       <div style="display: flex; gap: 8px;">
         <button type="button" class="btn ghost" onclick="checkSupabaseTables()">Проверить чтение</button>
         <button type="button" class="btn primary" onclick="testSupabaseWrite()">Тест записи в БД</button>
@@ -552,6 +640,7 @@ main { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; padding
   <button type="button" class="tab-item active" onclick="switchTab('pulse', this)"><span class="tab-icon">🏠</span><span>Пульс</span></button>
   <button type="button" class="tab-item" onclick="switchTab('feed', this)"><span class="tab-icon">📡</span><span>Лента</span></button>
   <button type="button" class="tab-item" onclick="switchTab('chat', this)"><span class="tab-icon">💬</span><span>Чат</span></button>
+  <button type="button" class="tab-item" onclick="switchTab('wall', this)"><span class="tab-icon">🧱</span><span>Стена</span></button>
   <button type="button" class="tab-item" onclick="switchTab('team', this)"><span class="tab-icon">👥</span><span>Команда</span></button>
   <button type="button" class="tab-item" onclick="switchTab('tasks', this)"><span class="tab-icon">📋</span><span>Доска</span></button>
   <button type="button" class="tab-item" onclick="switchTab('events', this)"><span class="tab-icon">🔥</span><span>Движ</span></button>
@@ -591,44 +680,61 @@ if (tg) {
 }
 
 let currentUser = {
-  tg_id: 'local_1',
+  tg_id: 1,
+  first_name: 'Волонтер',
+  last_name: '',
   full_name: 'Волонтер',
   username: '',
+  photo_url: '',
   role: 'Участник',
-  department: 'Общий'
+  dept: 'Общий',
+  points: 0
 };
 
 if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
   const u = tg.initDataUnsafe.user;
-  currentUser.tg_id = String(u.id);
+  currentUser.tg_id = Number(u.id) || 1;
+  currentUser.first_name = u.first_name || 'Волонтер';
+  currentUser.last_name = u.last_name || '';
   currentUser.full_name = [u.first_name, u.last_name].filter(Boolean).join(' ') || u.username || 'Волонтер';
   currentUser.username = u.username || '';
+  currentUser.photo_url = u.photo_url || '';
 }
 
-document.getElementById('greeting-title').textContent = `Привет, ${currentUser.full_name} 👋`;
-document.getElementById('user-role-badge').textContent = `${currentUser.role} • ${currentUser.department}`;
+function updateHeaderUI() {
+  document.getElementById('greeting-title').textContent = `Привет, ${currentUser.full_name} 👋`;
+  document.getElementById('user-role-badge').textContent = `${currentUser.role} • ${currentUser.dept}`;
+  document.getElementById('user-points-badge').textContent = `🪙 ${currentUser.points || 0}`;
+  if (currentUser.photo_url) {
+    document.getElementById('user-avatar-box').innerHTML = `<img src="${esc(currentUser.photo_url)}" alt="" onerror="this.parentElement.textContent='НН'">`;
+  }
+}
+updateHeaderUI();
 
-// ==================== УТИЛИТЫ И ПАМЯТЬ В ОПЕРАТИВКЕ + LOCALSTORAGE ====================
+// ==================== УТИЛИТЫ И ХРАНИЛИЩЕ ====================
 const memStore = {};
 function getLocal(key, defVal) {
   if (memStore[key] !== undefined) return JSON.parse(JSON.stringify(memStore[key]));
   try {
-    const v = localStorage.getItem('nn_v4_' + key);
-    if (v) {
-      memStore[key] = JSON.parse(v);
-      return JSON.parse(v);
-    }
+    const v = localStorage.getItem('nn_v5_' + key);
+    if (v) { memStore[key] = JSON.parse(v); return JSON.parse(v); }
   } catch (e) {}
   return defVal;
 }
 function setLocal(key, val) {
   memStore[key] = JSON.parse(JSON.stringify(val));
-  try { localStorage.setItem('nn_v4_' + key, JSON.stringify(val)); } catch (e) {}
+  try { localStorage.setItem('nn_v5_' + key, JSON.stringify(val)); } catch (e) {}
 }
 
 function esc(str) {
   if (str === null || str === undefined) return '';
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function getUserDisplayName(u) {
+  if (!u) return 'Волонтер';
+  const full = [u.first_name, u.last_name].filter(Boolean).join(' ').trim();
+  return full || u.full_name || u.name || (u.username ? '@' + u.username : 'Волонтер');
 }
 
 let toastTimer = null;
@@ -676,10 +782,22 @@ function switchTab(id, el) {
 
   if (id === 'feed') loadFeed(false);
   if (id === 'chat') loadChat(false);
+  if (id === 'wall') loadWall(false);
   if (id === 'team') loadTeam(false);
   if (id === 'tasks') loadTasks(false);
   if (id === 'events') loadEvents(false);
-  if (id === 'admin') { renderAdminLists(); loadAdminUsers(); }
+  if (id === 'admin') { renderAdminLists(); loadAdminUsers(); loadAdminWall(); }
+}
+
+// ==================== СИСТЕМА БАЛЛОВ (НЕРВО-КОИНЫ) ====================
+async function awardPoints(delta, reason) {
+  currentUser.points = Math.max(0, (Number(currentUser.points) || 0) + delta);
+  setLocal('my_points', currentUser.points);
+  updateHeaderUI();
+  if (reason) showToast(`${reason} (+${delta} 🪙)`);
+  if (sb) {
+    await sb.from('app_users').update({ points: currentUser.points }).eq('tg_id', currentUser.tg_id);
+  }
 }
 
 // ==================== 1. ПУЛЬС ====================
@@ -700,12 +818,23 @@ async function setVibe(vibe, el) {
   document.querySelectorAll('.vibe-btn').forEach(b => b.classList.remove('on'));
   if (el) el.classList.add('on');
   setLocal('vibe', vibe);
-  showToast('Вайб обновлён: ' + vibe);
+
+  const today = new Date().toISOString().slice(0, 10);
+  const lastVibeDay = getLocal('last_vibe_day', '');
+  if (lastVibeDay !== today) {
+    setLocal('last_vibe_day', today);
+    await awardPoints(10, 'Вайб отмечен: ' + vibe);
+  } else {
+    showToast('Вайб обновлён: ' + vibe);
+  }
+
   if (sb) {
     await sb.from('app_users').upsert({
       tg_id: currentUser.tg_id,
-      full_name: currentUser.full_name,
+      first_name: currentUser.first_name,
+      last_name: currentUser.last_name,
       username: currentUser.username,
+      photo_url: currentUser.photo_url,
       vibe: vibe
     }, { onConflict: 'tg_id' });
     loadTeam(false);
@@ -717,25 +846,35 @@ async function sendWarmHug() {
   setLocal('hugs', hugs);
   document.getElementById('stat-hugs').textContent = hugs;
 
-  const text = `🤗 ${currentUser.full_name} отправляет тёплое объятие всей команде НеНервов!`;
+  const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  const nowTs = Date.now();
+  const hugText = '🤗 отправил(а) тёплое объятие всей команде НеНервов!';
+
   const localMsgs = getLocal('chat', []);
-  localMsgs.push({ id: Date.now(), author_name: 'Бот поддержки', text: text });
+  localMsgs.push({ id: msgId, tg_id: currentUser.tg_id, name: currentUser.full_name, dept: `${currentUser.role} • ${currentUser.dept}`, text: hugText, ts: nowTs });
   setLocal('chat', localMsgs);
 
   if (sb) {
-    await sb.from('app_chat').insert([{ author_name: 'Бот поддержки', text: text }]);
+    await sb.from('app_chat').insert([{
+      id: msgId,
+      tg_id: currentUser.tg_id,
+      name: currentUser.full_name,
+      dept: `${currentUser.role} • ${currentUser.dept}`,
+      text: hugText,
+      ts: nowTs
+    }]);
   }
-  showToast('Тёплое объятие отправлено в чат! 🤗');
+  await awardPoints(5, 'Тёплое объятие отправлено');
 }
 
-// ==================== 2. ЛЕНТА (app_feed) ====================
+// ==================== 2. ЛЕНТА (app_feed: id, post_id, text, date_str, link, ts) ====================
 async function loadFeed(manual = false) {
   const list = document.getElementById('feed-list');
   if (manual) list.innerHTML = '<div class="card sub" style="text-align:center;">Загрузка постов...</div>';
 
   let posts = getLocal('feed', []);
   if (sb) {
-    let { data, error } = await sb.from('app_feed').select('*').order('id', { ascending: false }).limit(25);
+    let { data, error } = await sb.from('app_feed').select('*').order('ts', { ascending: false }).limit(25);
     if (error) {
       const retry = await sb.from('app_feed').select('*').limit(25);
       data = retry.data;
@@ -750,30 +889,30 @@ async function loadFeed(manual = false) {
   }
 
   if (!posts || posts.length === 0) {
-    list.innerHTML = '<div class="card sub" style="text-align:center;">В таблице app_feed пока нет постов.</div>';
+    list.innerHTML = '<div class="card sub" style="text-align:center;">В таблице app_feed пока нет постов. Подпишитесь на @nenervidvfu!</div>';
     return;
   }
 
   list.innerHTML = posts.map(p => `
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <span class="tag t-blue">@nenervidvfu</span>
-        <span class="sub" style="font-size:11px;">${p.created_at ? new Date(p.created_at).toLocaleDateString('ru-RU') : ''}</span>
+        <span class="tag t-blue">@nenervidvfu ${p.post_id ? '#' + esc(p.post_id) : ''}</span>
+        <span class="sub" style="font-size:11px;">${esc(p.date_str || '')}</span>
       </div>
-      ${p.title ? `<div style="font-weight:800; font-size:14px; margin-bottom:4px;">${esc(p.title)}</div>` : ''}
-      <div style="font-size:13.5px; white-space:pre-line;">${esc(p.text || p.content || p.body || '')}</div>
+      <div style="font-size:13.5px; white-space:pre-line;">${esc(p.text || '')}</div>
+      ${p.link ? `<div style="margin-top:8px;"><a href="${esc(p.link)}" target="_blank" class="btn ghost sm">Открыть пост в Telegram ↗</a></div>` : ''}
     </div>
   `).join('');
 }
 
-// ==================== 3. ЧАТ (app_chat) ====================
+// ==================== 3. ЧАТ (app_chat: id, tg_id, name, dept, text, ts) ====================
 async function loadChat(manual = false) {
   const box = document.getElementById('chat-messages');
   let msgs = getLocal('chat', []);
   if (sb) {
-    let { data, error } = await sb.from('app_chat').select('*').order('id', { ascending: true }).limit(50);
+    let { data, error } = await sb.from('app_chat').select('*').order('ts', { ascending: true }).limit(60);
     if (error) {
-      const retry = await sb.from('app_chat').select('*').limit(50);
+      const retry = await sb.from('app_chat').select('*').limit(60);
       data = retry.data;
       error = retry.error;
     }
@@ -789,13 +928,16 @@ async function loadChat(manual = false) {
   }
 
   box.innerHTML = msgs.map(m => {
-    const author = m.author_name || m.user_name || m.sender || 'Волонтер';
-    const isMe = author === currentUser.full_name;
-    const tm = m.created_at ? new Date(m.created_at).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) : '';
+    const author = m.name || m.author_name || 'Волонтер';
+    const isMe = Number(m.tg_id) === Number(currentUser.tg_id) || author === currentUser.full_name;
+    const tm = m.ts ? new Date(Number(m.ts)).toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'}) : '';
     return `
       <div class="cmsg ${isMe ? 'mine' : ''}">
-        <div class="cmsg-head"><span>${esc(author)}</span><span class="cmsg-time">${tm}</span></div>
-        <div style="font-size:13.5px; word-break:break-word;">${esc(m.text || m.message || m.content || '')}</div>
+        <div class="cmsg-head">
+          <span>${esc(author)} ${m.dept ? `<small style="opacity:.7; font-weight:600;">(${esc(m.dept)})</small>` : ''}</span>
+          <span class="cmsg-time">${tm}</span>
+        </div>
+        <div style="font-size:13.5px; word-break:break-word;">${esc(m.text || '')}</div>
       </div>
     `;
   }).join('');
@@ -808,37 +950,165 @@ async function sendChatMessage() {
   if (!text) return;
   inp.value = '';
 
+  const msgId = 'msg_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  const nowTs = Date.now();
+  const payload = {
+    id: msgId,
+    tg_id: currentUser.tg_id,
+    name: currentUser.full_name,
+    dept: `${currentUser.role} • ${currentUser.dept}`,
+    text: text,
+    ts: nowTs
+  };
+
   const localMsgs = getLocal('chat', []);
-  localMsgs.push({ id: Date.now(), author_name: currentUser.full_name, text: text, created_at: new Date().toISOString() });
+  localMsgs.push(payload);
   setLocal('chat', localMsgs);
   await loadChat(false);
 
   if (sb) {
-    const { error } = await sb.from('app_chat').insert([{ author_name: currentUser.full_name, text: text }]);
-    if (error) await sb.from('app_chat').insert([{ text: text }]);
-    await loadChat(false);
+    const { error } = await sb.from('app_chat').insert([payload]);
+    if (error) showToast('Ошибка чата: ' + error.message);
+    else await loadChat(false);
   }
 }
 
-// ==================== 4. КОМАНДА (app_users) ====================
+// ==================== 4. АНОНИМНАЯ СТЕНА (app_wall: id int8, text, tag, hugs, is_hidden, created_at) ====================
+let selectedWallTag = '💭 Выговориться';
+function selectWallTag(tag, el) {
+  selectedWallTag = tag;
+  document.querySelectorAll('#wall-tag-chips .chip').forEach(c => c.classList.remove('on'));
+  if (el) el.classList.add('on');
+}
+
+function renderWallList(posts) {
+  const list = document.getElementById('wall-list');
+  const visible = (posts || []).filter(p => !p.is_hidden);
+  if (visible.length === 0) {
+    list.innerHTML = '<div class="card sub" style="text-align:center;">На стене пока тихо. Выговорись первым — это полностью анонимно 🕊</div>';
+    return;
+  }
+  const huggedIds = getLocal('hugged_wall', []);
+  list.innerHTML = visible.map(p => {
+    const idStr = String(p.id);
+    const isHugged = huggedIds.includes(idStr);
+    const dt = p.created_at ? new Date(p.created_at).toLocaleString('ru-RU', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'}) : 'Только что';
+    return `
+      <div class="card" style="border-left: 3px solid var(--violet);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="tag t-violet">${esc(p.tag || '💭 Выговориться')}</span>
+          <span class="sub" style="font-size:11px;">Аноним • ${dt}</span>
+        </div>
+        <div style="font-size:13.5px; white-space:pre-line; line-height:1.55;">${esc(p.text || '')}</div>
+        <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+          <button type="button" onclick="hugWallPost('${esc(idStr)}')" class="btn sm ${isHugged ? 'primary' : 'ghost'}">
+            🤗 Поддержать (${p.hugs || 0})
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function loadWall(manual = false) {
+  let posts = getLocal('wall', []);
+  renderWallList(posts);
+  if (sb) {
+    const { data, error } = await sb.from('app_wall').select('*').order('id', { ascending: false }).limit(40);
+    if (!error && Array.isArray(data)) {
+      setLocal('wall', data);
+      renderWallList(data);
+      if (manual) showToast('Стена обновлена 🕯');
+    } else if (error && manual) {
+      showToast('Ошибка стены: ' + error.message);
+    }
+  }
+}
+
+async function createWallPost() {
+  const inp = document.getElementById('wall-input');
+  const btn = document.getElementById('btn-post-wall');
+  const debugEl = document.getElementById('wall-debug-msg');
+  const text = inp.value.trim();
+  if (!text) return showToast('Напиши сообщение перед публикацией ✍️');
+
+  btn.disabled = true;
+  btn.textContent = 'Отправка...';
+
+  const tempPost = { id: 'loc_' + Date.now(), text, tag: selectedWallTag, hugs: 0, is_hidden: false, created_at: new Date().toISOString() };
+  const localWall = getLocal('wall', []);
+  localWall.unshift(tempPost);
+  setLocal('wall', localWall);
+  renderWallList(localWall);
+  inp.value = '';
+
+  if (sb) {
+    const { data, error } = await sb.from('app_wall').insert([{ text, tag: selectedWallTag, hugs: 0, is_hidden: false }]).select();
+    if (!error) {
+      if (debugEl) debugEl.classList.add('hidden');
+      showToast('Запись опубликована анонимно 🕊');
+      await loadWall(false);
+    } else {
+      if (debugEl) {
+        debugEl.textContent = '⚠️ Ошибка записи в app_wall: ' + error.message;
+        debugEl.classList.remove('hidden');
+      }
+    }
+  }
+  btn.disabled = false;
+  btn.textContent = '🕊 Опубликовать анонимно';
+}
+
+async function hugWallPost(idStr) {
+  const hugged = getLocal('hugged_wall', []);
+  if (hugged.includes(idStr)) return showToast('Ты уже поддержал этот пост 🤗');
+  hugged.push(idStr);
+  setLocal('hugged_wall', hugged);
+
+  let targetHugs = 1;
+  const updated = getLocal('wall', []).map(p => {
+    if (String(p.id) === idStr) {
+      p.hugs = (Number(p.hugs) || 0) + 1;
+      targetHugs = p.hugs;
+    }
+    return p;
+  });
+  setLocal('wall', updated);
+  renderWallList(updated);
+
+  if (sb && !idStr.startsWith('loc_')) {
+    await sb.from('app_wall').update({ hugs: targetHugs }).eq('id', Number(idStr));
+  }
+  await awardPoints(5, 'Поддержка на стене');
+}
+
+// ==================== 5. КОМАНДА И РЕЙТИНГ (app_users: tg_id int8, first_name, last_name, username, photo_url, role, dept, vibe, points) ====================
 let cachedTeam = [];
 let teamDeptFilter = 'all';
 
 async function syncCurrentUser() {
+  currentUser.points = getLocal('my_points', 0);
+  updateHeaderUI();
   if (!sb) return;
+
   const { data } = await sb.from('app_users').select('*').eq('tg_id', currentUser.tg_id).maybeSingle();
   if (data) {
     currentUser.role = data.role || currentUser.role;
-    currentUser.department = data.department || currentUser.department;
-    document.getElementById('user-role-badge').textContent = `${currentUser.role} • ${currentUser.department}`;
+    currentUser.dept = data.dept || data.department || currentUser.dept;
+    currentUser.points = Math.max(Number(data.points) || 0, currentUser.points);
+    setLocal('my_points', currentUser.points);
+    updateHeaderUI();
   } else {
-    await sb.from('app_users').insert([{
+    const baseUser = {
       tg_id: currentUser.tg_id,
-      full_name: currentUser.full_name,
+      first_name: currentUser.first_name,
+      last_name: currentUser.last_name,
       username: currentUser.username,
-      role: currentUser.role,
-      department: currentUser.department
-    }]);
+      photo_url: currentUser.photo_url,
+      role: currentUser.role
+    };
+    const res = await sb.from('app_users').insert([{ ...baseUser, dept: currentUser.dept, points: currentUser.points }]);
+    if (res.error) await sb.from('app_users').insert([baseUser]);
   }
 }
 
@@ -851,6 +1121,16 @@ async function loadTeam(manual = false) {
   if (users.length === 0) users = [currentUser];
   cachedTeam = users;
   document.getElementById('stat-users').textContent = users.length;
+
+  // Топ волонтёров
+  const sorted = [...users].sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0)).slice(0, 5);
+  const medals = ['🥇', '🥈', '🥉', '4️⃣', '5️⃣'];
+  document.getElementById('leaderboard-list').innerHTML = sorted.map((u, idx) => `
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:6px 10px; border-radius:11px; background:rgba(255,255,255,.04);">
+      <span style="font-size:12.5px; font-weight:700;">${medals[idx]} ${esc(getUserDisplayName(u))}</span>
+      <span class="tag t-amber">🪙 ${Number(u.points) || 0}</span>
+    </div>
+  `).join('');
 
   const depts = ['all', ...getDepts()];
   document.getElementById('team-dept-chips').innerHTML = depts.map(d => `
@@ -871,9 +1151,9 @@ function renderTeamFiltered() {
   const list = document.getElementById('team-list');
   const q = (document.getElementById('team-search')?.value || '').toLowerCase().trim();
   const filtered = cachedTeam.filter(u => {
-    const name = (u.full_name || u.name || '').toLowerCase();
+    const name = getUserDisplayName(u).toLowerCase();
     const role = (u.role || '').toLowerCase();
-    const dept = (u.department || 'Общий');
+    const dept = (u.dept || u.department || 'Общий');
     const matchQ = !q || name.includes(q) || role.includes(q) || dept.toLowerCase().includes(q);
     const matchD = teamDeptFilter === 'all' || dept === teamDeptFilter;
     return matchQ && matchD;
@@ -885,21 +1165,25 @@ function renderTeamFiltered() {
   }
 
   list.innerHTML = filtered.map(u => {
-    const name = u.full_name || u.name || 'Волонтер';
+    const name = getUserDisplayName(u);
     const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'НН';
+    const dept = u.dept || u.department || 'Общий';
     return `
       <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
         <div style="display:flex; align-items:center; gap:11px; min-width:0;">
-          <div style="width:40px; height:40px; border-radius:14px; background:var(--grad-btn); color:var(--btn-ink); font-weight:800; display:flex; align-items:center; justify-content:center; flex:none;">
-            ${esc(initials)}
+          <div style="width:40px; height:40px; border-radius:14px; background:var(--grad-btn); color:var(--btn-ink); font-weight:800; display:flex; align-items:center; justify-content:center; flex:none; overflow:hidden;">
+            ${u.photo_url ? `<img src="${esc(u.photo_url)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentElement.textContent='${esc(initials)}'">` : esc(initials)}
           </div>
           <div style="min-width:0;">
             <div style="font-weight:800; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(name)}</div>
-            <div class="sub" style="font-size:11.5px;">${esc(u.department || 'Общий')} ${u.vibe ? '• ' + esc(u.vibe) : ''}</div>
+            <div class="sub" style="font-size:11.5px;">${esc(dept)} ${u.vibe ? '• ' + esc(u.vibe) : ''}</div>
           </div>
         </div>
         <div style="display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none;">
-          <span class="tag t-violet">${esc(u.role || 'Участник')}</span>
+          <div style="display:flex; gap:4px;">
+            <span class="tag t-amber">🪙 ${Number(u.points) || 0}</span>
+            <span class="tag t-violet">${esc(u.role || 'Участник')}</span>
+          </div>
           ${u.username ? `<a href="https://t.me/${esc(u.username)}" target="_blank" style="font-size:11px; font-weight:700;">@${esc(u.username)}</a>` : ''}
         </div>
       </div>
@@ -907,7 +1191,7 @@ function renderTeamFiltered() {
   }).join('');
 }
 
-// ==================== 5. ДОСКА ЗАДАЧ (app_tasks) ====================
+// ==================== 6. ДОСКА ЗАДАЧ (app_tasks: id text, tg_id int8, author_name, dept, title, status, priority) ====================
 let taskFilter = 'all';
 function setTaskFilter(st, el) {
   taskFilter = st;
@@ -939,17 +1223,16 @@ function renderTasksList(tasks) {
     const statusLabel = isDone ? '✅ Готово' : (isWork ? '⚡ В работе' : '⏳ В очереди');
     const tagCls = isDone ? 't-mint' : (isWork ? 't-amber' : 't-blue');
     const prioMap = { high: '🔴 Важно', low: '🟢 Не срочно', mid: '🟡 В потоке' };
-    const titleText = t.title || t.text || t.name || t.task || 'Задача';
     return `
       <div class="card" style="display:flex; align-items:center; justify-content:space-between; gap:10px; opacity:${isDone ? '.65' : '1'};">
         <div style="min-width:0; flex:1;">
           <div style="display:flex; gap:5px; flex-wrap:wrap; margin-bottom:5px;">
-            <span class="tag t-teal">${esc(t.department || t.dept || 'Общий')}</span>
+            <span class="tag t-teal">${esc(t.dept || t.department || 'Общий')}</span>
             ${t.priority ? `<span class="tag">${prioMap[t.priority] || esc(t.priority)}</span>` : ''}
             ${t._localOnly ? `<span class="tag t-amber">локально</span>` : ''}
           </div>
-          <div style="font-weight:700; font-size:14px; ${isDone ? 'text-decoration:line-through;' : ''}">${esc(titleText)}</div>
-          <div class="sub" style="font-size:11px; margin-top:2px;">👤 ${esc(t.author_name || t.author || 'Команда')}</div>
+          <div style="font-weight:700; font-size:14px; ${isDone ? 'text-decoration:line-through;' : ''}">${esc(t.title || 'Задача')}</div>
+          <div class="sub" style="font-size:11px; margin-top:2px;">👤 ${esc(t.author_name || 'Команда')}</div>
         </div>
         <button type="button" onclick="cycleTaskStatus('${esc(String(t.id))}', '${esc(t.status || 'open')}')" class="tag ${tagCls}" style="padding:7px 11px; font-size:11.5px; flex:none;">
           ${statusLabel}
@@ -964,19 +1247,12 @@ async function loadTasks(manual = false) {
   renderTasksList(localTasks);
 
   if (sb) {
-    let { data, error } = await sb.from('app_tasks').select('*').order('id', { ascending: false });
-    if (error) {
-      const retry = await sb.from('app_tasks').select('*');
-      data = retry.data;
-      error = retry.error;
-    }
+    const { data, error } = await sb.from('app_tasks').select('*').order('id', { ascending: false });
     if (!error && Array.isArray(data)) {
       const unsynced = localTasks.filter(t => t._localOnly);
       const merged = [...unsynced, ...data];
-      if (merged.length > 0 || localTasks.length === 0) {
-        setLocal('tasks', merged);
-        renderTasksList(merged);
-      }
+      setLocal('tasks', merged);
+      renderTasksList(merged);
       if (manual) showToast('Доска обновлена (' + data.length + ' из БД)');
     } else if (error && manual) {
       showToast('Ошибка чтения app_tasks: ' + error.message);
@@ -1000,53 +1276,42 @@ async function createTask() {
   btn.disabled = true;
   btn.textContent = 'Сохранение...';
 
-  const tempId = 'loc_' + Date.now();
-  const newTask = {
-    id: tempId, title, department: dept, priority: prio,
-    status: 'open', author_name: currentUser.full_name, _localOnly: true
+  const taskId = 'task_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  const basePayload = {
+    id: taskId,
+    tg_id: currentUser.tg_id,
+    author_name: currentUser.full_name,
+    dept: dept,
+    title: title,
+    status: 'open'
   };
+
   const localTasks = getLocal('tasks', []);
-  localTasks.unshift(newTask);
+  localTasks.unshift({ ...basePayload, priority: prio, _localOnly: true });
   setLocal('tasks', localTasks);
   renderTasksList(localTasks);
   titleEl.value = '';
 
   if (sb) {
-    let insertedRow = null;
-    let lastErr = '';
-    const variants = [
-      { title, department: dept, priority: prio, status: 'open', author_name: currentUser.full_name },
-      { title, department: dept, status: 'open', author_name: currentUser.full_name },
-      { title, status: 'open' },
-      { title },
-      { text: title, department: dept, status: 'open' },
-      { name: title }
-    ];
-
-    for (const payload of variants) {
-      const { data, error } = await sb.from('app_tasks').insert([payload]).select();
-      if (!error) {
-        insertedRow = (Array.isArray(data) && data[0]) ? data[0] : { ...payload, id: Date.now() };
-        break;
-      }
-      lastErr = error.message;
+    let res = await sb.from('app_tasks').insert([{ ...basePayload, priority: prio }]).select();
+    if (res.error) {
+      // Фолбэк на случай если колонка priority ещё не добавлена
+      res = await sb.from('app_tasks').insert([basePayload]).select();
     }
 
-    if (insertedRow) {
-      const updated = getLocal('tasks', []).map(t => t.id === tempId ? insertedRow : t);
+    if (!res.error) {
+      const savedRow = (Array.isArray(res.data) && res.data[0]) ? res.data[0] : basePayload;
+      const updated = getLocal('tasks', []).map(t => t.id === taskId ? savedRow : t);
       setLocal('tasks', updated);
       renderTasksList(updated);
       if (debugEl) debugEl.classList.add('hidden');
       showToast('Задача добавлена в базу ✅');
     } else {
       if (debugEl) {
-        debugEl.innerHTML = `⚠️ Задача показана локально, но Supabase отклонил запись: <b>${esc(lastErr)}</b>.<br>Выполните SQL-скрипт для снятия ограничений RLS на <code>app_tasks</code>.`;
+        debugEl.textContent = '⚠️ Ошибка записи в app_tasks: ' + res.error.message;
         debugEl.classList.remove('hidden');
       }
-      showToast('Сохранено локально (ошибка RLS в Supabase)');
     }
-  } else {
-    showToast('Задача добавлена на доску 🌿');
   }
 
   btn.disabled = false;
@@ -1062,13 +1327,17 @@ async function cycleTaskStatus(id, currentStatus) {
   setLocal('tasks', updated);
   renderTasksList(updated);
 
-  if (sb && !String(id).startsWith('loc_')) {
+  if (sb) {
     await sb.from('app_tasks').update({ status: next }).eq('id', id);
   }
-  showToast(next === 'done' ? 'Задача выполнена! ✨' : 'Статус обновлён');
+  if (next === 'done') {
+    await awardPoints(15, 'Задача выполнена!');
+  } else {
+    showToast('Статус обновлён');
+  }
 }
 
-// ==================== 6. ДВИЖ (app_events) ====================
+// ==================== 7. ДВИЖ (app_events: id text, tg_id int8, author_name, title, event_date, location, category, description) ====================
 function renderEventsList(events) {
   const list = document.getElementById('events-list');
   document.getElementById('stat-events').textContent = events.length;
@@ -1081,11 +1350,11 @@ function renderEventsList(events) {
 
   list.innerHTML = events.map(ev => {
     const idStr = String(ev.id);
-    const title = ev.title || ev.name || ev.text || 'Движ НеНервов';
-    const dt = ev.event_date || ev.date || ev.event_time || ev.time || 'Дата уточняется';
-    const place = ev.place || ev.location || 'Кампус ДВФУ';
-    const desc = ev.description || ev.desc || '';
-    const author = ev.author_name || ev.organizer || 'Организатор';
+    const title = ev.title || 'Движ НеНервов';
+    const dt = ev.event_date || 'Дата уточняется';
+    const place = ev.location || ev.place || 'Кампус ДВФУ';
+    const desc = ev.description || '';
+    const author = ev.author_name || 'Организатор';
     const cat = ev.category || '🔥 Движ';
     const isJoined = joinedIds.includes(idStr);
 
@@ -1136,19 +1405,12 @@ async function loadEvents(manual = false) {
   renderEventsList(localEvents);
 
   if (sb) {
-    let { data, error } = await sb.from('app_events').select('*').order('id', { ascending: false });
-    if (error) {
-      const retry = await sb.from('app_events').select('*');
-      data = retry.data;
-      error = retry.error;
-    }
+    const { data, error } = await sb.from('app_events').select('*').order('id', { ascending: false });
     if (!error && Array.isArray(data)) {
       const unsynced = localEvents.filter(e => e._localOnly);
       const merged = [...unsynced, ...data];
-      if (merged.length > 0 || localEvents.length === 0) {
-        setLocal('events', merged);
-        renderEventsList(merged);
-      }
+      setLocal('events', merged);
+      renderEventsList(merged);
       if (manual) showToast('Расписание обновлено (' + data.length + ' из БД)');
     } else if (error && manual) {
       showToast('Ошибка Supabase (app_events): ' + error.message);
@@ -1172,7 +1434,7 @@ async function createEvent() {
 
   const title = titleEl.value.trim();
   const dt = dateEl.value.trim() || 'Скоро';
-  const place = placeEl.value.trim() || 'Кампус ДВФУ';
+  const loc = placeEl.value.trim() || 'Кампус ДВФУ';
   const cat = catEl.value || '🔥 Движ';
   const desc = descEl.value.trim();
 
@@ -1181,133 +1443,160 @@ async function createEvent() {
   btn.disabled = true;
   btn.textContent = 'Публикация...';
 
-  const tempId = 'loc_' + Date.now();
-  const newEv = {
-    id: tempId, title, event_date: dt, place, category: cat,
-    description: desc, author_name: currentUser.full_name, _localOnly: true
+  const evId = 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+  const basePayload = {
+    id: evId,
+    tg_id: currentUser.tg_id,
+    author_name: currentUser.full_name,
+    title: title,
+    event_date: dt,
+    location: loc
   };
+
   const localEvents = getLocal('events', []);
-  localEvents.unshift(newEv);
+  localEvents.unshift({ ...basePayload, category: cat, description: desc, _localOnly: true });
   setLocal('events', localEvents);
   renderEventsList(localEvents);
 
   titleEl.value = ''; dateEl.value = ''; placeEl.value = ''; descEl.value = '';
 
   if (sb) {
-    let insertedRow = null;
-    let lastErr = '';
-    const variants = [
-      { title, event_date: dt, place, description: desc, author_name: currentUser.full_name },
-      { title, date: dt, location: place, description: desc },
-      { title, description: `${cat} • ${dt} • ${place}${desc ? ' — ' + desc : ''}` },
-      { title },
-      { name: title, date: dt, place },
-      { name: title }
-    ];
-    for (const payload of variants) {
-      const { data, error } = await sb.from('app_events').insert([payload]).select();
-      if (!error) {
-        insertedRow = (Array.isArray(data) && data[0]) ? data[0] : { ...payload, id: Date.now() };
-        break;
-      }
-      lastErr = error.message;
+    let res = await sb.from('app_events').insert([{ ...basePayload, category: cat, description: desc }]).select();
+    if (res.error) {
+      // Фолбэк на случай если колонки category / description ещё не добавлены
+      res = await sb.from('app_events').insert([basePayload]).select();
     }
 
-    if (insertedRow) {
-      const updated = getLocal('events', []).map(e => e.id === tempId ? insertedRow : e);
+    if (!res.error) {
+      const savedRow = (Array.isArray(res.data) && res.data[0]) ? res.data[0] : basePayload;
+      const updated = getLocal('events', []).map(e => e.id === evId ? savedRow : e);
       setLocal('events', updated);
       renderEventsList(updated);
       if (debugEl) debugEl.classList.add('hidden');
-      showToast('Движ опубликован в базу! 🔥');
+      await awardPoints(20, 'Движ опубликован!');
     } else {
       if (debugEl) {
-        debugEl.innerHTML = `⚠️ Движ отображается локально, но Supabase отклонил запись: <b>${esc(lastErr)}</b>.<br>Выполните SQL-скрипт для открытия прав RLS на <code>app_events</code>.`;
+        debugEl.textContent = '⚠️ Ошибка записи в app_events: ' + res.error.message;
         debugEl.classList.remove('hidden');
       }
-      showToast('Сохранено локально (ошибка RLS в Supabase)');
     }
-  } else {
-    showToast('Движ сохранён локально 🔥');
   }
 
   btn.disabled = false;
   btn.textContent = '🔥 Опубликовать движ';
 }
 
-// ==================== 7. ПРИКОЛЫ ====================
-let breathInterval = null;
-let breathSeconds = 180;
+// ==================== 8. ПРИКОЛЫ И МИНИ-ИГРА «ПОЙМАЙ ДЗЕН» ====================
+let zenGameTimer = null;
+let zenSpawnTimer = null;
+let zenScore = 0;
+let zenTimeLeft = 20;
 
-function updateBreathDisplay() {
-  const m = String(Math.floor(breathSeconds / 60)).padStart(2, '0');
-  const s = String(breathSeconds % 60).padStart(2, '0');
-  document.getElementById('breath-timer').textContent = `${m}:${s}`;
-  const elapsed = 180 - breathSeconds;
-  const cycle = elapsed % 14;
-  const wordEl = document.getElementById('breath-word');
-  const circEl = document.getElementById('breath-circle');
-  if (breathSeconds === 180) {
-    wordEl.textContent = 'Готовы?';
-    circEl.style.transform = 'scale(1)';
-  } else if (cycle < 4) {
-    wordEl.textContent = '🌬 Вдох';
-    circEl.style.transform = 'scale(1.16)';
-  } else if (cycle < 8) {
-    wordEl.textContent = '⏸ Держим';
-    circEl.style.transform = 'scale(1.16)';
-  } else {
-    wordEl.textContent = '😌 Выдох';
-    circEl.style.transform = 'scale(0.88)';
-  }
-}
+function startZenGame() {
+  if (zenGameTimer) return;
+  const arena = document.getElementById('zen-arena');
+  const overlay = document.getElementById('zen-overlay');
+  const btn = document.getElementById('btn-start-zen');
+  const stat = document.getElementById('zen-game-stat');
 
-function startBreathTimer() {
-  if (breathInterval) return;
-  breathInterval = setInterval(() => {
-    if (breathSeconds > 0) {
-      breathSeconds--;
-      updateBreathDisplay();
-    } else {
-      resetBreathTimer();
-      showToast('Сеанс дыхания завершён. Вы великолепны! 🌿');
+  zenScore = 0;
+  zenTimeLeft = 20;
+  if (overlay) overlay.classList.add('hidden');
+  arena.querySelectorAll('.zen-target').forEach(el => el.remove());
+  btn.disabled = true;
+  btn.textContent = 'Лови дзен...';
+  stat.textContent = `Счёт: 0 • ${zenTimeLeft}с`;
+
+  const goodItems = ['🍵', '🐈‍⬛', '🌿', '🧘'];
+  const badItems = ['🔥', '⏰'];
+
+  zenSpawnTimer = setInterval(() => {
+    const isGood = Math.random() > 0.28;
+    const emoji = isGood ? goodItems[Math.floor(Math.random() * goodItems.length)] : badItems[Math.floor(Math.random() * badItems.length)];
+    const el = document.createElement('div');
+    el.className = 'zen-target';
+    el.textContent = emoji;
+    el.style.left = (12 + Math.random() * 76) + '%';
+    el.style.top = (16 + Math.random() * 68) + '%';
+    el.onclick = () => {
+      if (isGood) {
+        zenScore++;
+        try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
+      } else {
+        zenScore = Math.max(0, zenScore - 1);
+        try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error'); } catch (e) {}
+      }
+      stat.textContent = `Счёт: ${zenScore} • ${zenTimeLeft}с`;
+      el.remove();
+    };
+    arena.appendChild(el);
+    setTimeout(() => { if (el.parentNode) el.remove(); }, 1350);
+  }, 620);
+
+  zenGameTimer = setInterval(async () => {
+    zenTimeLeft--;
+    stat.textContent = `Счёт: ${zenScore} • ${zenTimeLeft}с`;
+    if (zenTimeLeft <= 0) {
+      clearInterval(zenGameTimer);
+      clearInterval(zenSpawnTimer);
+      zenGameTimer = null;
+      zenSpawnTimer = null;
+      arena.querySelectorAll('.zen-target').forEach(el => el.remove());
+      btn.disabled = false;
+      btn.textContent = '🎮 Сыграть ещё раз';
+      const bonus = Math.min(15, Math.floor(zenScore / 2));
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.innerHTML = `<div><div style="font-weight:800; font-size:15px;">Раунд завершён! Счёт: ${zenScore}</div><div class="sub">Бонус: +${bonus} 🪙</div></div>`;
+      }
+      if (bonus > 0) await awardPoints(bonus, 'Бонус за игру «Поймай Дзен»');
     }
   }, 1000);
 }
 
-function resetBreathTimer() {
-  clearInterval(breathInterval);
-  breathInterval = null;
-  breathSeconds = 180;
-  updateBreathDisplay();
+// Дыхание 4-4-6
+let breathInterval = null;
+let breathSeconds = 180;
+function updateBreathDisplay() {
+  const m = String(Math.floor(breathSeconds / 60)).padStart(2, '0');
+  const s = String(breathSeconds % 60).padStart(2, '0');
+  document.getElementById('breath-timer').textContent = `${m}:${s}`;
+  const cycle = (180 - breathSeconds) % 14;
+  const wordEl = document.getElementById('breath-word');
+  const circEl = document.getElementById('breath-circle');
+  if (breathSeconds === 180) { wordEl.textContent = 'Готовы?'; circEl.style.transform = 'scale(1)'; }
+  else if (cycle < 4) { wordEl.textContent = '🌬 Вдох'; circEl.style.transform = 'scale(1.16)'; }
+  else if (cycle < 8) { wordEl.textContent = '⏸ Держим'; circEl.style.transform = 'scale(1.16)'; }
+  else { wordEl.textContent = '😌 Выдох'; circEl.style.transform = 'scale(0.88)'; }
 }
+function startBreathTimer() {
+  if (breathInterval) return;
+  breathInterval = setInterval(() => {
+    if (breathSeconds > 0) { breathSeconds--; updateBreathDisplay(); }
+    else { resetBreathTimer(); showToast('Сеанс дыхания завершён! 🌿'); }
+  }, 1000);
+}
+function resetBreathTimer() { clearInterval(breathInterval); breathInterval = null; breathSeconds = 180; updateBreathDisplay(); }
 
+// Пупырка
 let popState = Array(24).fill(false);
 function renderPopGrid() {
   const g = document.getElementById('pop-grid');
   if (!g) return;
   document.getElementById('pop-total').textContent = getLocal('pops', 0);
-  g.innerHTML = popState.map((p, i) => `
-    <button type="button" class="pop-b ${p ? 'popped' : ''}" onclick="popBubble(${i})"></button>
-  `).join('');
+  g.innerHTML = popState.map((p, i) => `<button type="button" class="pop-b ${p ? 'popped' : ''}" onclick="popBubble(${i})"></button>`).join('');
 }
 function popBubble(i) {
   if (popState[i]) return;
   popState[i] = true;
-  const total = getLocal('pops', 0) + 1;
-  setLocal('pops', total);
+  setLocal('pops', getLocal('pops', 0) + 1);
   try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch (e) {}
-  if (popState.every(Boolean)) {
-    showToast('Весь лист лопнут! Свежий готов 🫧');
-    popState = Array(24).fill(false);
-  }
+  if (popState.every(Boolean)) { showToast('Весь лист лопнут! Свежий готов 🫧'); popState = Array(24).fill(false); }
   renderPopGrid();
 }
-function resetPopGrid() {
-  popState = Array(24).fill(false);
-  renderPopGrid();
-  showToast('Новый лист пупырки 🫧');
-}
+function resetPopGrid() { popState = Array(24).fill(false); renderPopGrid(); showToast('Новый лист пупырки 🫧'); }
 
+// Колесо и Шар 8 и Шредер
 const wheelItems = [
   '🍵 Чай-пауза: завари чай и 5 минут смотри в окно без телефона',
   '🚶 Прогулка: сделай круг по коридору или корпусу ДВФУ',
@@ -1319,78 +1608,38 @@ const wheelItems = [
 function spinAntistressWheel() {
   const box = document.getElementById('wheel-result');
   box.textContent = '🎡 Крутим колесо...';
-  setTimeout(() => {
-    const win = wheelItems[Math.floor(Math.random() * wheelItems.length)];
-    box.textContent = win;
-    showToast('Пауза выбрана! ✨');
-  }, 450);
+  setTimeout(() => { box.textContent = wheelItems[Math.floor(Math.random() * wheelItems.length)]; showToast('Пауза выбрана! ✨'); }, 450);
 }
-
-const ballAnswers = [
-  'Перенеси на понедельник',
-  'Звёзды говорят: иди пить чай',
-  'Это решается текстом в чате',
-  'Пятница близко, держись',
-  'Барсик одобряет, без паники',
-  'Сделай 3 вдоха и закрой вкладку',
-  'Никто не умрёт, если завтра'
-];
+const ballAnswers = ['Перенеси на понедельник', 'Звёзды говорят: иди пить чай', 'Это решается текстом в чате', 'Пятница близко, держись', 'Барсик одобряет, без паники', 'Сделай 3 вдоха и закрой вкладку'];
 function askBall8() {
-  const b = document.getElementById('ball8');
-  const tx = document.getElementById('ball8-text');
-  b.classList.remove('shake');
-  void b.offsetWidth;
-  b.classList.add('shake');
-  setTimeout(() => {
-    tx.textContent = ballAnswers[Math.floor(Math.random() * ballAnswers.length)];
-  }, 420);
+  const b = document.getElementById('ball8'), tx = document.getElementById('ball8-text');
+  b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+  setTimeout(() => { tx.textContent = ballAnswers[Math.floor(Math.random() * ballAnswers.length)]; }, 420);
 }
-
 function burnThought() {
   const inp = document.getElementById('shred-input');
   if (!inp.value.trim()) return showToast('Напиши, что хочется отпустить ✍️');
-  inp.value = '';
-  showToast('Пепел развеян. Мысль отпущена 🔥🌿');
+  inp.value = ''; showToast('Пепел развеян. Мысль отпущена 🔥🌿');
 }
 
-// ==================== 8. АДМИНКА ====================
+// ==================== 9. АДМИНКА ====================
 function getRoles() {
-  return getLocal('roles', ['Тимлид', 'Руководитель', 'Организатор', 'Разработчик', 'Дизайнер', 'Медиа', 'Участник']);
+  return getLocal('roles', ['Админ', 'Тимлид', 'Руководитель', 'Организатор', 'Разработчик', 'Дизайнер', 'Медиа', 'Участник']);
 }
 function getDepts() {
   return getLocal('depts', ['Общий', 'МТО', 'ВнуК', 'Медиа', 'Секретариат', 'Фандрайзинг', 'ВРМ', 'Руководители']);
 }
-
 function renderAdminLists() {
-  const roles = getRoles();
-  const depts = getDepts();
-
-  document.getElementById('admin-roles-list').innerHTML = roles.map((r, i) => `
-    <span class="tag">${esc(r)} <button type="button" onclick="delRole(${i})" style="color:var(--red-t); font-weight:800; margin-left:4px;">×</button></span>
-  `).join('');
-
-  document.getElementById('admin-depts-list').innerHTML = depts.map((d, i) => `
-    <span class="tag">${esc(d)} <button type="button" onclick="delDept(${i})" style="color:var(--red-t); font-weight:800; margin-left:4px;">×</button></span>
-  `).join('');
-
+  const roles = getRoles(), depts = getDepts();
+  document.getElementById('admin-roles-list').innerHTML = roles.map((r, i) => `<span class="tag">${esc(r)} <button type="button" onclick="delRole(${i})" style="color:var(--red-t); font-weight:800; margin-left:4px;">×</button></span>`).join('');
+  document.getElementById('admin-depts-list').innerHTML = depts.map((d, i) => `<span class="tag">${esc(d)} <button type="button" onclick="delDept(${i})" style="color:var(--red-t); font-weight:800; margin-left:4px;">×</button></span>`).join('');
   const deptSelect = document.getElementById('task-dept');
-  if (deptSelect) {
-    deptSelect.innerHTML = depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
-  }
+  if (deptSelect) deptSelect.innerHTML = depts.map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
 }
-
-function addAdminRole() {
-  const inp = document.getElementById('new-role-inp');
-  if (!inp.value.trim()) return;
-  const list = getRoles(); list.push(inp.value.trim()); setLocal('roles', list); inp.value = ''; renderAdminLists();
-}
-function delRole(i) { const list = getRoles(); list.splice(i, 1); setLocal('roles', list); renderAdminLists(); }
-function addAdminDept() {
-  const inp = document.getElementById('new-dept-inp');
-  if (!inp.value.trim()) return;
-  const list = getDepts(); list.push(inp.value.trim()); setLocal('depts', list); inp.value = ''; renderAdminLists();
-}
-function delDept(i) { const list = getDepts(); list.splice(i, 1); setLocal('depts', list); renderAdminLists(); }
+function addAdminRole() { const inp = document.getElementById('new-role-inp'); if (!inp.value.trim()) return; const l = getRoles(); l.push(inp.value.trim()); setLocal('roles', l); inp.value = ''; renderAdminLists(); }
+function delRole(i) { const l = getRoles(); l.splice(i, 1); setLocal('roles', l); renderAdminLists(); }
+function addAdminDept() { const inp = document.getElementById('new-dept-inp'); if (!inp.value.trim()) return; const l = getDepts(); l.push(inp.value.trim()); setLocal('depts', l); inp.value = ''; renderAdminLists(); }
+function delDept(i) { const l = getDepts(); l.splice(i, 1); setLocal('depts', l); renderAdminLists(); }
 
 async function loadAdminUsers() {
   const box = document.getElementById('admin-users-list');
@@ -1398,22 +1647,30 @@ async function loadAdminUsers() {
   const { data } = await sb.from('app_users').select('*');
   if (!data || data.length === 0) { box.innerHTML = '<div class="sub">Список участников пуст.</div>'; return; }
 
-  const roles = getRoles();
-  const depts = getDepts();
-
-  box.innerHTML = data.map(u => `
-    <div style="padding: 10px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line);">
-      <div style="font-weight: 800; font-size: 13px; margin-bottom: 6px;">${esc(u.full_name || 'Без имени')} ${u.username ? `(@${esc(u.username)})` : ''}</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
-        <select class="select" style="padding: 6px 8px; font-size: 12px;" onchange="updateUserField('${esc(u.tg_id)}', 'role', this.value)">
-          ${roles.map(r => `<option value="${esc(r)}" ${u.role === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
-        </select>
-        <select class="select" style="padding: 6px 8px; font-size: 12px;" onchange="updateUserField('${esc(u.tg_id)}', 'department', this.value)">
-          ${depts.map(d => `<option value="${esc(d)}" ${u.department === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
-        </select>
+  const roles = getRoles(), depts = getDepts();
+  box.innerHTML = data.map(u => {
+    const pts = Number(u.points) || 0;
+    return `
+      <div style="padding: 10px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--line);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-weight: 800; font-size: 13px;">${esc(getUserDisplayName(u))}</span>
+          <div style="display:flex; align-items:center; gap:4px;">
+            <button type="button" class="btn danger sm" style="padding:3px 7px;" onclick="changeUserPoints(${u.tg_id}, ${pts}, -10)">-10</button>
+            <span class="tag t-amber">🪙 ${pts}</span>
+            <button type="button" class="btn primary sm" style="padding:3px 7px;" onclick="changeUserPoints(${u.tg_id}, ${pts}, 10)">+10</button>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+          <select class="select" style="padding: 6px 8px; font-size: 12px;" onchange="updateUserField(${u.tg_id}, 'role', this.value)">
+            ${roles.map(r => `<option value="${esc(r)}" ${u.role === r ? 'selected' : ''}>${esc(r)}</option>`).join('')}
+          </select>
+          <select class="select" style="padding: 6px 8px; font-size: 12px;" onchange="updateUserField(${u.tg_id}, 'dept', this.value)">
+            ${depts.map(d => `<option value="${esc(d)}" ${(u.dept || u.department) === d ? 'selected' : ''}>${esc(d)}</option>`).join('')}
+          </select>
+        </div>
       </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 }
 
 async function updateUserField(tgId, field, value) {
@@ -1422,23 +1679,63 @@ async function updateUserField(tgId, field, value) {
   if (error) showToast('Ошибка обновления: ' + error.message);
   else {
     showToast('Данные участника обновлены ✅');
-    if (tgId === currentUser.tg_id) {
-      currentUser[field] = value;
-      document.getElementById('user-role-badge').textContent = `${currentUser.role} • ${currentUser.department}`;
-    }
+    if (Number(tgId) === Number(currentUser.tg_id)) { currentUser[field] = value; updateHeaderUI(); }
     loadTeam(false);
   }
+}
+
+async function changeUserPoints(tgId, currentPts, delta) {
+  if (!sb) return;
+  const nextPts = Math.max(0, currentPts + delta);
+  const { error } = await sb.from('app_users').update({ points: nextPts }).eq('tg_id', tgId);
+  if (error) showToast('Ошибка баллов: ' + error.message);
+  else {
+    showToast(`Баллы обновлены: ${nextPts} 🪙`);
+    if (Number(tgId) === Number(currentUser.tg_id)) { currentUser.points = nextPts; setLocal('my_points', nextPts); updateHeaderUI(); }
+    loadAdminUsers();
+    loadTeam(false);
+  }
+}
+
+async function loadAdminWall() {
+  const box = document.getElementById('admin-wall-list');
+  if (!sb) return;
+  const { data } = await sb.from('app_wall').select('*').order('id', { ascending: false }).limit(20);
+  if (!data || data.length === 0) { box.innerHTML = '<div class="sub">Постов на стене пока нет.</div>'; return; }
+  box.innerHTML = data.map(p => `
+    <div style="padding:9px; border-radius:12px; background:rgba(0,0,0,.25); border:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <div style="min-width:0; flex:1; opacity:${p.is_hidden ? '.5' : '1'};">
+        <div class="sub" style="font-size:10.5px;">${esc(p.tag)} • 🤗 ${p.hugs || 0} ${p.is_hidden ? '(СКРЫТ)' : ''}</div>
+        <div style="font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${esc(p.text)}</div>
+      </div>
+      <div style="display:flex; gap:4px; flex:none;">
+        <button type="button" class="btn ghost sm" style="padding:4px 8px;" onclick="toggleWallHide(${p.id}, ${!p.is_hidden})">${p.is_hidden ? '👁' : '🙈'}</button>
+        <button type="button" class="btn danger sm" style="padding:4px 8px;" onclick="deleteWallPost(${p.id})">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function toggleWallHide(id, hideState) {
+  await sb.from('app_wall').update({ is_hidden: hideState }).eq('id', id);
+  loadAdminWall(); loadWall(false);
+  showToast(hideState ? 'Пост скрыт' : 'Пост восстановлен');
+}
+async function deleteWallPost(id) {
+  await sb.from('app_wall').delete().eq('id', id);
+  loadAdminWall(); loadWall(false);
+  showToast('Пост удалён 🗑');
 }
 
 async function checkSupabaseTables() {
   const out = document.getElementById('diag-output');
   if (!sb) { out.textContent = '⚠️ Ошибка инициализации Supabase.'; return; }
   out.textContent = 'Проверка чтения...';
-  const tables = ['app_feed', 'app_chat', 'app_users', 'app_tasks', 'app_events'];
+  const tables = ['app_feed', 'app_chat', 'app_users', 'app_tasks', 'app_events', 'app_wall'];
   const res = [];
   for (const t of tables) {
     const { data, error } = await sb.from(t).select('*').limit(1);
-    const cols = (data && data[0]) ? ` [колонки: ${Object.keys(data[0]).join(', ')}]` : ' [пусто]';
+    const cols = (data && data[0]) ? ` [${Object.keys(data[0]).join(', ')}]` : ' [пусто]';
     res.push(`${error ? '❌' : '✅'} ${t}: ${error ? error.message : 'ОК' + cols}`);
   }
   out.textContent = res.join('\n');
@@ -1447,24 +1744,21 @@ async function checkSupabaseTables() {
 async function testSupabaseWrite() {
   const out = document.getElementById('diag-output');
   if (!sb) { out.textContent = '⚠️ Ошибка инициализации Supabase.'; return; }
-  out.textContent = 'Тестируем INSERT в app_tasks и app_events...';
+  out.textContent = 'Тестируем INSERT в app_tasks, app_events и app_wall...';
   const res = [];
+  const tid = 'test_' + Date.now();
 
-  const tRes = await sb.from('app_tasks').insert([{ title: 'Тест диагностики' }]).select();
-  if (tRes.error) {
-    res.push('❌ app_tasks INSERT: ' + tRes.error.message);
-  } else {
-    res.push('✅ app_tasks INSERT: ОК');
-    if (tRes.data && tRes.data[0]?.id) await sb.from('app_tasks').delete().eq('id', tRes.data[0].id);
-  }
+  const tRes = await sb.from('app_tasks').insert([{ id: tid, tg_id: 1, author_name: 'Тест', dept: 'Общий', title: 'Тест', status: 'open' }]).select();
+  if (tRes.error) res.push('❌ app_tasks INSERT: ' + tRes.error.message);
+  else { res.push('✅ app_tasks INSERT: ОК'); await sb.from('app_tasks').delete().eq('id', tid); }
 
-  const eRes = await sb.from('app_events').insert([{ title: 'Тест диагностики' }]).select();
-  if (eRes.error) {
-    res.push('❌ app_events INSERT: ' + eRes.error.message);
-  } else {
-    res.push('✅ app_events INSERT: ОК');
-    if (eRes.data && eRes.data[0]?.id) await sb.from('app_events').delete().eq('id', eRes.data[0].id);
-  }
+  const eRes = await sb.from('app_events').insert([{ id: tid, tg_id: 1, author_name: 'Тест', title: 'Тест', event_date: 'Сегодня', location: 'ДВФУ' }]).select();
+  if (eRes.error) res.push('❌ app_events INSERT: ' + eRes.error.message);
+  else { res.push('✅ app_events INSERT: ОК'); await sb.from('app_events').delete().eq('id', tid); }
+
+  const wRes = await sb.from('app_wall').insert([{ text: 'Тест', tag: 'Тест', hugs: 0, is_hidden: true }]).select();
+  if (wRes.error) res.push('❌ app_wall INSERT: ' + wRes.error.message);
+  else { res.push('✅ app_wall INSERT: ОК'); if (wRes.data && wRes.data[0]?.id) await sb.from('app_wall').delete().eq('id', wRes.data[0].id); }
 
   out.textContent = res.join('\n');
 }
@@ -1477,6 +1771,7 @@ document.getElementById('stat-hugs').textContent = getLocal('hugs', 0);
 syncCurrentUser();
 loadFeed(false);
 loadChat(false);
+loadWall(false);
 loadTeam(false);
 loadTasks(false);
 loadEvents(false);
