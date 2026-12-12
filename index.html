@@ -135,7 +135,6 @@
 
         <!-- 1. ПУЛЬС -->
         <section id="sec-pulse" class="section active space-y-4">
-            <!-- 4 счетчика -->
             <div class="grid grid-cols-2 gap-2.5">
                 <div class="card p-3.5">
                     <div class="text-2xl font-extrabold text-indigo-400" id="stat-users">1</div>
@@ -155,7 +154,6 @@
                 </div>
             </div>
 
-            <!-- Совет дня -->
             <div class="card space-y-2">
                 <div class="flex items-center justify-between">
                     <span class="font-bold text-sm">💡 Совет дня для IT-волонтера</span>
@@ -166,7 +164,6 @@
                 </p>
             </div>
 
-            <!-- Твой вайб -->
             <div class="card space-y-2.5">
                 <div class="font-bold text-sm">🌡 Твой вайб сегодня</div>
                 <div class="grid grid-cols-2 gap-2" id="vibe-grid">
@@ -177,7 +174,6 @@
                 </div>
             </div>
 
-            <!-- Быстрая поддержка -->
             <div class="card space-y-2.5">
                 <div class="font-bold text-sm">🤗 Быстрая поддержка</div>
                 <p class="text-xs opacity-75">Отправь тёплое объятие в общий чат, если кто-то устал перед дедлайном.</p>
@@ -343,7 +339,7 @@
 
     </main>
 
-    <!-- Bottom Tab Bar (8 вкладок как в оригинале) -->
+    <!-- Bottom Tab Bar -->
     <nav class="tab-bar">
         <div class="tab-item active" onclick="switchTab('pulse', this)">
             <span class="tab-icon">🏠</span>
@@ -380,17 +376,15 @@
     </nav>
 
     <script>
-        // ВСТАВЬТЕ ВАШИ КЛЮЧИ ИЗ SUPABASE (Project Settings -> API)
-        const SUPABASE_URL = 'https://YOUR_PROJECT.supabase.co';
-        const SUPABASE_ANON_KEY = 'YOUR_ANON_KEY';
+        // Ваш проект Supabase подключен (базовый URL без /rest/v1/)
+        const SUPABASE_URL = 'https://lmzponnzluqxvtgtqnzp.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_gljHpDN0F3GW-dl0PTsWmg_Kn5yE-ry';
 
         let sb = null;
         try {
-            if (SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('YOUR_PROJECT')) {
-                sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-            }
+            sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         } catch (e) {
-            console.error(e);
+            console.error('Supabase init error:', e);
         }
 
         const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -433,7 +427,6 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Часы Владивостока
         function updateClock() {
             try {
                 const now = new Date();
@@ -840,7 +833,6 @@
             btn.textContent = 'Публикация...';
             btn.style.pointerEvents = 'none';
 
-            // Мгновенно добавляем в локальный список и рендерим на экран
             const newEv = {
                 id: Date.now(),
                 title: title,
@@ -859,7 +851,6 @@
             descEl.value = '';
 
             if (sb) {
-                // Пробуем стандартную структуру колонок app_events
                 let { error } = await sb.from('app_events').insert([{
                     title: title,
                     event_date: dt,
@@ -869,7 +860,6 @@
                 }]);
 
                 if (error) {
-                    // Запасной вариант колонок (date / location / description)
                     const retry1 = await sb.from('app_events').insert([{
                         title: title,
                         date: dt,
@@ -877,7 +867,6 @@
                         description: desc
                     }]);
                     if (retry1.error) {
-                        // Минимальный вариант (только title и description)
                         const retry2 = await sb.from('app_events').insert([{
                             title: title,
                             description: `${dt} • ${place}${desc ? ' — ' + desc : ''}`
@@ -1031,7 +1020,7 @@
         async function checkSupabaseTables() {
             const out = document.getElementById('diag-output');
             if (!sb) {
-                out.textContent = '⚠️ Ключи Supabase не прописаны в строках 254–255 index.html';
+                out.textContent = '⚠️ Ошибка инициализации Supabase.';
                 return;
             }
             out.textContent = 'Проверка таблиц...';
